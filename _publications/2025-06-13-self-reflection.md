@@ -16,6 +16,9 @@ paperurl: 'https://arxiv.org/abs/2506.12217'
 codeurl: 'https://github.com/xzAscC/ProbingReflection'
 projecturl: /projects/self-reflection/
 permalink: /publications/self-reflection/
+# No standalone page: the old URL redirects and listings link the project page.
+redirect_to: /projects/self-reflection/
+sitemap: false
 redirect_from:
   - "/publications/2025-06-13-From Emergence to Control: Probing and Modulating Self-Reflection in Language Models/"
 pdfurl: /files/papers/self-reflection.pdf

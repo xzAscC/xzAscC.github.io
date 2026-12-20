@@ -16,6 +16,9 @@ paperurl: 'https://www.sciencedirect.com/science/article/abs/pii/S09252312250133
 codeurl: 'https://github.com/xzAscC/coarsen'
 projecturl: /projects/coarse-graining/
 permalink: /publications/coarse-graining/
+# No standalone page: the old URL redirects and listings link the project page.
+redirect_to: /projects/coarse-graining/
+sitemap: false
 redirect_from:
   - "/publications/2025-06-20-Alleviating subgraph-induced oversmoothing in link prediction via coarse graining/"
 bibtex: |

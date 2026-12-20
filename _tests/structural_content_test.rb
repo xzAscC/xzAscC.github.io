@@ -114,9 +114,8 @@ end
 publication_pages = Dir.glob(site_file('publications/*/index.html')).reject do |path|
   File.read(path).include?('http-equiv="refresh"')
 end
-# Prefix Steering has no detail page; its URL redirects to the project page.
-assert publication_pages.length == 4, "Expected 4 publication detail pages, found #{publication_pages.length}"
-publication_html = publication_pages.map { |path| CGI.unescapeHTML(File.read(path)) }
+# Every paper has a project page; its old detail URL only redirects there.
+assert publication_pages.empty?, "Publication detail pages must redirect to project pages, found #{publication_pages.length}"
 
 paper_titles = [
   'AbsTopK: Rethinking Sparse Autoencoders For Bidirectional Features',
@@ -205,15 +204,16 @@ end
 end
 assert !publications_page.include?('home-publication-card'),
        'Dedicated publications page must not use homepage-only research cards'
-assert publication_html.all? { |html| html.match?(/class="[^"]*\bpublication-detail\b[^"]*"/) },
-       'Publication detail pages must expose a scoped title style hook'
-
-Dir.glob(File.join(ROOT, '_publications', '*.md')).each do |source|
+project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source|
   front = File.read(source)
-  next if front.match?(/^redirect_to:/)
-  title = front[/^title:\s*["']?(.*?)["']?\s*$/, 1]
-  detail_exists = title && publication_html.any? { |html| html.include?(title) }
-  assert detail_exists, "Missing publication detail page for: #{title || source}"
+  project = front[/^projecturl:\s*(\S+)/, 1]
+  permalink = front[/^permalink:\s*(\S+)/, 1]
+  assert project && front.include?("redirect_to: #{project}\n") && front.include?("sitemap: false\n"),
+         "#{File.basename(source)} must redirect to its project page and stay out of the sitemap"
+  assert File.file?(site_file("#{project.delete_prefix('/')}index.html")), "Missing project page: #{project}"
+  assert File.read(site_file("#{permalink.delete_prefix('/')}index.html")).include?(%(url=https://xudongzhu.com#{project}")),
+         "Old address #{permalink} must redirect to #{project}"
+  project
 end
 
 # A paper's page title is the one in its BibTeX, which comes from the venue.
@@ -396,10 +396,6 @@ assert publications_page.scan('>Code</a>').length == 5, 'Publications page must 
 assert cv_page.scan('>Project Page</a>').length == 5, 'CV publications must link each project page'
 assert cv_page.include?('id="cv-experience-title">Education</h2>'), 'CV must label its education section'
 
-abstopk_page = CGI.unescapeHTML(File.read(site_file('publications/abstopk/index.html')))
-assert abstopk_page.include?('@inproceedings{zhu2026abstopk'), 'Paper pages must show BibTeX'
-assert abstopk_page.include?('<iframe'), 'Paper pages with a PDF must embed it'
-assert abstopk_page.include?('mathjax'), 'Paper pages with math must load MathJax'
 
 ['UESTC', 'Zhao Kang', 'Dong Hao'].each do |content|
   assert homepage.include?(content), "Homepage intro must mention: #{content}"
@@ -410,14 +406,6 @@ assert cv_page.include?('Model-Editing Agents (ongoing)') && !cv_page.match?(/<a
        'A related project without a public URL is plain text, not an empty link'
 assert !cv_page.match?(/<a href="">/), 'CV must not render empty links'
 
-self_reflection_page = CGI.unescapeHTML(File.read(site_file('publications/self-reflection/index.html')))
-assert self_reflection_page.match?(%r{<a [^>]*href="[^"]*/files/papers/self-reflection\.pdf"[^>]*download=}),
-       'PDF action must download the self-hosted paper'
-assert self_reflection_page.match?(/<button [^>]*data-copy-target="paper-bibtex"[^>]*>\s*<svg/),
-       'Cite action must copy the BibTeX'
-assert self_reflection_page.include?('id="copy-status" role="status"'), 'Copying must announce a status toast'
-assert !self_reflection_page.include?('TMLR 2026</span> <span aria-hidden="true">/</span>'),
-       'Venue badges must not repeat a second year'
 %w[abstopk self-reflection fcds].each do |slug|
   assert File.file?(site_file("files/papers/#{slug}.pdf")), "Missing hosted paper PDF: #{slug}"
 end
@@ -448,14 +436,16 @@ assert !homepage.match?(/"@type"\s*:\s*"Organization"/), 'A personal site is a P
 assert !sitemap_page.match?(%r{<a href="[^"]*"[^>]*>\s*</a>}), 'Sitemap must not list untitled entries'
 assert sitemap_page.include?('rel="permalink">Home</a>'), 'Sitemap must list the home page'
 assert !sitemap_page.include?('/publications/prefix-steering/'), 'Sitemap must not list redirect-only entries'
-assert sitemap_page.include?('Published in <i>TMLR 2026</i></p>'), 'Sitemap must show a publication year once'
+project_urls.each do |project|
+  assert sitemap_page.include?(%(href="https://xudongzhu.com#{project}")), "Sitemap must list the project page #{project}"
+end
 
 assert main_css.include?('body>main{flex:1 0 auto}'), 'Footer must stay at the bottom of short pages'
 
 # Keyboard users can skip the navigation on every page built from the default layout.
 post_page = File.read(site_file('blog/2026/research-templates/index.html'))
 not_found_page = File.read(site_file('404.html'))
-[homepage, publications_page, cv_page, blog_page, sitemap_page, abstopk_page, post_page, not_found_page].each do |html|
+[homepage, publications_page, cv_page, blog_page, sitemap_page, post_page, not_found_page].each do |html|
   target = html[/<a class="skip-link" href="#([\w-]+)">/, 1]
   assert target && html.include?(%(<main id="#{target}")), 'Every page needs a skip link that points at its main content'
 end
