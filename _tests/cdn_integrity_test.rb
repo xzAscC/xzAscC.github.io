@@ -12,8 +12,10 @@ def assert(condition, message)
   abort message unless condition
 end
 
+# Quoted or unquoted attribute values: an unquoted src would otherwise slip past the check.
 def attribute(tag, name)
-  tag[/\s#{name}\s*=\s*(["'])(.*?)\1/i, 2]
+  match = tag.match(/\s#{name}\s*=\s*(?:(["'])(.*?)\1|([^\s"'>]+))/i)
+  match && (match[2] || match[3])
 end
 
 def foreign?(url)
@@ -36,8 +38,11 @@ def check(path)
     assert attribute(tag, 'crossorigin') == 'anonymous', %(#{name}: #{url} needs crossorigin="anonymous")
   end
   # An inline module that imports from another origin would pass the tag check without a hash.
-  html.scan(%r{<script\b[^>]*>(.*?)</script>}im).flatten.each do |code|
+  # JSON-LD is data, not code, so it is skipped. A dynamic import of a variable cannot be checked, so it is refused.
+  html.scan(%r{<script\b([^>]*)>(.*?)</script>}im).each do |attrs, code|
+    next if attrs.match?(%r{type=["']?application/ld\+json}i)
     assert !code.match?(%r{\bimport\b[^;]*?["'`](?:https?:)?//}), "#{name}: an inline script imports code from another origin"
+    assert !code.match?(/\bimport\s*\(\s*[^\s"'`]/), "#{name}: an inline script imports code from a computed address"
   end
   foreign.length
 end
