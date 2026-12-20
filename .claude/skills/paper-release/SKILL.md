@@ -15,7 +15,7 @@ From the user or the arXiv abs page (fetch it): arXiv ID, final title, author li
 
 | Place | What to change |
 |---|---|
-| `_publications/<date>-<slug>.md` | `title`, `venue`, `date`, `category` (`preprints` for arXiv only; move to peer-reviewed on acceptance), `paperurl` (arXiv abs), `pdfurl`, `codeurl`, `projecturl`, `bibtex`, `excerpt`, body = the arXiv abstract word for word. Remove `noindex`/`sitemap: false` that only existed while unreleased; keep `redirect_to` if the project page is the canonical page. |
+| `_publications/<date>-<slug>.md` | `title`, `venue`, `date`, `category` (`preprints` for arXiv only; move to peer-reviewed on acceptance), `paperurl` (arXiv abs), `pdfurl`, `codeurl`, `projecturl`, `bibtex`, `excerpt`. No body: the entry is data for the lists, and the abstract goes on the project page. Keep `redirect_to: <projecturl>` and `sitemap: false`: the old `/publications/<slug>/` address only redirects to the project page. |
 | `_pages/<slug>.md` (project page, if any) | `status`, `venue`, `resources` (add arXiv; mark unreleased items `pending: true`), `bibtex`, `description`/`tldr` if wording changed, drop `noindex`. The hero orders resources automatically: available links, BibTeX, then pending. |
 | `_data/cv.json` | The paper's `related` entry under `work` → `highlights` (`title`, `status`, `url`). The CV's publication list is not here: it reads `_publications/`. |
 | PDF CV | Overleaf `resume/resume.tex`, rebuilt into `files/Xudong_Zhu_CV.pdf`. You cannot edit Overleaf: give the user the exact LaTeX lines to paste, and say this step is pending until they upload the new PDF. |

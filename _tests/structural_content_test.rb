@@ -212,6 +212,8 @@ project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source
   permalink = front[/^permalink:\s*(\S+)/, 1]
   assert project && front.include?("redirect_to: #{project}\n") && front.include?("sitemap: false\n"),
          "#{File.basename(source)} must redirect to its project page and stay out of the sitemap"
+  # The entry is data for the lists; a body would show on no page (the abstract lives on the project page).
+  assert front.match?(/\A---\n.*?\n---\n\z/m), "#{File.basename(source)} must hold front matter only"
   assert File.file?(site_file("#{project.delete_prefix('/')}index.html")), "Missing project page: #{project}"
   assert File.read(site_file("#{permalink.delete_prefix('/')}index.html")).include?(%(url=https://xudongzhu.com#{project}")),
          "Old address #{permalink} must redirect to #{project}"

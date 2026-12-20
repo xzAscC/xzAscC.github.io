@@ -197,13 +197,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: publication
-      author_profile: true
 
 
 # Sass/SCSS

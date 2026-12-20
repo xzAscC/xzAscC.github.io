@@ -77,7 +77,7 @@ layout: default
   </main>
 {% else %}
   <main id="main" role="main">
-    <article class="article page{% if page.collection == 'publications' %} publication-detail{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
+    <article class="article page" itemscope itemtype="http://schema.org/CreativeWork">
       {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
       {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
       {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
