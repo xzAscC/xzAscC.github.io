@@ -1,0 +1,56 @@
+_tests/coarse-graining_project_test.rb
+  s_32d421c01f9fdc::t_c4a03a5fe1568f 1-41,43-49,51-81
+  s_32d421c01f9fdc::t_963315e55e8f5e 42
+  s_32d421c01f9fdc::t_082f3679c9b2fa 50
+  s_69cbf0c996979b::t_a46e33646b202f 82-94
+_pages/coarse-graining.md
+  s_32d421c01f9fdc::t_cae7d81dbe9ae0 1-10,12-43,47-76,83,86,88,91,94,102-106,108-111,113-117,119-122,124-132,134-137,141-143,145,147-153,155-172,174-181,183-191,193-196,198-215,217-220,222-225,229-233,236-237,239-242,244-251,253-256,258,260-263,265
+  s_69cbf0c996979b::t_808e32880e3228 11,44-46,77-82,84-85,87,89-90,92-93,95-101,107,118,123,133,138-140,144,146,173,192,197,216,226-228,234-235,238,243,252,257,259,264
+  s_32d421c01f9fdc::t_563289accd12bc 154
+  s_32d421c01f9fdc::t_dee768818c4c91 182
+  s_32d421c01f9fdc::t_a5c3fe4845921c 112
+  s_32d421c01f9fdc::t_c1d48acf9105e2 221
+_publications/2025-06-20-coarse-graining.md
+  s_32d421c01f9fdc::t_dbf28b2d1180da 17
+assets/js/coarse-graining-charts.js
+  s_32d421c01f9fdc::t_71ceb9729b752c 1,4-15,17-19,22,36,39-40,47,50,52-57,87-89,91-93,115-128,166-169,171-173,200-206,232-233
+  s_69cbf0c996979b::t_d91c0593fa43c1 2-3,16,20-21,23-35,37-38,41-46,48-49,51,58-86,90,94-114,129-165,170,174-199,207-231
+assets/css/coarse-graining-project.css
+  s_32d421c01f9fdc::t_91a589adbe8ccf 1-178
+_data/coarse-graining_attributed.json
+  s_69cbf0c996979b::t_56f9ea0a2f0d77 1-101
+_data/coarse-graining_nonattributed.json
+  s_69cbf0c996979b::t_e74413a630c482 1-166
+_data/coarse-graining_ogb.json
+  s_69cbf0c996979b::t_190dd25b647925 1-128
+_data/coarse-graining_overlap.json
+  s_69cbf0c996979b::t_2a9d80a51a1d24 1-17
+_data/coarse-graining_size.json
+  s_69cbf0c996979b::t_442f60196cd2b9 1-26
+_data/coarse-graining_time.json
+  s_69cbf0c996979b::t_d089fbe8d611e6 1-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1342ec73a928ec3c5495ae5c6527d062665fa4d3",
+  "prompts": {},
+  "sessions": {
+    "s_32d421c01f9fdc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9199654-00cb-4700-8d13-d8dfd36265ec",
+        "model": "unknown"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    },
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
