@@ -2,20 +2,29 @@
 {% comment %}
   Heavy client libraries load only on pages that use them. Detection runs on the
   rendered page HTML; front matter flags (math, plotly, mermaid) force a library on.
+  Each library is pinned to an exact version with an integrity hash, so a changed file
+  is refused. To upgrade, change the version and the hash together:
+  curl -sL URL | openssl dgst -sha384 -binary | openssl base64 -A
 {% endcomment %}
 
 {% if page.math or content contains '\(' or content contains '\[' %}
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
 {% endif %}
 
 {% if page.plotly or content contains 'language-plotly' %}
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.0.1/plotly.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.0.1/plotly.min.js" integrity="sha384-8cEu0XVLh4s92OG4Ua4ZS75MN//b+0KqyCrhQqaXgHMVHnKC3DNVhwUyH5spa1J2" crossorigin="anonymous"></script>
 <script type="module" src="{{ base_path }}/assets/js/plotly-render.js"></script>
 {% endif %}
 
 {% if page.mermaid or content contains 'language-mermaid' %}
+{% comment %}
+  The single-file build, not the ESM one: the ESM build fetches more files at run time,
+  which the integrity hash would not cover. The module below runs after the deferred
+  script, in document order.
+{% endcomment %}
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
 <script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  const { mermaid } = window;
   const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral';
   mermaid.initialize({ startOnLoad: false, theme });
   await mermaid.run({ querySelector: 'code.language-mermaid' });
