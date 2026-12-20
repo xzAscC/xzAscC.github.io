@@ -1,0 +1,30 @@
+{
+  "source": "FCDS paper, Table 5: ablation on the DocRED dev set, F1 and IgnF1 (%). LaTeX source lrec-coling2024-example.tex",
+  "rows": [
+    {
+      "variant": "FCDS",
+      "f1": 64.42,
+      "ign_f1": 62.61
+    },
+    {
+      "variant": "separate syntax",
+      "f1": 62.59,
+      "ign_f1": 60.63
+    },
+    {
+      "variant": "w/o document node",
+      "f1": 62.78,
+      "ign_f1": 60.92
+    },
+    {
+      "variant": "w/o constituency tree",
+      "f1": 62.15,
+      "ign_f1": 60.22
+    },
+    {
+      "variant": "w/o dependency graph",
+      "f1": 61.63,
+      "ign_f1": 59.41
+    }
+  ]
+}
