@@ -273,24 +273,6 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .chart-key--other { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--c-base); }
 @media (max-width: 860px) { .policy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Result tables (TruthfulQA methods, replay): exact numbers from the paper's tables. */
-.result-card { margin-top: 18px; }
-.replay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.result-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-.result-table caption { padding-bottom: 6px; color: var(--color-ink); font-size: 16px; font-weight: 600; text-align: left; }
-.result-table th, .result-table td { padding: 7px 10px; border-bottom: 1px solid var(--color-border); text-align: right; white-space: nowrap; }
-.result-table thead th { color: var(--color-ink-soft); font-size: 13px; font-weight: 600; white-space: normal; vertical-align: bottom; }
-.result-table th:first-child { padding-left: 0; text-align: left; }
-.result-table tbody th { color: var(--color-ink); font-weight: 600; }
-.result-table tbody th small { color: var(--color-ink-soft); font-size: 13px; font-weight: 400; }
-.result-table tr.is-prefix th { color: var(--c-prefix); }
-.result-table tr.is-replay > * { border-bottom-style: dashed; }
-.result-table tr.is-replay th small { font-style: italic; }
-.result-table .result-group th { padding-top: 14px; color: var(--color-ink-soft); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-align: left; text-transform: uppercase; }
-.result-table tbody tr:last-child > * { border-bottom: 0; }
-@media (max-width: 860px) { .replay-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 520px) { .result-table { font-size: 14px; } .result-table th, .result-table td { padding-inline: 6px; } }
-
 /* Sidebar index: full section titles in sentence case, so each entry reads on its own. */
 @media (min-width: 1540px) {
   .project-toc a { align-items: baseline; padding-block: 8px; font-size: 14px; line-height: 1.35; letter-spacing: 0; text-transform: none; white-space: normal; }

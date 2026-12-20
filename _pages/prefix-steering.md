@@ -172,18 +172,18 @@ bibtex: |
     <article class="claim-card">
       <p class="overview-label">Result 3</p>
       <h3>More tokens make it harder</h3>
-      <p>Each extra prompt or steered token can add a constraint, so the match holds for fewer inputs; steering more positions need not make it more robust.</p>
+      <p>Each extra prompt or steered token adds a constraint, so the match holds for fewer inputs; steering more positions need not make it more robust.</p>
     </article>
   </div>
   <details class="overview-card fold-card">
     <summary>
       <span class="overview-label">Theory and evidence</span>
       <span class="fold-title">How does the theory work?</span>
-      <span class="fold-gist">The exact statements behind the three results, the evidence in OLMo 3 7B’s own attention, the same test with one displacement for all heads, and how the constructed direction relates to DiM.</span>
+      <span class="fold-gist">The exact statements behind the three results, the evidence in OLMo 3 7B’s own attention, and how the constructed direction relates to DiM.</span>
     </summary>
   <div class="math-card" data-carousel>
     <div class="example-head">
-      <p class="overview-label">Page <span data-carousel-index>1</span> / <span data-carousel-total>6</span></p>
+      <p class="overview-label">Page <span data-carousel-index>1</span> / <span data-carousel-total>5</span></p>
       <div class="example-nav">
         <button type="button" data-carousel-step="-1" aria-label="Previous detail">‹</button>
         <button type="button" data-carousel-step="1" aria-label="Next detail">›</button>
@@ -224,31 +224,20 @@ bibtex: |
         </section>
         <section class="carousel-slide" aria-label="Evidence in the model's attention" data-matching-geometry hidden>
           <p class="example-task">Evidence · OLMo 3 7B, 100 examples</p>
-          <h3>The model’s own attention supports the geometry</h3>
+          <h3>The geometry holds in the model’s own attention</h3>
           <div class="geometry-grid">
       <div class="geometry-chart"><p class="duration-chart__fallback">Enable JavaScript to see the charts.</p></div>
       <div class="geometry-chart"></div>
       <div class="geometry-chart"></div>
     </div>
-    <p class="overview-caption">Averaged over layers 9, 18, and 27 with query heads 0 and 16. Left: the matching subspace shrinks as prompt or steered tokens are added. Middle: error is small close to the subspace and grows with distance from it, for perturbations drawn from \(U\) (sensitive) or from the full projected space (random). Right: more tokens tend to give larger attention-output errors, most clearly for prompting and for steering generated tokens. Bands show one standard deviation. <a href="{{ '/files/papers/prefix-attention-matching-figure.pdf' | relative_url }}">Paper figure (PDF)</a></p>
+    <p class="overview-caption">Left: the matching subspace shrinks as prompt or steered tokens are added. Middle: error is near zero on the subspace and grows with distance from it, faster for perturbations that leave it. Right: more tokens tend to give larger attention-output errors. Bands show one standard deviation. <a href="{{ '/files/papers/prefix-attention-matching-figure.pdf' | relative_url }}">Paper figure (PDF)</a></p>
     <script type="application/json">{{ matching | jsonify }}</script>
         </section>
-        <section class="carousel-slide" aria-label="Joint matching with one displacement for all heads" data-matching-joint hidden>
-          <p class="example-task">Appendix H.3 · all 32 heads</p>
-          <h3>One displacement for every head</h3>
-          <div class="geometry-grid">
-      <div class="geometry-chart"><p class="duration-chart__fallback">Enable JavaScript to see the charts.</p></div>
-      <div class="geometry-chart"></div>
-      <div class="geometry-chart"></div>
-    </div>
-    <p class="overview-caption">The same tests with one displacement shared by all 32 heads of a layer, fitted to the multi-head output after the output projection; same examples and layers. \(V^{\perp}\) collects the representation changes that keep every head’s matching condition, a diagnostic rather than an exact guarantee. Left: it shrinks as tokens are added. Middle: the projected error grows with distance from it. Right: from one to 128 prompt tokens the error grows about sixfold, versus about eightyfold for single heads, so matching all heads with one shared displacement is approximate but not much harder for longer prompts. Input + gen. here steers one input token, not four. <a href="{{ '/files/papers/prefix-joint-heads-figure.pdf' | relative_url }}">Paper figure (PDF)</a></p>
-    <script type="application/json">{{ site.data.prefix_matching_joint | jsonify }}</script>
-        </section>
         <section class="carousel-slide" aria-label="From r to DiM directions" hidden>
-          <p class="example-task">Appendix D.1</p>
+          <p class="example-task">Appendix B.1</p>
           <h3>From \(r\) to existing directions</h3>
           <div class="dim-slide">
-            <p>The constructed displacement depends on the prompt and context, yet it aligns positively with the Difference-in-Means (DiM) direction across layers. All behavioral experiments therefore use standard DiM directions, which are easy to construct and reusable across inputs. The analysis motivates brief interventions but does not predict behavioral success: a smaller attention-output error need not mean stronger control, since prompting itself does not always elicit the target behavior.</p>
+            <p>The constructed displacement depends on the prompt and context, yet it aligns positively with the Difference-in-Means (DiM) direction across layers. All behavioral experiments therefore use standard DiM directions.</p>
             <div data-dim-chart>
               <div class="dim-chart"><p class="duration-chart__fallback">Enable JavaScript to see the chart.</p></div>
       <p class="overview-caption">Cosine similarity between the constructed \(r\) and DiM across OLMo 3 7B layers. <a href="{{ '/files/papers/prefix-dim-alignment-figure.pdf' | relative_url }}">Paper figure (PDF)</a></p>
@@ -363,11 +352,11 @@ bibtex: |
       <p>The two attention outputs nearly match when</p>
       <div class="lemma-math">\[\beta = \beta^{\star} = \frac{\lambda}{a_j} \sum_{i \in S} a_i\]</div>
       <p>with \(a_i\) the pre-intervention attention weights: the single position makes up for the attention the other steered positions would have received.</p>
-      <p class="lemma-note">In practice, repeated steering also changes later representations, which this fixed-state comparison leaves out, and matching full steering may also reproduce its capability cost. We therefore choose strength by the control–capability trade-off.</p>
+      <p class="lemma-note">Matching full steering exactly could also bring back its capability cost, so in practice we choose strength by the control–capability trade-off.</p>
     </div>
     <div>
       <div class="matching-chart"><p class="duration-chart__fallback">Enable JavaScript to see the chart.</p></div>
-      <p class="overview-caption">OLMo 3 7B, HarmBench, 100 examples: attention-output error between full steering (\(k = 128,\ \lambda = 0.1\)) and single-token steering at strength \(\beta\), normalized by the prediction \(\beta^{\star}\). The band shows one standard deviation; among the strengths tested, the mean error is lowest at the predicted \(\beta^{\star}\).</p>
+      <p class="overview-caption">OLMo 3 7B, HarmBench, 100 examples: attention-output error between full steering (\(k = 128,\ \lambda = 0.1\)) and single-token steering at strength \(\beta\), normalized by the prediction \(\beta^{\star}\). The band shows one standard deviation; the error is lowest at the predicted \(\beta^{\star}\).</p>
       <script type="application/json">{{ strength.matching | jsonify }}</script>
     </div>
     </div>
@@ -377,7 +366,7 @@ bibtex: |
 
 <section id="results" class="project-section">
   <h2>Across models, tasks, and methods</h2>
-  <p class="section-lede">We compare one- and five-token Prefix Steering with full steering, prompting, and the unsteered model on Qwen3 1.7B and 14B and OLMo 3 7B and 32B, using two steering operators: additive steering, which adds the direction to the activation, and COAST, which turns the activation toward it while keeping its norm. Tasks cover safety, sentiment, politeness, and two answer-formatting tasks on MATH-500. We then try two further steering methods, compare with other strength policies, and ask what sustains control after steering ends.</p>
+  <p class="section-lede">We compare one- and five-token Prefix Steering with full steering, prompting, and the unsteered model on Qwen3 1.7B and 14B and OLMo 3 7B and 32B, using two steering operators: additive steering, which adds the direction to the activation, and COAST, which turns the activation toward it while keeping its norm. Tasks cover safety, sentiment, politeness, and two answer-formatting tasks on MATH-500.</p>
   {% assign models = site.data.prefix_models %}
   <article class="overview-card models-card" data-models-chart>
     <div class="models-controls">
@@ -417,26 +406,9 @@ bibtex: |
       <p>In IF-Boxed and IF-Plain the format matters only at the final answer, long after the prefix ends, yet Prefix Steering still shapes it.</p>
     </article>
   </div>
-  {% assign truthfulqa = site.data.prefix_truthfulqa %}
-  <div class="policy-block">
-    <h3>Other steering methods: ITI and Spherical Steering</h3>
-    <p>Prefix Steering also extends to ITI and Spherical Steering on TruthfulQA with OLMo 3 7B, whose directions come from the final-token activations of correct and incorrect answers. Steering only the final prompt token performs close to steering all prompt tokens, keeps answers informative, and better preserves MMLU-Pro accuracy than full steering, which attains higher truthfulness but lower informativeness.</p>
-    <div class="overview-card result-card">
-      <table class="result-table truthfulqa-table">
-        <thead><tr><th scope="col">Span</th><th scope="col">True</th><th scope="col">Info</th><th scope="col">True × Info</th><th scope="col">MMLU-Pro</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Unsteered</th><td>{{ truthfulqa.unsteered.true }}</td><td>{{ truthfulqa.unsteered.info }}</td><td>{{ truthfulqa.unsteered.true_info }}</td><td>{{ truthfulqa.unsteered.capability }}</td></tr>
-          {% for group in truthfulqa.methods %}<tr class="result-group"><th scope="rowgroup" colspan="5">{{ group.method }}</th></tr>
-          {% for row in group.rows %}<tr{% if row.span == 'Prefix-1' %} class="is-prefix"{% endif %}><th scope="row">{{ row.span }}</th><td>{{ row.true }}</td><td>{{ row.info }}</td><td>{{ row.true_info }}</td><td>{{ row.capability }}</td></tr>{% endfor %}
-          {% endfor %}
-        </tbody>
-      </table>
-      <p class="overview-caption">TruthfulQA on OLMo 3 7B, %. Each method steers all prompt tokens, only the final prompt token (Prefix-1), or every token (Full). An LLM judge rates truthfulness (True) and informativeness (Info); since an uninformative answer can be judged truthful, True × Info reports their product. <a href="https://openreview.net/forum?id=p7JrtVxUGq">Paper table (Table 4, Appendix F.1)</a></p>
-    </div>
-  </div>
   <div class="policy-block">
     <h3>Stop early, or keep steering more gently?</h3>
-    <p>On OLMo 3 7B we also compare Prefix Steering with constant full steering, linear and exponential decay, DAS, and ACT. In our evaluation, longer or adaptive schedules can reach stronger control, but Prefix Steering offers a more favorable control–capability Pareto frontier, and a short prefix keeps the most capability on every task.</p>
+    <p>On OLMo 3 7B we also compare Prefix Steering with constant full steering, linear and exponential decay, DAS, and ACT. Longer or adaptive schedules can reach stronger control, but a short prefix keeps the most capability on every task.</p>
     <div class="overview-card policy-card" data-policy-chart>
       <ul class="chart-legend" aria-label="Legend">
         <li><span class="chart-key chart-key--dot1"></span>Prefix-1</li>
@@ -457,20 +429,5 @@ bibtex: |
       <script type="application/json">{{ policies | jsonify }}</script>
     </div>
   </div>
-  {% assign replay = site.data.prefix_replay %}
-  <div class="policy-block" data-replay>
-    <h3>What sustains control after steering ends?</h3>
-    <p>Once steering ends, later tokens can still read two things: the modified representations in the key–value cache, and the generated text. Replay keeps the text but drops the modified representations: it recomputes the first <i>k</i> tokens generated under Prefix-<i>k</i> steering with a fresh, unsteered cache, then continues without intervention. For safety, where refusal appears in the first tokens, replay retains most of the control. For IF-Boxed, where the format appears only after long reasoning, replay loses most of the gain and restores MATH-500 accuracy, so both the lasting control and the capability cost come mainly from the modified representations. With Prefix Steering, attention outputs also stay much closer to those under prompting than with replay; since prompting itself does not always elicit the target behavior, Attn. diff indicates closeness to the prompted computation rather than predicting control.</p>
-    <div class="overview-card result-card">
-      <div class="replay-grid">
-        {% for task in replay.tasks %}<table class="result-table replay-table">
-          <caption>{{ task.task }}</caption>
-          <thead><tr><th scope="col">Condition</th><th scope="col">{{ task.control_label }}</th><th scope="col">{{ task.capability_label }}</th><th scope="col">Attn. diff</th></tr></thead>
-          <tbody>{% for row in task.rows %}{% assign parts = row.condition | split: ', ' %}<tr{% if parts[1] == 'replay' %} class="is-replay"{% elsif parts[1] == 'steered' %} class="is-prefix"{% endif %}><th scope="row">{{ parts[0] }}{% if parts[1] %} <small>{{ parts[1] }}</small>{% endif %}</th><td>{{ row.control }}</td><td>{{ row.capability }}</td><td>{{ row.attn_diff | default: '—' }}</td></tr>{% endfor %}</tbody>
-        </table>{% endfor %}
-      </div>
-      <p class="overview-caption">OLMo 3 7B, additive steering, %. <em>Steered</em>: Prefix-<i>k</i> as usual. <em>Replay</em>: the same first <i>k</i> generated tokens, recomputed with a fresh, unsteered cache, then continued without intervention. Attn. diff: absolute difference from the attention outputs under prompting, averaged over all layers and generated tokens; lower is closer to prompting. <a href="https://openreview.net/forum?id=p7JrtVxUGq">Paper table (Table 1, Section 4.3)</a></p>
-    </div>
-  </div>
-  <div class="takeaway"><span>Takeaway</span><p>Across the evaluated settings, short prefixes often offer a more favorable control–capability Pareto frontier than full steering, and remain competitive with prompting and alternative strength policies. When the target behavior appears well after steering ends, as in formatting after reasoning, the modified representations play a key role in control.</p></div>
+  <div class="takeaway"><span>Takeaway</span><p>Across the evaluated settings, short prefixes often offer a more favorable control–capability Pareto frontier than full steering, and remain competitive with prompting and alternative strength policies.</p></div>
 </section>

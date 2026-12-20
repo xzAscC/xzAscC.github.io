@@ -23,7 +23,7 @@ assert page.include?('https://arxiv.org/abs/2610.04967'), 'Keep the arXiv link o
 assert page[%r{<p class="project-status">(.*?)</p>}m, 1] == 'ICLR 2027', 'Hero status names the venue'
 assert !page.include?('noindex, nofollow'), 'Published paper page should be indexable'
 assert page.include?('data-theme-toggle'), 'Keep the template theme switch'
-assert page.include?('id="citation"') && page.include?('One Token Can Be Enough: Bridging Prompting and Activation Steering with Prefix Steering},'), 'Cite the paper'
+assert page.include?('id="citation"') && page.include?('eprint={2610.04967}'), 'Cite the arXiv submission'
 page.scan(/(?:href|src)="(\/[^"]+)"/).flatten.each do |url|
   path = url.split(/[?#]/).first
   path += 'index.html' if path.end_with?('/')
@@ -37,6 +37,8 @@ published = home[%r{<section class="showcase-section showcase-section--publicati
 assert published && published.include?(title), 'The ICLR paper belongs in peer-reviewed publications'
 working = home[%r{<section class="showcase-section showcase-section--preprints".*?</section>}m]
 assert !working || !working.include?(title), 'An accepted paper must not stay under preprints'
+# The page keeps the arXiv version's content: nothing from the ICLR rebuttal revision.
+%w[data-matching-joint data-replay truthfulqa-table].each { |hook| assert !page.include?(hook), "Rebuttal-revision content is back: #{hook}" }
 
 assert !page.include?('class="project-eyebrow"'), 'Prefix page should omit the template status label'
 authors = page[%r{<ul class="project-authors".*?</ul>}m]
@@ -50,17 +52,8 @@ assert !page.include?('class="project-teaser"'), 'The split overview replaces th
 
 body = page[%r{<div class="project-body".*?<section id="paper"}m]
 assert !body.include?('class="paper-figure"'), 'Every figure is redrawn as a native chart'
-%w[data-matching-geometry data-matching-joint data-dim-chart data-models-chart].each { |hook| assert body.include?(hook), "Missing native chart: #{hook}" }
-assert %w[prefix-attention-matching-figure.pdf prefix-joint-heads-figure.pdf prefix-models-tasks-figure.pdf].all? { |pdf| body.include?(pdf) }, 'Keep links to the paper figures'
-# ICLR Figure 2 averages layers 9, 18, and 27; the arXiv version showed layer 27 alone.
-assert body.include?('mean over layers 9, 18 and 27 with query heads 0 and 16') && !body.include?('layer 27 (index 26)'), 'Matching evidence must use the ICLR Figure 2 data'
-assert body.include?('most clearly for prompting and for steering generated tokens'), 'Keep the scope of the token-count result'
-replay = body[%r{<div class="policy-block" data-replay(?:="")?>.*?</table>\s*</div>}m]
-assert replay && replay.include?('What sustains control after steering ends?') && replay.scan('<table').length == 2, 'Results should report the replay experiment for safety and IF-Boxed'
-assert replay.include?('Attn. diff indicates closeness to the prompted computation rather than predicting control'), 'Replay must not present Attn. diff as a predictor of control'
-assert replay.include?('<td>0.421</td>') && replay.include?('<td>57.2</td>') && replay.include?('<td>—</td>'), 'Replay table prints the paper’s numbers'
-assert body.include?('ITI and Spherical Steering') && body.include?('truthfulqa-table'), 'Results should mention the TruthfulQA methods'
-assert body.include?('the modified representations play a key role in control'), 'Results takeaway follows the ICLR wording'
+%w[data-matching-geometry data-dim-chart data-models-chart].each { |hook| assert body.include?(hook), "Missing native chart: #{hook}" }
+assert body.include?('prefix-attention-matching-figure.pdf') && body.include?('prefix-models-tasks-figure.pdf'), 'Keep links to the paper figures'
 order = ['id="connection"', 'id="duration"', 'id="results"'].map { |id| body.index(id) }
 assert order.all? && order == order.sort, 'Follow the paper: connection, then duration and strength, then cross-model results'
 assert body.include?('data-strength-chart') && body.include?('data-matching-chart'), 'Duration section should chart strength trade-off and Lemma 5 matching'

@@ -343,29 +343,27 @@ const lineChart = (holder, spec) => {
 const fixed = (digits) => (v) => Number(v).toFixed(digits);
 const sig = (v) => (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
 
-// Figure 2 and its all-heads version: matching geometry and output error in the model's own attention.
-// Both share the three-panel layout; only the subspace, the error measure, and the axis ranges differ.
-const pow2 = [[1, '1'], [4, '4'], [16, '16'], [64, '64'], [128, '128']];
-const tokenAxis = { domain: [0, 128], ticks: [[0, '0'], [32, '32'], [64, '64'], [96, '96'], [128, '128']], label: 'Tokens', name: 'Tokens', format: fixed(0) };
-const logTicks = (...values) => values.map((v) => [v, { 0.001: '10⁻³', 0.01: '10⁻²', 0.1: '10⁻¹' }[v] || String(v)]);
-const geometryCharts = (card, spec) => {
-  const data = readData(card);
-  const holders = card.querySelectorAll('.geometry-chart');
+// Figure 2: matching geometry and attention-output error in the model's own attention.
+const geometryCard = document.querySelector('[data-matching-geometry]');
+if (geometryCard) {
+  const data = readData(geometryCard);
+  const holders = geometryCard.querySelectorAll('.geometry-chart');
+  const pow2 = [[1, '1'], [4, '4'], [16, '16'], [64, '64'], [128, '128']];
   lineChart(holders[0], {
-    title: `Matching subspace, dim ${spec.space}`,
-    label: spec.labels[0],
-    x: tokenAxis,
-    y: spec.dim,
+    title: 'Matching subspace, dim U⊥',
+    label: 'The dimension of the matching subspace falls from about 128 to 0 as prompt or steered tokens are added.',
+    x: { domain: [0, 128], ticks: [[0, '0'], [32, '32'], [64, '64'], [96, '96'], [128, '128']], label: 'Tokens', name: 'Tokens', format: fixed(0) },
+    y: { domain: [0, 132], ticks: [[0, '0'], [32, '32'], [64, '64'], [96, '96'], [128, '128']], name: 'dim', format: fixed(1) },
     series: [
       { name: 'Steered tokens', color: 'prefix', points: data.a.steering },
       { name: 'Prompt tokens', color: 'prompt', points: data.a.prompt },
     ],
   });
   lineChart(holders[1], {
-    title: `Error vs. distance from ${spec.space}`,
-    label: spec.labels[1],
-    x: { ...spec.distance, log: true, label: 'Distance (log)', name: 'Distance', format: sig },
-    y: { ...spec.errorByDistance, log: true, name: 'Error', format: sig },
+    title: 'Error vs. distance from U⊥',
+    label: 'Attention-output error grows with distance from the matching subspace, faster for sensitive perturbations.',
+    x: { domain: [0.05, 50], log: true, ticks: [[0.1, '0.1'], [1, '1'], [10, '10']], label: 'Distance (log)', name: 'Distance', format: sig },
+    y: { domain: [0.0005, 5], log: true, ticks: [[0.001, '10⁻³'], [0.01, '10⁻²'], [0.1, '10⁻¹'], [1, '1']], name: 'Error', format: sig },
     series: [
       { name: 'Sensitive', color: 'prefix', points: data.b.sensitive },
       { name: 'Random', color: 'base', points: data.b.random },
@@ -373,48 +371,14 @@ const geometryCharts = (card, spec) => {
   });
   lineChart(holders[2], {
     title: 'Error vs. token count',
-    label: spec.labels[2],
+    label: 'Attention-output error tends to grow with the number of prompt or steered tokens.',
     x: { domain: [1, 128], log: true, ticks: pow2, label: 'Tokens (log)', name: 'Tokens', format: fixed(0) },
-    y: { ...spec.errorByTokens, log: true, name: 'Error', format: sig },
+    y: { domain: [0.05, 12], log: true, ticks: [[0.1, '0.1'], [1, '1'], [10, '10']], name: 'Error', format: sig },
     series: [
       { name: 'Input', color: 'prefix', points: data.c.input },
       { name: 'Input + gen.', color: 'full', points: data.c.input_gen },
       { name: 'Prompt', color: 'prompt', points: data.c.prompt },
     ],
-  });
-};
-
-// One head at a time: query heads 0 and 16, mean over layers 9, 18, and 27.
-const geometryCard = document.querySelector('[data-matching-geometry]');
-if (geometryCard) {
-  geometryCharts(geometryCard, {
-    space: 'U⊥',
-    labels: [
-      'The dimension of the matching subspace falls from about 125 to about 2 as prompt or steered tokens grow from 1 to 128.',
-      'Attention-output error is small close to the matching subspace and grows with distance from it.',
-      'Attention-output error grows with the number of prompt tokens and of steered generated tokens, while input-only steering stays near 0.01.',
-    ],
-    dim: { domain: [0, 132], ticks: [[0, '0'], [32, '32'], [64, '64'], [96, '96'], [128, '128']], name: 'dim', format: fixed(1) },
-    distance: { domain: [0.01, 10], ticks: logTicks(0.01, 0.1, 1, 10) },
-    errorByDistance: { domain: [0.001, 1], ticks: logTicks(0.001, 0.01, 0.1, 1) },
-    errorByTokens: { domain: [0.001, 1], ticks: logTicks(0.001, 0.01, 0.1, 1) },
-  });
-}
-
-// All 32 heads with one shared displacement, error after the output projection.
-const jointCard = document.querySelector('[data-matching-joint]');
-if (jointCard) {
-  geometryCharts(jointCard, {
-    space: 'V⊥',
-    labels: [
-      'With one displacement for all heads, the matching subspace in the representation space shrinks from about 4000 to about 750 dimensions as tokens grow from 1 to 128.',
-      'The projected output error grows with distance from the joint matching subspace.',
-      'From one to 128 prompt tokens the projected error grows about sixfold, from 0.13 to 0.83, while both steering series stay between about 0.13 and 0.35.',
-    ],
-    dim: { domain: [0, 4200], ticks: [[0, '0'], [1000, '1000'], [2000, '2000'], [3000, '3000'], [4000, '4000']], name: 'dim', format: fixed(0) },
-    distance: { domain: [0.03, 40], ticks: logTicks(0.1, 1, 10) },
-    errorByDistance: { domain: [0.01, 3], ticks: logTicks(0.01, 0.1, 1) },
-    errorByTokens: { domain: [0.03, 2], ticks: logTicks(0.1, 1) },
   });
 }
 
