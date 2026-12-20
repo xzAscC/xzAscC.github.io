@@ -1,0 +1,19 @@
+_tests/run.sh
+  s_69cbf0c996979b::t_5c9196ff70a4b1 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "91eaabcdbbe7ca1829f516450892588196127143",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "unknown"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
