@@ -74,10 +74,10 @@ bibtex: |
   <article class="overview-card">
     <p class="overview-label">The idea</p>
     <h2>Merge what the subgraph repeats</h2>
-    <svg class="overview-schematic" viewBox="0 0 440 210" role="img" aria-labelledby="cg-schematic-title">
+    <svg class="overview-schematic" viewBox="0 -14 440 224" role="img" aria-labelledby="cg-schematic-title">
       <title id="cg-schematic-title">Schematic: the enclosing subgraph around a target pair u and v has three groups of strongly correlated nodes, one of them the high-degree nodes; coarse graining merges each group into one node, keeps u and v, and keeps the links between groups, giving a smaller subgraph.</title>
-      <text class="sch-head" x="98" y="11" text-anchor="middle">ENCLOSING SUBGRAPH</text>
-      <text class="sch-head" x="330" y="11" text-anchor="middle">COARSE-GRAINED</text>
+      <text class="sch-head" x="106" y="2" text-anchor="middle">ENCLOSING SUBGRAPH</text>
+      <text class="sch-head" x="330" y="2" text-anchor="middle">COARSE-GRAINED</text>
       <line class="sch-divider" x1="220" y1="22" x2="220" y2="206"/>
       <!-- Left: the original subgraph. Right: each colored group merged into one node; links between groups are kept. -->
       <g class="sch-edges">
@@ -93,7 +93,7 @@ bibtex: |
       <g class="sch-target"><circle cx="72" cy="122" r="9"/><circle cx="120" cy="122" r="9"/><circle cx="290" cy="122" r="9"/><circle cx="370" cy="122" r="9"/></g>
       <text class="sch-t" x="72" y="126" text-anchor="middle">u</text><text class="sch-t" x="120" y="126" text-anchor="middle">v</text>
       <text class="sch-t" x="290" y="126" text-anchor="middle">u</text><text class="sch-t" x="370" y="126" text-anchor="middle">v</text>
-      <text class="sch-note" x="99" y="26" text-anchor="middle">high-degree nodes</text>
+      <text class="sch-note" x="99" y="25" text-anchor="middle">high-degree nodes</text>
       <g class="sch-g1 sch-super"><circle cx="244" cy="150" r="15"/></g>
       <g class="sch-g2 sch-super"><circle cx="330" cy="56" r="16"/></g>
       <g class="sch-g3 sch-super"><circle cx="416" cy="150" r="15"/></g>
