@@ -144,8 +144,11 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .chart-data thead th { color: var(--color-ink); font-weight: 600; }
 
 @media (max-width: 860px) {
-  .prefix-overview,   .overview-card { padding: 20px 12px 18px; }
+  .prefix-overview { grid-template-columns: minmax(0, 1fr); }
+  .overview-card { padding: 20px 12px 18px; }
   .overview-card > :not(svg, .duration-chart) { padding-inline: 6px; }
+  /* Keep room for the list numbers, which the rule above would otherwise push onto the card border. */
+  .overview-card > .overview-steps { padding-left: 28px; }
   .overview-card :is(h2, h3) { font-size: 24px; }
 }
 

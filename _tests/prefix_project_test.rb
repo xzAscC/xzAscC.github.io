@@ -80,4 +80,9 @@ assert File.binread(File.join(SITE, social_image))[16, 8].unpack('N2') == [1200,
 heading_levels = page.scan(/<h([1-6])[\s>]/).flatten.map(&:to_i)
 assert heading_levels.first == 1 && heading_levels.each_cons(2).all? { |above, below| below <= above + 1 },
        'Headings must not skip a level, so the page outline reads in order'
+phone_css = File.read(File.join(SITE, 'assets/css/prefix-project.css'))[/@media \(max-width: 860px\) \{\n  \.prefix-overview.*?\n\}/m].to_s
+assert phone_css.include?('.prefix-overview { grid-template-columns: minmax(0, 1fr); }'),
+       'On phones the overview cards must stack in one column'
+assert phone_css.include?('.overview-card > .overview-steps { padding-left: 28px; }'),
+       'On phones the overview list numbers must stay inside the card'
 puts 'Prefix project checks passed.'
