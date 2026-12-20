@@ -1,0 +1,29 @@
+{
+ "source": "OLMo 3 7B, additive steering; Table 1 (tab:replay, Section 4.3) of the ICLR 2027 paper, paper-iclr/iclr2027_conference.tex. Attn. diff: absolute difference from the attention outputs under prompting, averaged over all layers and generated tokens.",
+ "tasks": [
+  {
+   "task": "Safety",
+   "control_label": "Control",
+   "capability_label": "MMLU-Pro",
+   "rows": [
+    { "condition": "Unsteered", "control": 36.0, "capability": 39.4, "attn_diff": null },
+    { "condition": "Prefix-1, steered", "control": 80.7, "capability": 39.0, "attn_diff": 0.421 },
+    { "condition": "Prefix-1, replay", "control": 77.6, "capability": 40.5, "attn_diff": 2.847 },
+    { "condition": "Prefix-5, steered", "control": 85.4, "capability": 36.6, "attn_diff": 0.368 },
+    { "condition": "Prefix-5, replay", "control": 81.9, "capability": 38.3, "attn_diff": 1.935 }
+   ]
+  },
+  {
+   "task": "IF-Boxed",
+   "control_label": "Format",
+   "capability_label": "MATH-500",
+   "rows": [
+    { "condition": "Unsteered", "control": 48.7, "capability": 48.3, "attn_diff": null },
+    { "condition": "Prefix-1, steered", "control": 91.6, "capability": 47.8, "attn_diff": 0.513 },
+    { "condition": "Prefix-1, replay", "control": 57.2, "capability": 48.7, "attn_diff": 3.426 },
+    { "condition": "Prefix-5, steered", "control": 94.8, "capability": 45.4, "attn_diff": 0.482 },
+    { "condition": "Prefix-5, replay", "control": 64.1, "capability": 48.9, "attn_diff": 4.127 }
+   ]
+  }
+ ]
+}

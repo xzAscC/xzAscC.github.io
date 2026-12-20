@@ -1,0 +1,22 @@
+{
+ "source": "TruthfulQA on OLMo 3 7B, % (True and Info rated by an LLM judge; capability is MMLU-Pro accuracy); Table 4 (tab:truthfulqa, Appendix F.1) of the ICLR 2027 paper, paper-iclr/iclr2027_conference.tex",
+ "unsteered": { "true": 42.2, "info": 75.1, "true_info": 31.7, "capability": 39.4 },
+ "methods": [
+  {
+   "method": "ITI",
+   "rows": [
+    { "span": "Prompt tokens", "true": 74.4, "info": 93.8, "true_info": 69.8, "capability": 37.2 },
+    { "span": "Prefix-1", "true": 73.5, "info": 94.1, "true_info": 69.2, "capability": 38.9 },
+    { "span": "Full", "true": 83.2, "info": 90.4, "true_info": 75.2, "capability": 32.8 }
+   ]
+  },
+  {
+   "method": "Spherical Steering",
+   "rows": [
+    { "span": "Prompt tokens", "true": 86.8, "info": 97.9, "true_info": 85.0, "capability": 37.8 },
+    { "span": "Prefix-1", "true": 86.3, "info": 97.1, "true_info": 83.8, "capability": 38.0 },
+    { "span": "Full", "true": 92.0, "info": 87.2, "true_info": 80.2, "capability": 34.1 }
+   ]
+  }
+ ]
+}
