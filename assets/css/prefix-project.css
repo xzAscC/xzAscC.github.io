@@ -120,7 +120,7 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .duration-chart { position: relative; flex: 1; min-height: 360px; }
 .duration-svg.duration-svg--fill { position: absolute; inset: 0; height: 100%; }
 .duration-chart__fallback { color: var(--color-ink-soft); font-size: 15px; }
-.duration-svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+.duration-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
 /* Chart text: charts are drawn at their real pixel size (prefix-overview.js), so these are the sizes on screen. */
 .dc-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
 .dc-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }

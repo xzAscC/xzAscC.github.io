@@ -117,7 +117,7 @@ html[data-theme='dark'] .project-page { --c-abstopk: #e2674f; --c-topk: #7aa0dc;
 
 /* Charts: shared text and axis styles. Charts are drawn at their real pixel width, so these are the sizes on screen. */
 .chart-fallback { color: var(--color-ink-soft); font-size: 15px; }
-.chart-svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+.chart-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
 .dc-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
 .dc-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
 .dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 14px; }

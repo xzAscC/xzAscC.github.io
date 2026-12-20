@@ -53,11 +53,11 @@ const ticksFor = (lo, hi, plotWidth) => {
 // An axis title centered under the plot; on a chart too narrow for it (about 6.6px per character at 13–14px),
 // it breaks at the middle space into two lines centered on the chart. Returns the height it adds.
 const axisTitle = (svg, label, center, y, W) => {
-  if (label.length * 6.6 <= W - 8) {
+  const mid = label.lastIndexOf(' ', Math.ceil(label.length / 2));
+  if (label.length * 6.6 <= W - 8 || mid < 0) {
     text(label, { x: Math.max(label.length * 3.3, Math.min(center, W - label.length * 3.3)), y, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
     return 0;
   }
-  const mid = label.lastIndexOf(' ', Math.ceil(label.length / 2));
   [label.slice(0, mid), label.slice(mid + 1)].forEach((line, i) => text(line, { x: W / 2, y: y + i * 18, class: 'dc-axis', 'text-anchor': 'middle' }, svg));
   return 18;
 };

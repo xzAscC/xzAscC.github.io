@@ -221,7 +221,7 @@ project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source
          "Old address #{permalink} must redirect to #{project}"
   # Resource buttons in one order on every project page: paper, venue page, arXiv, code, any other link, BibTeX.
   # Each button's icon is read from the icon include; links to arXiv, GitHub, OpenReview, ACL Anthology and the
-  # citation must show their own icon, other links (a paper PDF or publisher page, a thread) any icon.
+  # citation must show their own icon, and so must a paper PDF; other links (a publisher page, a thread) any icon.
   page = File.read(site_file("#{project.delete_prefix('/')}index.html"))
   buttons = page[%r{<div class="project-resources">.*?</div>}m].scan(%r{<a class="project-resource[^"]*" href="([^"]*)"[^>]*>(.*?)</a>}m)
   kinds = buttons.map do |url, inner|
@@ -230,6 +230,7 @@ project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source
                elsif url.include?('arxiv.org') then 'arxiv'
                elsif url.include?('github.com') then 'code'
                elsif url.match?(/openreview\.net|aclanthology\.org/) then 'venue'
+               elsif url.end_with?('.pdf') then 'paper'
                end
     assert icon, "#{project}: the button for #{url} must show an icon"
     assert expected.nil? || icon == expected, "#{project}: the button for #{url} must show the #{expected} icon, not #{icon}"

@@ -277,7 +277,9 @@ if (matchingCard) {
   [['10⁻³', 0.001], ['10⁻²', 0.01], ['10⁻¹', 0.1], ['1', 1], ['10', 10]].forEach(([label, v]) => xTick(svg, label, xOf(v), box.left, box.bottom + 18));
   text('Relative strength β / β*', { x: (box.left + box.right) / 2, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
   el('line', { x1: xOf(1), x2: xOf(1), y1: box.top, y2: box.bottom, class: 'dc-ref dc-ref--base' }, svg);
-  text('predicted β*', { x: xOf(1) + 6, y: box.top + 13, class: 'dc-note' }, svg);
+  // The note sits right of the predicted line, or left of it when the chart is too narrow (about 7.2px per character).
+  const roomRight = xOf(1) + 6 + 'predicted β*'.length * 7.2 <= W;
+  text('predicted β*', { x: roomRight ? xOf(1) + 6 : xOf(1) - 6, y: box.top + 13, class: 'dc-note', 'text-anchor': roomRight ? 'start' : 'end' }, svg);
   const upper = rows.map((r) => `${xOf(r.relative_strength)},${yOf(Math.min(r.error_mean + r.error_std, 0.25))}`);
   const lower = rows.map((r) => `${xOf(r.relative_strength)},${yOf(Math.max(r.error_mean - r.error_std, 0))}`).reverse();
   el('polygon', { points: [...upper, ...lower].join(' '), class: 'mc-band' }, svg);
@@ -577,17 +579,13 @@ const drawConnector = (transcript) => {
     const y2 = b.top + b.height / 2 - base.top;
     const bulge = base.width - 6;
     d = `M${x1} ${y1} C${bulge} ${y1} ${bulge} ${y2} ${x2} ${y2}`;
-    // The label sits under the start of the line, in the gap between turns, not beside the text in the gutter.
-    label = { x: x1 + 8, y: y1 + 20, anchor: 'start', back: x1 - 8 };
+    // The label sits under the steered pill, ending at its right edge: the line leaves the pill to the right,
+    // so the label stays clear of it and of the transcript's right edge, in the gap between turns.
+    label = { x: a.right - base.left, y: a.bottom - base.top + 15, anchor: 'end' };
   }
   el('path', { d, class: 'arc-line', fill: 'none', 'marker-end': `url(#arc-head-${Math.round(b.top)})` }, svg);
-  const tag = text('attention', { x: label.x, y: label.y, class: 'arc-label', 'text-anchor': label.anchor }, svg);
+  text('attention', { x: label.x, y: label.y, class: 'arc-label', 'text-anchor': label.anchor }, svg);
   transcript.append(svg);
-  // If the label would run past the transcript's right edge, it ends under the start of the line instead.
-  if (label.back !== undefined && label.x + tag.getComputedTextLength() > base.width - 4) {
-    tag.setAttribute('x', label.back);
-    tag.setAttribute('text-anchor', 'end');
-  }
 };
 
 // Carousels: buttons, arrow keys, and horizontal swipes; slides share one grid cell so height stays put.
