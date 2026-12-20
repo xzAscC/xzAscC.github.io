@@ -1,0 +1,25 @@
+_data/prefix_matching.json
+  s_69cbf0c996979b::t_d73c60da33859a 2,37-38,42-43,57-61,84-85,92-94,97-99,102-104,107-109,112-114,119-121,124-126,129-131,134-136,139-141,149-150,154-155,159-160,164-165,169-170,174-175,179-180,184-185,191-192,196-197,201-202,206-207,211-212,216-217,223-224,228-229,233-234,238-239,243-244,248-249,253-254,258-259,315
+_pages/prefix-steering.md
+  s_69cbf0c996979b::t_65c4f50d675df6 175,182,186,227,233,237,240,355,359,369,411,432
+_tests/prefix_project_test.rb
+  s_69cbf0c996979b::t_2edfb072b39ea9 26,40-41,55-56
+assets/js/prefix-overview.js
+  s_69cbf0c996979b::t_b76deece3419e0 346-351,353-356,363-366,374,376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8801545e3ef7f59687905232a559c92072bd96d5",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
