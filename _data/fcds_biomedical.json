@@ -1,0 +1,61 @@
+{
+  "source": "FCDS paper, Table 3: F1 (%) on the CDR and GDA test sets; null = not reported. LaTeX source lrec-coling2024-example.tex",
+  "rows": [
+    {
+      "method": "LSR",
+      "encoder": "BERT",
+      "ours": false,
+      "cdr_f1": 64.8,
+      "gda_f1": 82.2
+    },
+    {
+      "method": "SciBERT",
+      "encoder": "",
+      "ours": false,
+      "cdr_f1": 65.1,
+      "gda_f1": 82.5
+    },
+    {
+      "method": "ATLOP",
+      "encoder": "SciBERT",
+      "ours": false,
+      "cdr_f1": 69.4,
+      "gda_f1": 83.9
+    },
+    {
+      "method": "EIDER",
+      "encoder": "SciBERT",
+      "ours": false,
+      "cdr_f1": 70.63,
+      "gda_f1": 84.54
+    },
+    {
+      "method": "SagDRE",
+      "encoder": "SciBERT",
+      "ours": false,
+      "cdr_f1": 71.8,
+      "gda_f1": null
+    },
+    {
+      "method": "LARSON",
+      "encoder": "SciBERT",
+      "ours": false,
+      "cdr_f1": 71.59,
+      "gda_f1": 86.02
+    },
+    {
+      "method": "DREEAM",
+      "encoder": "SciBERT",
+      "ours": false,
+      "cdr_f1": 71.55,
+      "gda_f1": 84.51
+    },
+    {
+      "method": "FCDS",
+      "encoder": "SciBERT",
+      "ours": true,
+      "cdr_f1": 72.62,
+      "gda_f1": 87.39
+    }
+  ]
+}
