@@ -1,0 +1,101 @@
+{
+  "source": "main.tex (the paper’s Elsevier LaTeX source), table \\label{attr}: “Average AUC for attributed datasets (over 10 times)”",
+  "rows": [
+    {
+      "dataset": "Cora",
+      "backbone": "VGAE",
+      "without": 91.98,
+      "without_std": 0.54,
+      "with": 93.14,
+      "with_std": 0.9
+    },
+    {
+      "dataset": "Cora",
+      "backbone": "ARGVA",
+      "without": 92.45,
+      "without_std": 1.11,
+      "with": 93.01,
+      "with_std": 0.76
+    },
+    {
+      "dataset": "Cora",
+      "backbone": "GIC",
+      "without": 93.68,
+      "without_std": 0.5,
+      "with": 95.17,
+      "with_std": 1.71
+    },
+    {
+      "dataset": "CiteSeer",
+      "backbone": "VGAE",
+      "without": 91.21,
+      "without_std": 1.14,
+      "with": 93.25,
+      "with_std": 0.13
+    },
+    {
+      "dataset": "CiteSeer",
+      "backbone": "ARGVA",
+      "without": 91.71,
+      "without_std": 1.38,
+      "with": 92.47,
+      "with_std": 1.32
+    },
+    {
+      "dataset": "CiteSeer",
+      "backbone": "GIC",
+      "without": 95.05,
+      "without_std": 0.65,
+      "with": 96.78,
+      "with_std": 0.75
+    },
+    {
+      "dataset": "PubMed",
+      "backbone": "VGAE",
+      "without": 96.51,
+      "without_std": 0.14,
+      "with": 97.02,
+      "with_std": 0.18
+    },
+    {
+      "dataset": "PubMed",
+      "backbone": "ARGVA",
+      "without": 96.62,
+      "without_std": 0.12,
+      "with": 98.73,
+      "with_std": 0.09
+    },
+    {
+      "dataset": "PubMed",
+      "backbone": "GIC",
+      "without": 93.0,
+      "without_std": 0.36,
+      "with": 95.93,
+      "with_std": 2.45
+    },
+    {
+      "dataset": "Texas",
+      "backbone": "VGAE",
+      "without": 73.71,
+      "without_std": 9.29,
+      "with": 75.74,
+      "with_std": 7.18
+    },
+    {
+      "dataset": "Texas",
+      "backbone": "ARGVA",
+      "without": 68.05,
+      "without_std": 8.29,
+      "with": 71.09,
+      "with_std": 6.92
+    },
+    {
+      "dataset": "Texas",
+      "backbone": "GIC",
+      "without": 74.49,
+      "without_std": 10.39,
+      "with": 77.85,
+      "with_std": 6.13
+    }
+  ]
+}

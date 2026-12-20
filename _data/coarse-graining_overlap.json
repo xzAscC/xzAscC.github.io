@@ -1,0 +1,17 @@
+{
+  "source": "main.tex (the paper’s Elsevier LaTeX source), table \\label{table: avg_overlap}: “The average overlapping severeness in dataset”",
+  "rows": [
+    {
+      "dataset": "CiteSeer",
+      "overlap": 0.325
+    },
+    {
+      "dataset": "Cora",
+      "overlap": 0.378
+    },
+    {
+      "dataset": "PubMed",
+      "overlap": 0.402
+    }
+  ]
+}

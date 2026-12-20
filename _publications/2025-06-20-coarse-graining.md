@@ -14,6 +14,7 @@ authors:
 cover: /assets/images/publications/coarse-graining.svg
 paperurl: 'https://www.sciencedirect.com/science/article/abs/pii/S0925231225013384'
 codeurl: 'https://github.com/xzAscC/coarsen'
+projecturl: /projects/coarse-graining/
 permalink: /publications/coarse-graining/
 redirect_from:
   - "/publications/2025-06-20-Alleviating subgraph-induced oversmoothing in link prediction via coarse graining/"
