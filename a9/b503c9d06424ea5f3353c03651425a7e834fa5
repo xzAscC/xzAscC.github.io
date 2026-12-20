@@ -1,0 +1,53 @@
+_pages/prefix-steering.md
+  s_d842156d5b647c::t_0c4804bfc71fac 460-475
+  s_d842156d5b647c::t_a044fe1e1fbea9 186
+  s_d842156d5b647c::t_1f71e8417eea72 42-44
+  s_d842156d5b647c::t_078493b8877d7b 380
+  s_d842156d5b647c::t_11625e882e2e65 420-436,439
+  s_d842156d5b647c::t_2ea3cfb1cc36ef 12
+  s_d842156d5b647c::t_2bc42cf286ebe7 227,233,235-245
+  s_d842156d5b647c::t_c6b3cb23963061 366
+  s_d842156d5b647c::t_c097d06350f62d 370
+  s_d842156d5b647c::t_618e9570d53037 248,251
+  s_d842156d5b647c::t_d3291b01edc834 175
+  s_d842156d5b647c::t_75853fecdb7225 182
+_data/prefix_matching_joint.json
+  s_d842156d5b647c::t_0889ae0f0f86a6 1-268
+assets/css/prefix-project.css
+  s_d842156d5b647c::t_6d067efc1f796e 273-290
+_data/prefix_matching.json
+  s_d842156d5b647c::t_0889ae0f0f86a6 2,37-38,42-43,79-80,87-89,92-94,97-99,102-104,107-109,114-116,119-121,124-126,129-131,134-136,144-145,149-150,154-155,159-160,164-165,169-170,174-175,179-180,186-187,191-192,196-197,201-202,206-207,211-212,218-219,223-224,228-229,233-234,238-239,243-244,248-249,253-254,310
+_tests/prefix_project_test.rb
+  s_d842156d5b647c::t_32f05d44a9e032 20-23,26
+  s_d842156d5b647c::t_abc8d718a69ef7 58
+  s_d842156d5b647c::t_f5eee073efb744 36-37,39
+  s_d842156d5b647c::t_c3f2948c62199d 53-57,59-63
+_publications/2026-10-02-prefix-steering.md
+  s_d842156d5b647c::t_1b09a0ccf87a9f 33
+  s_d842156d5b647c::t_b337abd14c4fcc 4
+  s_d842156d5b647c::t_2bf61359ab5be0 13
+  s_d842156d5b647c::t_3606badb3bb02c 8
+assets/js/prefix-overview.js
+  s_d842156d5b647c::t_48523ace8edc44 346-353,355-358,365-368,376,378,385-409,411,413-418
+  s_d842156d5b647c::t_c4320f95a5ff53 410,412
+_data/prefix_truthfulqa.json
+  s_d842156d5b647c::t_95f86ae0701104 1-22
+_data/prefix_replay.json
+  s_d842156d5b647c::t_c7a101c8725ecf 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a9b503c9d06424ea5f3353c03651425a7e834fa5",
+  "prompts": {},
+  "sessions": {
+    "s_d842156d5b647c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a595aec8-546f-409a-9740-b5c849373348",
+        "model": "unknown"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
