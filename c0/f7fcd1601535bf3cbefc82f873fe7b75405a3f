@@ -1,0 +1,60 @@
+_data/self-reflection_prefix.json
+  s_942969bc5e0d82::t_d7d1dd885ed135 1-35
+_tests/self-reflection_project_test.rb
+  s_69cbf0c996979b::t_7abdf8f3d6d6e7 62
+  s_69cbf0c996979b::t_755657b6b37073 1-61,63-82
+assets/css/self-reflection-project.css
+  s_942969bc5e0d82::t_3b1cd3e43558e2 1-214
+  s_69cbf0c996979b::t_0de4fb380e8aaf 215-230
+_data/self-reflection_main.json
+  s_942969bc5e0d82::t_d7d1dd885ed135 1-664
+_publications/2025-06-13-self-reflection.md
+  s_942969bc5e0d82::t_e5d56e89e4a7d3 17
+  s_69cbf0c996979b::t_33f572db2f62fa 34
+_data/self-reflection_controls.json
+  s_942969bc5e0d82::t_d7d1dd885ed135 1-85
+_pages/self-reflection.md
+  s_942969bc5e0d82::t_9fd590a98b5c12 273
+  s_942969bc5e0d82::t_c5525cce8b8830 148
+  s_942969bc5e0d82::t_23f447ec6bbe05 120
+  s_942969bc5e0d82::t_8d4e17962f27b1 223
+  s_942969bc5e0d82::t_0d46139a330404 277
+  s_942969bc5e0d82::t_28a8edc539721d 1-81,83-119,121-127,129-147,149-222,224-238,240-264,266-272,274-276,278-285,289-291,295-298
+  s_69cbf0c996979b::t_6bc84962bed59c 82
+  s_942969bc5e0d82::t_38b8512baca071 265
+  s_942969bc5e0d82::t_856b21b4537afa 239
+  s_942969bc5e0d82::t_793f0c48a8e491 128
+  s_69cbf0c996979b::t_0e2fdc3b753e5a 286-288,292-294,299
+assets/js/self-reflection-charts.js
+  s_69cbf0c996979b::t_00fab5e6d00080 57-70,98,100-104,107-110,112-128,131-132,134,150-151,170,180,191-192,198-206,208-215,224,230-231,235,239,241-242,246,252,270
+  s_69cbf0c996979b::t_1965dc2b7ba15a 74-81,83-86
+  s_942969bc5e0d82::t_d8f94a4a193b09 1-56,71,87-90,92-97,99,129-130,133,135-149,152-169,171-175,177-179,181-190,193-197,207,216-223,225-229,232-234,236-238,240,243-245,247-251,253-269,271-305
+  s_69cbf0c996979b::t_9890208f870805 105-106,111
+  s_69cbf0c996979b::t_e92d5fba3d5004 72-73,82,91,176
+_data/self-reflection_analysis.json
+  s_942969bc5e0d82::t_d7d1dd885ed135 1-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0f7fcd1601535bf3cbefc82f873fe7b75405a3f",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    },
+    "s_942969bc5e0d82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84f51c2a-fd5e-459a-9073-1ae942aba38e",
+        "model": "unknown"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
