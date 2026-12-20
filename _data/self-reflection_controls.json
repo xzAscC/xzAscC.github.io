@@ -1,0 +1,85 @@
+{
+ "source": "Paper Table 8 (tab:control-directions), ProbingReflection TMLR LaTeX source main.tex: MATH500 Pass@1 (%) and length (tokens), mean ± std under stochastic decoding; random directions are norm-matched to SR and averaged over five draws, the other directions over three seeds.",
+ "rows": [
+  {
+   "model": "DeepSeek-R1-7B",
+   "direction": "None",
+   "pass1": 92.7,
+   "pass1_std": 1.9,
+   "length": 3585,
+   "length_std": 293
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "direction": "Random",
+   "pass1": 80.3,
+   "pass1_std": 7.4,
+   "length": 7312,
+   "length_std": 1418
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "direction": "Verbosity",
+   "pass1": 87.8,
+   "pass1_std": 3.6,
+   "length": 6124,
+   "length_std": 1206
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "direction": "Correctness",
+   "pass1": 91.1,
+   "pass1_std": 2.2,
+   "length": 4718,
+   "length_std": 537
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "direction": "SR",
+   "pass1": 93.5,
+   "pass1_std": 1.2,
+   "length": 8959,
+   "length_std": 916
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "direction": "None",
+   "pass1": 44.8,
+   "pass1_std": 1.9,
+   "length": 1294,
+   "length_std": 15
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "direction": "Random",
+   "pass1": 36.9,
+   "pass1_std": 6.8,
+   "length": 2811,
+   "length_std": 392
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "direction": "Verbosity",
+   "pass1": 41.7,
+   "pass1_std": 3.9,
+   "length": 5476,
+   "length_std": 489
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "direction": "Correctness",
+   "pass1": 46.2,
+   "pass1_std": 2.5,
+   "length": 2093,
+   "length_std": 301
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "direction": "SR",
+   "pass1": 56.6,
+   "pass1_std": 2.7,
+   "length": 2671,
+   "length_std": 462
+  }
+ ]
+}
