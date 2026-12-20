@@ -19,7 +19,7 @@
   <link rel="preload" href="{{ '/assets/fonts/editorial/CrimsonPro-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/editorial/Inter-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   {% assign asset_version = site.time | date: '%s' %}<link rel="stylesheet" href="{{ '/assets/css/project.css' | relative_url }}?v={{ asset_version }}">
-  {% if page.katex %}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">{% endif %}
+  {% if page.katex %}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">{% endif %}
   {% if page.project_stylesheet %}<link rel="stylesheet" href="{{ page.project_stylesheet | relative_url }}?v={{ asset_version }}">{% endif %}
   <script>
     // Apply the saved or system theme before the page paints.
@@ -92,8 +92,8 @@
   </main>
   <footer class="project-footer"><span>{{ page.project_name | escape }}</span><span class="project-footer__note">{% if page.footer_logo %}<a class="project-footer__home" href="{{ page.footer_link | default: '/' | relative_url }}" aria-label="Home"><img class="project-footer__logo project-footer__logo--light" src="{{ page.footer_logo.light | relative_url }}" alt="" width="22" height="22"><img class="project-footer__logo project-footer__logo--dark" src="{{ page.footer_logo.dark | relative_url }}" alt="" width="22" height="22"></a>{% endif %}{{ page.footer_note | escape }}</span></footer>
   <script src="{{ '/assets/js/project.js' | relative_url }}?v={{ asset_version }}" defer></script>
-  {% if page.katex %}<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" defer></script>
+  {% if page.katex %}<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" defer></script>
   <script src="{{ '/assets/js/project-math.js' | relative_url }}?v={{ asset_version }}" defer></script>{% endif %}
   {% for script in page.project_scripts %}<script src="{{ script | relative_url }}?v={{ asset_version }}" defer></script>{% endfor %}
 </body>

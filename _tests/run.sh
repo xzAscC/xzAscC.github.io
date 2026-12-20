@@ -10,3 +10,4 @@ ruby _tests/coarse-graining_project_test.rb
 ruby _tests/fcds_project_test.rb
 ruby _tests/abstopk_project_test.rb
 ruby _tests/self-reflection_project_test.rb
+ruby _tests/cdn_integrity_test.rb
