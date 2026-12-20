@@ -1,0 +1,29 @@
+_includes/project-icon.html
+  s_69cbf0c996979b::t_554260abb47ea8 1
+_pages/abstopk.md
+  s_69cbf0c996979b::t_7acdf2cea9d136 45
+_pages/fcds.md
+  s_69cbf0c996979b::t_4fe6f418811a64 45
+_pages/prefix-steering.md
+  s_69cbf0c996979b::t_485e4d8eedafd8 43,48-50
+_pages/self-reflection.md
+  s_69cbf0c996979b::t_91f2680ae063ef 42
+_tests/structural_content_test.rb
+  s_69cbf0c996979b::t_25223b254e7754 209,221-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30b00f8ed398681752022f511dcbe91933f7b98d",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
