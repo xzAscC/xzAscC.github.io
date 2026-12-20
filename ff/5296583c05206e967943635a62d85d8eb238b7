@@ -1,0 +1,27 @@
+_tests/structural_content_test.rb
+  s_69cbf0c996979b::t_1da6588b2f9b6b 224,233
+assets/css/abstopk-project.css
+  s_69cbf0c996979b::t_cc65410af854a9 120
+assets/css/prefix-project.css
+  s_69cbf0c996979b::t_d007c58072a8e6 123
+assets/js/coarse-graining-charts.js
+  s_69cbf0c996979b::t_3df78995a04835 56-57
+assets/js/prefix-overview.js
+  s_69cbf0c996979b::t_6497ad937a155a 280-282,582-584,587
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff5296583c05206e967943635a62d85d8eb238b7",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
