@@ -1,0 +1,21 @@
+_includes/footer/custom.html
+  s_69cbf0c996979b::t_3303458d197987 5-8
+_tests/cdn_integrity_test.rb
+  s_69cbf0c996979b::t_6ee2c3d3cc0a7b 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76c284939c3743c628908e9837e33114159156a9",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
