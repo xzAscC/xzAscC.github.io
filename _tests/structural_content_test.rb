@@ -206,6 +206,7 @@ end
 end
 assert !publications_page.include?('home-publication-card'),
        'Dedicated publications page must not use homepage-only research cards'
+icons = File.read(File.join(ROOT, '_includes/project-icon.html'))
 project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source|
   front = File.read(source)
   project = front[/^projecturl:\s*(\S+)/, 1]
@@ -217,6 +218,22 @@ project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source
   assert File.file?(site_file("#{project.delete_prefix('/')}index.html")), "Missing project page: #{project}"
   assert File.read(site_file("#{permalink.delete_prefix('/')}index.html")).include?(%(url=https://xudongzhu.com#{project}")),
          "Old address #{permalink} must redirect to #{project}"
+  # Resource buttons in one order on every project page: paper, venue page, arXiv, code; each with its own icon.
+  page = File.read(site_file("#{project.delete_prefix('/')}index.html"))
+  buttons = page[%r{<div class="project-resources">.*?</div>}m].scan(%r{<a class="project-resource[^"]*" href="([^"]*)"[^>]*>(.*?)</a>}m)
+  kinds = buttons.map do |url, inner|
+    kind = if url == '#citation' then :bibtex
+           elsif url.include?('arxiv.org') then :arxiv
+           elsif url.include?('github.com') then :code
+           elsif url.match?(/openreview\.net|aclanthology\.org/) then :venue
+           else :paper
+           end
+    icon = icons[/'#{kind == :bibtex ? 'cite' : kind}' %\}(<svg.*?<\/svg>)/, 1]
+    assert icon && inner.include?(icon), "#{project}: the #{kind} button must show the #{kind} icon"
+    kind
+  end
+  order = %i[paper venue arxiv code bibtex]
+  assert kinds == kinds.sort_by { |kind| order.index(kind) }, "#{project}: buttons must run paper, venue, arXiv, code, BibTeX (got #{kinds.join(', ')})"
   [project, permalink]
 end
 

@@ -42,7 +42,7 @@ resources:
     icon: paper
     url: /files/papers/abstopk.pdf
   - label: OpenReview
-    icon: paper
+    icon: venue
     url: https://openreview.net/forum?id=EEs6I4cO7S
   - label: Code
     icon: code

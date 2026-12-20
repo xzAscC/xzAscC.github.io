@@ -40,14 +40,14 @@ resources:
     icon: paper
     url: /files/papers/prefix-steering.pdf
   - label: OpenReview
-    icon: paper   # project-icon.html has no OpenReview icon yet
+    icon: venue
     url: https://openreview.net/forum?id=p7JrtVxUGq
-  - label: Code
-    icon: code
-    url: https://github.com/xzAscC/Prefix
   - label: arXiv
     icon: arxiv
     url: https://arxiv.org/abs/2610.04967
+  - label: Code
+    icon: code
+    url: https://github.com/xzAscC/Prefix
   - label: Thread
     icon: thread
     pending: true
