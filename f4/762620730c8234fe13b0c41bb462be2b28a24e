@@ -1,0 +1,23 @@
+_tests/self-reflection_project_test.rb
+  s_69cbf0c996979b::t_8431c0efed9170 82-88
+assets/css/self-reflection-project.css
+  s_69cbf0c996979b::t_e00bd5c2ac17db 109-110,124,134-142
+assets/js/self-reflection-charts.js
+  s_69cbf0c996979b::t_52a609706a35d2 102-103,106,108,112,117,120,127,131,152,171,174,176,226-227,229,239-240,247-248,252-253,256,268,270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f4762620730c8234fe13b0c41bb462be2b28a24e",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "unknown"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
