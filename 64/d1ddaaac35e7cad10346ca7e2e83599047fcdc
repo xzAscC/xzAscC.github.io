@@ -1,0 +1,23 @@
+README.md
+  s_69cbf0c996979b::t_b4b70c06504766 15,20
+_data/news.yml
+  s_69cbf0c996979b::t_37d89e95205501 2-3
+_tests/structural_content_test.rb
+  s_69cbf0c996979b::t_8283c18aee3595 160-162,171-172,175,202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "64d1ddaaac35e7cad10346ca7e2e83599047fcdc",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
