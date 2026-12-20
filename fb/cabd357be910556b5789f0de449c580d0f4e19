@@ -1,0 +1,21 @@
+_tests/structural_content_test.rb
+  s_69cbf0c996979b::t_f5ff270ebcf382 480-487
+assets/js/comments.js
+  s_69cbf0c996979b::t_1a4291746d9892 109-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fbcabd357be910556b5789f0de449c580d0f4e19",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
