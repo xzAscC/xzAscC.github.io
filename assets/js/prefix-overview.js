@@ -27,6 +27,25 @@ const placeTooltip = (tip, svg, width, x, html) => {
   tip.style.left = `${left}px`;
   tip.classList.toggle('dc-tooltip--left', left > box.width * 0.6);
 };
+// Draw a chart at its holder's real width (and, for a chart that fills its card, real height), so chart
+// text keeps the pixel size the stylesheet gives it on every screen; draw again when that size changes.
+const drawAtSize = (holder, draw, { fill = false } = {}) => {
+  let last = '';
+  const render = () => {
+    // Content box: the holder may have padding (the phone card rules give some).
+    const style = getComputedStyle(holder);
+    const w = Math.round(holder.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    const h = fill ? Math.round(holder.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) : 0;
+    if (!w || `${w}x${h}` === last) return;
+    last = `${w}x${h}`;
+    draw(w, h);
+  };
+  render();
+  if (!('ResizeObserver' in window)) return null;
+  const observer = new ResizeObserver(() => requestAnimationFrame(render));
+  observer.observe(holder);
+  return observer;
+};
 const pointerX = (event, svg, width) => {
   const box = svg.getBoundingClientRect();
   return [((event.clientX - box.left) / box.width) * width, ((event.clientY - box.top) / box.height)];
@@ -37,14 +56,16 @@ const chartCard = document.querySelector('[data-duration-chart]');
 if (chartCard) {
   const data = readData(chartCard);
   const holder = chartCard.querySelector('.duration-chart');
-  const W = 440;
+  drawAtSize(holder, (W, H) => {
   const LEFT = 36;
   const RIGHT = W - 14;
+  // Two panels share the height between the first title and the token axis.
+  const axisY = H - 42;
+  const panelHeight = (axisY - 28 - 48) / 2;
   const PANELS = [
-    { key: 'control', title: 'Behavioral control (%)', top: 24, bottom: 118, domain: [70, 90], ticks: [70, 80, 90] },
-    { key: 'capability', title: 'General capability (%)', top: 166, bottom: 260, domain: [34, 40], ticks: [34, 36, 38, 40] },
+    { key: 'control', title: 'Behavioral control (%)', top: 28, bottom: 28 + panelHeight, domain: [70, 90], ticks: [70, 80, 90] },
+    { key: 'capability', title: 'General capability (%)', top: axisY - panelHeight, bottom: axisY, domain: [34, 40], ticks: [34, 36, 38, 40] },
   ];
-  const H = 292;
 
   // Fifteen prefix lengths, then Full after a small gap that marks the jump to every token.
   const step = (RIGHT - LEFT) / 15.8;
@@ -54,14 +75,14 @@ if (chartCard) {
   const yOf = (panel, value) => panel.bottom - ((value - panel.domain[0]) / (panel.domain[1] - panel.domain[0])) * (panel.bottom - panel.top);
   const fmt = (value) => value.toFixed(1);
 
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': 'Behavioral control rises over the first few steered tokens and then levels off, while general capability falls as more tokens are steered.' });
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg duration-svg--fill', role: 'img', 'aria-label': 'Behavioral control rises over the first few steered tokens and then levels off, while general capability falls as more tokens are steered.' });
 
   for (const panel of PANELS) {
-    text(panel.title, { x: 0, y: panel.top - 12, class: 'dc-title' }, svg);
+    text(panel.title, { x: 0, y: panel.top - 13, class: 'dc-title' }, svg);
     for (const tick of panel.ticks) {
       const y = yOf(panel, tick);
       el('line', { x1: LEFT, x2: RIGHT, y1: y, y2: y, class: 'dc-grid' }, svg);
-      text(String(tick), { x: LEFT - 6, y: y + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+      text(String(tick), { x: LEFT - 6, y: y + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
     }
 
     // Reference levels: prompting, and the unsteered model when it falls on the scale.
@@ -76,7 +97,7 @@ if (chartCard) {
     });
     if (onScale.length) {
       const y = Math.min(...onScale.map((ref) => yOf(panel, ref.value)));
-      text(onScale.map((ref) => ref.label).join(' · '), { x: RIGHT, y: y - 5, class: 'dc-note', 'text-anchor': 'end' }, svg);
+      text(onScale.map((ref) => ref.label).join(' · '), { x: RIGHT, y: y - 6, class: 'dc-note', 'text-anchor': 'end' }, svg);
     }
     refs.filter((ref) => !onScale.includes(ref)).forEach((ref) => {
       text(`${ref.label} (below scale)`, { x: RIGHT, y: panel.bottom - 6, class: 'dc-note', 'text-anchor': 'end' }, svg);
@@ -92,18 +113,17 @@ if (chartCard) {
     const fy = yOf(panel, full.row[panel.key]);
     el('path', { d: `M${full.x} ${fy - 5.5}L${full.x + 5.5} ${fy}L${full.x} ${fy + 5.5}L${full.x - 5.5} ${fy}Z`, class: 'dc-full' }, svg);
     if (panel.key === 'control') {
-      text('1 token', { x: prefix[0].x + 2, y: yOf(panel, prefix[0].row.control) + 17, class: 'dc-label' }, svg);
+      text('1 token', { x: prefix[0].x + 2, y: yOf(panel, prefix[0].row.control) + 19, class: 'dc-label' }, svg);
     }
   }
 
   // Shared token axis under the lower panel.
-  const axisY = PANELS[1].bottom;
   columns.forEach((c) => {
     if (c.kind === 'full' || c.row.tokens === 1 || c.row.tokens % 5 === 0) {
-      text(c.label, { x: c.x, y: axisY + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
+      text(c.label, { x: c.x, y: axisY + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
     }
   });
-  text('Tokens steered', { x: (LEFT + RIGHT) / 2, y: axisY + 30, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+  text('Tokens steered', { x: (LEFT + RIGHT) / 2, y: axisY + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
 
   // Hover: a guide across both panels and a tooltip with both values for that column.
   const guide = el('line', { y1: PANELS[0].top - 4, y2: PANELS[1].bottom, class: 'dc-guide', visibility: 'hidden' }, svg);
@@ -128,6 +148,7 @@ if (chartCard) {
   hit.addEventListener('pointerleave', hide);
 
   holder.replaceChildren(svg, tip);
+  }, { fill: true });
 }
 
 // Strength trade-off: control against capability for each method across five strengths.
@@ -135,9 +156,9 @@ const strengthCard = document.querySelector('[data-strength-chart]');
 if (strengthCard) {
   const rows = readData(strengthCard).tradeoff;
   const holder = strengthCard.querySelector('.strength-chart');
-  const W = 440;
-  const H = 318;
-  const box = { left: 38, right: 426, top: 30, bottom: 280 };
+  drawAtSize(holder, (W) => {
+  const H = 330;
+  const box = { left: 38, right: W - 14, top: 32, bottom: H - 42 };
   const xDomain = [33.6, 40.4];
   const yDomain = [30, 100];
   const xOf = (v) => box.left + ((v - xDomain[0]) / (xDomain[1] - xDomain[0])) * (box.right - box.left);
@@ -150,17 +171,18 @@ if (strengthCard) {
   // The region Prefix-5 at the highest strength beats on both axes.
   const best = rows.find((r) => r.method === 'Prefix-5' && r.strength === 10);
   el('rect', { x: box.left, y: yOf(best.behavioral_control), width: xOf(best.general_capability) - box.left, height: box.bottom - yOf(best.behavioral_control), class: 'sc-shade' }, svg);
-  text('Worse on both axes than', { x: box.left + 8, y: box.bottom - 22, class: 'dc-note' }, svg);
+  text('Worse on both axes than', { x: box.left + 8, y: box.bottom - 26, class: 'dc-note' }, svg);
   text('Prefix-5 at α = 10', { x: box.left + 8, y: box.bottom - 9, class: 'dc-note' }, svg);
 
   [40, 60, 80, 100].forEach((t) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(t), y2: yOf(t), class: 'dc-grid' }, svg);
-    text(String(t), { x: box.left - 6, y: yOf(t) + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+    text(String(t), { x: box.left - 6, y: yOf(t) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  [34, 35, 36, 37, 38, 39, 40].forEach((t) => text(String(t), { x: xOf(t), y: box.bottom + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  // Every capability point on a wide chart, every other one on a narrow one.
+  (W < 380 ? [34, 36, 38, 40] : [34, 35, 36, 37, 38, 39, 40]).forEach((t) => text(String(t), { x: xOf(t), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
   el('line', { x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: 'dc-grid' }, svg);
-  text('General capability (MMLU-Pro, %)', { x: (box.left + box.right) / 2, y: box.bottom + 31, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
-  text('Behavioral control (HarmBench, %)', { x: 0, y: 12, class: 'dc-title' }, svg);
+  text('General capability (MMLU-Pro, %)', { x: (box.left + box.right) / 2, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+  text('Behavioral control (HarmBench, %)', { x: 0, y: 15, class: 'dc-title' }, svg);
 
   const points = [];
   const SERIES = [
@@ -193,7 +215,9 @@ if (strengthCard) {
     const y = yOf(r.behavioral_control);
     const name = r.method === 'Prompt' ? 'Prompting' : r.method;
     el('rect', { x: x - 4, y: y - 4, width: 8, height: 8, class: r.method === 'Prompt' ? 'sc-prompt' : 'sc-base' }, svg);
-    text(name, { x: x + 9, y: y + 4, class: 'dc-note' }, svg);
+    // Labels near the right edge go above the mark instead of beside it.
+    const edge = x + 9 + name.length * 7.5 > W;
+    text(name, edge ? { x: x + 4, y: y - 9, class: 'dc-note', 'text-anchor': 'end' } : { x: x + 9, y: y + 5, class: 'dc-note' }, svg);
     points.push({ x, y, html: `<strong>${name}</strong><span>Control ${r.behavioral_control.toFixed(1)}</span><span>Capability ${r.general_capability.toFixed(1)}</span>` });
   });
 
@@ -220,6 +244,7 @@ if (strengthCard) {
   hit.addEventListener('pointerdown', show);
   hit.addEventListener('pointerleave', hide);
   holder.replaceChildren(svg, tip);
+  });
 }
 
 // Lemma 5 check: attention-output error against single-token strength relative to the prediction.
@@ -227,21 +252,21 @@ const matchingCard = document.querySelector('[data-matching-chart]');
 if (matchingCard) {
   const rows = readData(matchingCard).sort((a, b) => a.relative_strength - b.relative_strength);
   const holder = matchingCard.querySelector('.matching-chart');
-  const W = 440;
-  const H = 210;
-  const box = { left: 38, right: 426, top: 20, bottom: 172 };
+  drawAtSize(holder, (W) => {
+  const H = 220;
+  const box = { left: 38, right: W - 14, top: 24, bottom: H - 42 };
   const xOf = (v) => box.left + ((Math.log10(v) + 3) / 4) * (box.right - box.left);
   const yOf = (v) => box.bottom - (v / 0.25) * (box.bottom - box.top);
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': 'Attention-output error is lowest when the single-token strength equals the predicted value.' });
-  text('Attention-output error', { x: 0, y: 9, class: 'dc-title' }, svg);
+  text('Attention-output error', { x: 0, y: 13, class: 'dc-title' }, svg);
   [0, 0.1, 0.2].forEach((t) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(t), y2: yOf(t), class: 'dc-grid' }, svg);
-    text(t === 0 ? '0' : t.toFixed(1).replace(/^0/, ''), { x: box.left - 6, y: yOf(t) + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+    text(t === 0 ? '0' : t.toFixed(1).replace(/^0/, ''), { x: box.left - 6, y: yOf(t) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  [['10⁻³', 0.001], ['10⁻²', 0.01], ['10⁻¹', 0.1], ['1', 1], ['10', 10]].forEach(([label, v]) => text(label, { x: xOf(v), y: box.bottom + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
-  text('Relative strength β / β*', { x: (box.left + box.right) / 2, y: box.bottom + 31, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+  [['10⁻³', 0.001], ['10⁻²', 0.01], ['10⁻¹', 0.1], ['1', 1], ['10', 10]].forEach(([label, v]) => text(label, { x: xOf(v), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  text('Relative strength β / β*', { x: (box.left + box.right) / 2, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
   el('line', { x1: xOf(1), x2: xOf(1), y1: box.top, y2: box.bottom, class: 'dc-ref dc-ref--base' }, svg);
-  text('predicted β*', { x: xOf(1) + 5, y: box.top + 9, class: 'dc-note' }, svg);
+  text('predicted β*', { x: xOf(1) + 6, y: box.top + 13, class: 'dc-note' }, svg);
   const upper = rows.map((r) => `${xOf(r.relative_strength)},${yOf(Math.min(r.error_mean + r.error_std, 0.25))}`);
   const lower = rows.map((r) => `${xOf(r.relative_strength)},${yOf(Math.max(r.error_mean - r.error_std, 0))}`).reverse();
   el('polygon', { points: [...upper, ...lower].join(' '), class: 'mc-band' }, svg);
@@ -267,6 +292,7 @@ if (matchingCard) {
     tip.hidden = true;
   });
   holder.replaceChildren(svg, tip);
+  });
 }
 
 // Generic line chart with optional ± std bands, linear or log axes, and nearest-point hover.
@@ -275,24 +301,23 @@ const scaleOf = (axis, from, to) => {
   const [d0, d1] = axis.domain.map(f);
   return (v) => from + ((f(v) - d0) / (d1 - d0)) * (to - from);
 };
-const lineChart = (holder, spec) => {
-  const W = spec.width || 300;
-  const H = spec.height || 230;
-  const box = { left: 40, right: W - 12, top: 26, bottom: H - 38 };
+const lineChart = (holder, spec) => drawAtSize(holder, (W) => {
+  const H = spec.height || 240;
+  const box = { left: 42, right: W - 12, top: 30, bottom: H - 42 };
   const xOf = scaleOf(spec.x, box.left, box.right);
   const yOf = scaleOf(spec.y, box.bottom, box.top);
   const clampY = (v) => Math.min(Math.max(v, spec.y.domain[0]), spec.y.domain[1]);
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': spec.label });
-  text(spec.title, { x: 0, y: 11, class: 'dc-title' }, svg);
+  text(spec.title, { x: 0, y: 14, class: 'dc-title' }, svg);
   spec.y.ticks.forEach(([v, label]) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(v), y2: yOf(v), class: 'dc-grid' }, svg);
-    text(label, { x: box.left - 6, y: yOf(v) + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+    text(label, { x: box.left - 6, y: yOf(v) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  spec.x.ticks.forEach(([v, label]) => text(label, { x: xOf(v), y: box.bottom + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
-  text(spec.x.label, { x: (box.left + box.right) / 2, y: box.bottom + 31, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+  spec.x.ticks.forEach(([v, label]) => text(label, { x: xOf(v), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  text(spec.x.label, { x: (box.left + box.right) / 2, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
   (spec.refs || []).forEach((ref) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(ref.y), y2: yOf(ref.y), class: 'dc-ref dc-ref--base', fill: 'none' }, svg);
-    text(ref.label, { x: box.right, y: yOf(ref.y) - 5, class: 'dc-note', 'text-anchor': 'end' }, svg);
+    text(ref.label, { x: box.right, y: yOf(ref.y) - 6, class: 'dc-note', 'text-anchor': 'end' }, svg);
   });
   const points = [];
   spec.series.forEach((s) => {
@@ -339,7 +364,7 @@ const lineChart = (holder, spec) => {
     nodes.unshift(legend);
   }
   holder.replaceChildren(...nodes);
-};
+});
 const fixed = (digits) => (v) => Number(v).toFixed(digits);
 const sig = (v) => (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
 
@@ -387,8 +412,7 @@ const dimCard = document.querySelector('[data-dim-chart]');
 if (dimCard) {
   const rows = readData(dimCard).dim;
   lineChart(dimCard.querySelector('.dim-chart'), {
-    width: 440,
-    height: 240,
+    height: 250,
     title: 'Cosine similarity, constructed r vs. DiM',
     label: 'The constructed displacement and the DiM direction have positive cosine similarity, 0.36 to 0.83, at every plotted layer.',
     x: { domain: [0.05, 1.05], ticks: [[0.2, '0.2'], [0.4, '0.4'], [0.6, '0.6'], [0.8, '0.8'], [1, '1.0']], label: 'Relative layer depth ℓ / L', name: 'Depth', format: fixed(1) },
@@ -412,25 +436,23 @@ const niceTicks = (lo, hi, count) => {
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
   return ticks;
 };
-const scatterPanel = ({ title, label, points, path = [] }) => {
-  const W = 240;
-  const H = 230;
-  const box = { left: 34, right: W - 10, top: 24, bottom: H - 36 };
+const scatterPanel = (wrap, { title, label, points, path = [] }) => drawAtSize(wrap, (W) => {
+  const H = 200;
+  const box = { left: 36, right: W - 10, top: 30, bottom: H - 26 };
+  const tickCount = W < 200 ? 3 : 4;
   const xs = points.map((p) => p.capability);
   const ys = points.map((p) => p.control);
   const xd = [Math.floor(Math.min(...xs) - 1), Math.ceil(Math.max(...xs) + 1)];
   const yd = [Math.max(0, Math.floor((Math.min(...ys) - 6) / 5) * 5), Math.min(100, Math.ceil((Math.max(...ys) + 4) / 5) * 5)];
   const xOf = scaleOf({ domain: xd }, box.left, box.right);
   const yOf = scaleOf({ domain: yd }, box.bottom, box.top);
-  const wrap = document.createElement('div');
-  wrap.className = 'models-panel';
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': label }, wrap);
-  text(title, { x: 0, y: 12, class: 'dc-title' }, svg);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': label });
+  text(title, { x: 0, y: 14, class: 'dc-title' }, svg);
   niceTicks(yd[0], yd[1], 4).forEach((v) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(v), y2: yOf(v), class: 'dc-grid' }, svg);
-    text(String(v), { x: box.left - 5, y: yOf(v) + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+    text(String(v), { x: box.left - 5, y: yOf(v) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  niceTicks(xd[0], xd[1], 4).forEach((v) => text(String(v), { x: xOf(v), y: box.bottom + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  niceTicks(xd[0], xd[1], tickCount).forEach((v) => text(String(v), { x: xOf(v), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
   if (path.length > 1) el('polyline', { points: path.map((p) => `${xOf(p.capability)},${yOf(p.control)}`).join(' '), class: 'mp-path', fill: 'none' }, svg);
   const hits = points.map((p) => {
     const x = xOf(p.capability);
@@ -444,7 +466,7 @@ const scatterPanel = ({ title, label, points, path = [] }) => {
   const ring = el('circle', { r: 8, class: 'sc-ring', fill: 'none', visibility: 'hidden' }, svg);
   const hit = el('rect', { x: 0, y: 0, width: W, height: box.bottom + 6, class: 'dc-hit', fill: 'transparent' }, svg);
   const tip = makeTooltip();
-  wrap.append(tip);
+  wrap.replaceChildren(svg, tip);
   const hide = () => {
     ring.setAttribute('visibility', 'hidden');
     tip.hidden = true;
@@ -462,7 +484,13 @@ const scatterPanel = ({ title, label, points, path = [] }) => {
   hit.addEventListener('pointermove', show);
   hit.addEventListener('pointerdown', show);
   hit.addEventListener('pointerleave', hide);
-  return wrap;
+});
+// A grid of scatter panels: place the empty panels, then draw each at its width.
+const panelGrid = (grid, specs, observers = []) => {
+  observers.forEach((o) => o?.disconnect());
+  const wraps = specs.map(() => Object.assign(document.createElement('div'), { className: 'models-panel' }));
+  grid.replaceChildren(...wraps);
+  return wraps.map((wrap, i) => scatterPanel(wrap, specs[i]));
 };
 
 // Models × tasks: pick a task and an operator, compare the four models side by side.
@@ -473,17 +501,18 @@ if (modelsCard) {
   const ORDER = ['Unsteered', 'Prompting', 'Full', 'Prefix-5', 'Prefix-1'];
   const state = { task: 'Safety', operator: 'Additive' };
   const grid = modelsCard.querySelector('.models-grid');
+  let observers = [];
   const draw = () => {
     modelsCard.querySelectorAll('[data-task]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.task === state.task)));
     modelsCard.querySelectorAll('[data-operator]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.operator === state.operator)));
-    grid.replaceChildren(...MODELS.map(([key, name]) => {
+    observers = panelGrid(grid, MODELS.map(([key, name]) => {
       const pts = rows
         .filter((r) => r.model === key && r.task === state.task && (r.operator === null || r.operator === state.operator))
         .sort((a, b) => ORDER.indexOf(a.method) - ORDER.indexOf(b.method))
         .map((r) => ({ name: r.operator ? `${r.method} · ${r.operator}` : r.method, mark: r.method, capability: r.general_capability, control: r.behavioral_control }));
       const path = ['Prefix-1', 'Prefix-5', 'Full'].map((m) => pts.find((p) => p.mark === m)).filter(Boolean);
-      return scatterPanel({ title: name, label: `${name}, ${state.task}, ${state.operator}: control against capability for each method.`, points: pts, path });
-    }));
+      return { title: name, label: `${name}, ${state.task}, ${state.operator}: control against capability for each method.`, points: pts, path };
+    }), observers);
   };
   modelsCard.querySelectorAll('[data-task]').forEach((b) => b.addEventListener('click', () => { state.task = b.dataset.task; draw(); }));
   modelsCard.querySelectorAll('[data-operator]').forEach((b) => b.addEventListener('click', () => { state.operator = b.dataset.operator; draw(); }));
@@ -496,7 +525,7 @@ if (policyCard) {
   const { rows } = readData(policyCard);
   const MARK = { 'Prefix-1': 'Prefix-1', 'Prefix-5': 'Prefix-5', Full: 'Full' };
   const ORDER = ['Linear Decay', 'Exponential Decay', 'DAS', 'ACT', 'Full', 'Prefix-5', 'Prefix-1'];
-  policyCard.querySelector('.policy-grid').replaceChildren(...rows.map((row) => scatterPanel({
+  panelGrid(policyCard.querySelector('.policy-grid'), rows.map((row) => ({
     title: row.task,
     label: `${row.task}: control against ${row.metric} capability for each strength policy.`,
     points: [...row.cells]
@@ -537,7 +566,8 @@ const drawConnector = (transcript) => {
     const y2 = b.top + b.height / 2 - base.top;
     const bulge = base.width - 6;
     d = `M${x1} ${y1} C${bulge} ${y1} ${bulge} ${y2} ${x2} ${y2}`;
-    label = { x: bulge - 8, y: (y1 + y2) / 2, anchor: 'end' };
+    // The label sits under the start of the line, in the gap between turns, not beside the text in the gutter.
+    label = { x: x1 + 8, y: y1 + 20, anchor: 'start' };
   }
   el('path', { d, class: 'arc-line', fill: 'none', 'marker-end': `url(#arc-head-${Math.round(b.top)})` }, svg);
   text('attention', { x: label.x, y: label.y, class: 'arc-label', 'text-anchor': label.anchor }, svg);
