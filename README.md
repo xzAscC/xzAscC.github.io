@@ -9,11 +9,11 @@ Welcome to my personal academic website repository! This site showcases my resea
 
 ## 🎯 About Me
 
-I am a PhD student in Computer Science at The Ohio State University, advised by Prof. [Zhihui Zhu](https://zhihuizhu.github.io/). My research studies how large language models represent concepts and how these representations evolve during generation and training.
+I am a PhD student in Computer Science at The Ohio State University, advised by Prof. [Zhihui Zhu](https://zhihuizhu.github.io/). My research looks at how large language models represent concepts and how these representations change during generation and training. With this understanding, I aim to explain and steer model behavior. More recently, I have been exploring how AI agents, guided by humans, can help carry out this research.
 
-- **Concept representations:** linear structure and bidirectional features, including AbsTopK (ICLR 2026).
-- **Generation dynamics:** self-reflection and behavioral steering (TMLR 2026), and [Prefix Steering](https://xudongzhu.com/projects/prefix-steering/) (ICLR 2027).
-- **Training dynamics:** how SFT and RL reshape representations, investigated in [Post-training Dynamics](https://github.com/xzAscC/PostDyn).
+- **Concept representations:** probing and sparse autoencoders, including [AbsTopK](https://xudongzhu.com/projects/abstopk/) (ICLR 2026) and [Self-reflection](https://xudongzhu.com/projects/self-reflection/) (TMLR 2026).
+- **Representation dynamics:** generation and training, including [Prefix Steering](https://xudongzhu.com/projects/prefix-steering/) (ICLR 2027) and [Post-training Dynamics](https://github.com/xzAscC/PostDyn) (ongoing).
+- **Agentic interpretability:** AI agents that analyze and edit model internals under human guidance (ongoing).
 
 ## 🔬 Publications
 

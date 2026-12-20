@@ -290,10 +290,12 @@ about_front_matter, about_body = about_source.split(/^---\s*$\n?/, 3).last(2)
 assert single_layout.include?('page.intro'), 'Homepage hero must read its introduction from page front matter'
 assert about_front_matter.include?('intro:'), 'Homepage front matter must define its hero introduction'
 assert about_front_matter.include?('interests:'), 'Homepage front matter must define research interest pills'
-assert about_front_matter.include?('representations evolve during'),
-       'Homepage introduction must describe how representations evolve'
-assert about_front_matter.include?('understanding and steering model behavior'),
-       'Homepage introduction must connect representations to understanding and steering behavior'
+assert about_front_matter.include?('representations change during'),
+       'Homepage introduction must describe how representations change'
+assert about_front_matter.include?('explain and steer model behavior'),
+       'Homepage introduction must connect representations to explaining and steering behavior'
+assert about_front_matter.include?('AI agents, guided by humans'),
+       'Homepage introduction must name the agentic interpretability direction, as the PDF CV does'
 assert about_body.strip == '{% include homepage-showcase.html %}',
        'Homepage body must only invoke the homepage showcase include'
 assert !single_layout.include?('Researcher &amp; PhD student'), 'Homepage must not render the removed eyebrow'
@@ -404,6 +406,9 @@ assert abstopk_page.include?('mathjax'), 'Paper pages with math must load MathJa
   assert cv_page.include?(content), "CV summary must mention: #{content}"
 end
 assert !cv_page.include?('Linear Representation Hypothesis'), 'CV must not show the outdated summary'
+assert cv_page.include?('Model-Editing Agents (ongoing)') && !cv_page.match?(/<a href=""[^>]*>Model-Editing Agents/),
+       'A related project without a public URL is plain text, not an empty link'
+assert !cv_page.match?(/<a href="">/), 'CV must not render empty links'
 
 self_reflection_page = CGI.unescapeHTML(File.read(site_file('publications/self-reflection/index.html')))
 assert self_reflection_page.match?(%r{<a [^>]*href="[^"]*/files/papers/self-reflection\.pdf"[^>]*download=}),

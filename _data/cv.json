@@ -3,7 +3,7 @@
     "name": "Xudong Zhu",
     "email": "zhu.3944@osu.edu",
     "website": "https://xudongzhu.com",
-    "summary": "My research examines how large language models represent concepts and how these representations evolve during generation and training. I focus on the linear structure of these representations and its role in understanding and steering model behavior, as well as how different training methods, such as SFT and RL, reshape these learned representations.",
+    "summary": "My research looks at how large language models represent concepts and how these representations change during generation and training. With this understanding, I aim to explain and steer model behavior. More recently, I have been exploring how AI agents, guided by humans, can help carry out this research.",
     "location": {
       "address": "Columbus, OH",
       "postalCode": "43210",
@@ -37,39 +37,43 @@
       "highlights": [
         {
           "title": "Concept representations",
-          "description": "Study how LLMs represent concepts, focusing on their linear structure, bidirectional features, and connections to model interpretability and behavioral control.",
+          "description": "Uncovering how LLMs encode concepts, via probing and sparse autoencoders, and steering behavior through these representations.",
           "related": [
             {
               "title": "AbsTopK",
               "status": "ICLR 2026",
-              "url": "https://xudongzhu.com/publications/abstopk/"
-            }
-          ]
-        },
-        {
-          "title": "Generation dynamics",
-          "description": "Study how concept representations evolve during generation and how steering propagates their influence on subsequent model behavior.",
-          "related": [
+              "url": "https://xudongzhu.com/projects/abstopk/"
+            },
             {
               "title": "Self-reflection",
               "status": "TMLR 2026",
-              "url": "https://xudongzhu.com/publications/self-reflection/"
-            },
-            {
-              "title": "Prefix Steering",
-              "status": "arXiv 2026",
-              "url": "https://xudongzhu.com/projects/prefix-steering/"
+              "url": "https://xudongzhu.com/projects/self-reflection/"
             }
           ]
         },
         {
-          "title": "Training dynamics",
-          "description": "Study how training methods such as SFT and RL reshape concept representations, their linear structure, and their influence on behavior over the course of training.",
+          "title": "Representation dynamics",
+          "description": "Tracing how concept representations evolve during generation and across training methods, and how steering shapes behavior.",
           "related": [
+            {
+              "title": "Prefix Steering",
+              "status": "ICLR 2027",
+              "url": "https://xudongzhu.com/projects/prefix-steering/"
+            },
             {
               "title": "Post-training Dynamics",
               "status": "ongoing",
               "url": "https://github.com/xzAscC/PostDyn"
+            }
+          ]
+        },
+        {
+          "title": "Agentic interpretability",
+          "description": "Using AI agents to help humans understand models by analyzing and editing their internals, channeling AI's capabilities into interpretability under human guidance.",
+          "related": [
+            {
+              "title": "Model-Editing Agents",
+              "status": "ongoing"
             }
           ]
         }
@@ -128,7 +132,7 @@
   "service": [
     {
       "role": "Reviewer",
-      "venues": "NeurIPS, ICLR, ICML",
+      "venues": "ICLR 2027, NeurIPS 2026, ICML 2026",
       "year": "2026"
     }
   ]
