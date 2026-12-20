@@ -157,8 +157,9 @@ publications_section = homepage[%r{<section class="showcase-section showcase-sec
 projects_section = homepage[%r{<section class="showcase-section showcase-section--projects".*?</section>}m]
 assert publications_section, 'Homepage must include a Publications section'
 assert projects_section, 'Homepage must include a Building in Public section'
-assert homepage.include?('showcase-section--preprints'),
-       'Homepage must show working papers separately from peer-reviewed publications'
+has_preprints = Dir.glob(File.join(ROOT, '_publications', '*.md')).any? { |f| File.read(f).match?(/^category:\s*preprints\s*$/) }
+assert homepage.include?('showcase-section--preprints') == has_preprints,
+       'Homepage must show working papers separately from peer-reviewed publications, and no empty preprints section'
 showcase_positions = %w[publications projects].map do |section|
   homepage.index(%(showcase-section--#{section}))
 end
@@ -167,10 +168,11 @@ assert showcase_positions == showcase_positions.sort,
 paper_titles.each do |title|
   assert publications_section.include?(title), "Publications section lost paper: #{title}"
 end
-featured_order = [paper_titles[0], paper_titles[2], paper_titles[3], paper_titles[1]]
+prefix_title = 'One Token Can Be Enough: Bridging Prompting and Activation Steering with Prefix Steering'
+featured_order = [prefix_title, paper_titles[0], paper_titles[2], paper_titles[3], paper_titles[1]]
 publication_positions = featured_order.map { |title| publications_section.index(title) }
 assert publication_positions == publication_positions.sort,
-       'Homepage publications must follow the curated order: AbsTopK, Self-Reflection, FCDS, coarse graining'
+       'Homepage publications must follow the curated order: Prefix Steering, AbsTopK, Self-Reflection, FCDS, coarse graining'
 assert publications_section.include?('TMLR'), 'Self-Reflection must be listed under its TMLR venue'
 education_section = homepage[%r{<section class="showcase-section showcase-section--education".*?</section>}m]
 assert education_section, 'Homepage must include an Education section'
@@ -197,7 +199,7 @@ paper_titles.each do |title|
 end
 # The year has its own column in these two lists, so the venue line leaves it out.
 [publications_page, cv_page].each do |html|
-  assert html.include?('>ICLR</p>') && html.include?('>Neurocomputing</p>') && html.include?('>arXiv preprint</p>'),
+  assert html.include?('>ICLR</p>') && html.include?('>Neurocomputing</p>') && html.include?('>TMLR</p>'),
          'Publication lists must name each venue'
   assert !html.match?(/__meta"[^>]*>[^<]*\b(19|20)\d\d\s*</), 'A venue beside a year column must not repeat the year'
 end
