@@ -1,0 +1,69 @@
+{
+  "source": "AbsTopK paper, ICLR 2026 version (LaTeX source iclr2026_conference.tex), Table 4 (tab:ps_eval_multi_layer_activation): Automated Interpretability accuracy and PS-EVAL F1, meta-llama/Llama-3.1-8B",
+  "rows": [
+    {
+      "activation": "Attention out",
+      "method": "AbsTopK",
+      "autointerp_l6": 0.82,
+      "autointerp_l28": 0.81,
+      "pseval_l6": 0.74,
+      "pseval_l28": 0.62
+    },
+    {
+      "activation": "Attention out",
+      "method": "TopK",
+      "autointerp_l6": 0.79,
+      "autointerp_l28": 0.77,
+      "pseval_l6": 0.69,
+      "pseval_l28": 0.61
+    },
+    {
+      "activation": "MLP out",
+      "method": "AbsTopK",
+      "autointerp_l6": 0.84,
+      "autointerp_l28": 0.83,
+      "pseval_l6": 0.68,
+      "pseval_l28": 0.47
+    },
+    {
+      "activation": "MLP out",
+      "method": "TopK",
+      "autointerp_l6": 0.83,
+      "autointerp_l28": 0.83,
+      "pseval_l6": 0.65,
+      "pseval_l28": 0.44
+    },
+    {
+      "activation": "Residual stream",
+      "method": "AbsTopK",
+      "autointerp_l6": 0.86,
+      "autointerp_l28": 0.87,
+      "pseval_l6": 0.81,
+      "pseval_l28": 0.58
+    },
+    {
+      "activation": "Residual stream",
+      "method": "TopK",
+      "autointerp_l6": 0.81,
+      "autointerp_l28": 0.8,
+      "pseval_l6": 0.76,
+      "pseval_l28": 0.56
+    },
+    {
+      "activation": "Transcoder",
+      "method": "AbsTopK",
+      "autointerp_l6": 0.79,
+      "autointerp_l28": 0.8,
+      "pseval_l6": 0.74,
+      "pseval_l28": 0.61
+    },
+    {
+      "activation": "Transcoder",
+      "method": "TopK",
+      "autointerp_l6": 0.79,
+      "autointerp_l28": 0.78,
+      "pseval_l6": 0.72,
+      "pseval_l28": 0.57
+    }
+  ]
+}
