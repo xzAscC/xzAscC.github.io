@@ -64,13 +64,13 @@ html[data-theme='dark'] .project-page {
 
 /* Schematic: target nodes in blue, each merge group in its own color. */
 .overview-schematic { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
-.sch-head { fill: var(--color-ink-soft); font-size: 9px; letter-spacing: .12em; }
+.sch-head { fill: var(--color-ink-soft); font-size: 12.5px; letter-spacing: .12em; }
 .sch-divider { stroke: var(--color-border); stroke-dasharray: 3 3; }
 .sch-edges path { fill: none; stroke: var(--color-ink-soft); stroke-width: 1.3; opacity: .7; }
 .sch-target-link { fill: none; stroke: var(--c-target); stroke-width: 1.4; stroke-dasharray: 3 3; }
-.sch-q { fill: var(--c-target); font-size: 11px; font-weight: 700; }
+.sch-q { fill: var(--c-target); font-size: 13px; font-weight: 700; }
 .sch-target circle { fill: var(--c-target); }
-.sch-t { fill: white; font-family: var(--font-display); font-size: 12px; font-style: italic; }
+.sch-t { fill: white; font-family: var(--font-display); font-size: 13px; font-style: italic; }
 .sch-g1 circle { fill: var(--c-g1); }
 .sch-g2 circle { fill: var(--c-g2); }
 .sch-g3 circle { fill: var(--c-g3); }
@@ -79,13 +79,13 @@ html[data-theme='dark'] .project-page {
 .sch-g2.sch-super circle { stroke: var(--c-g2); }
 .sch-g3.sch-super circle { stroke: var(--c-g3); }
 .sch-inner circle { fill: var(--color-ink-soft); }
-.sch-note { fill: var(--color-ink-soft); font-size: 9.5px; font-style: italic; }
+.sch-note { fill: var(--color-ink-soft); font-size: 13px; font-style: italic; }
 .sch-arrow { fill: none; stroke: var(--color-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Charts. */
-.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 13px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 14.5px; }
 .chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
-.chart-key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.chart-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .chart-key--with { background: var(--c-with); }
 .chart-key--without { border: 2px solid var(--c-without); background: var(--color-surface); }
 .chart-key--std { width: 16px; height: 0; border-radius: 0; border-top: 2px solid var(--color-ink-soft); opacity: .6; }
@@ -93,15 +93,19 @@ html[data-theme='dark'] .project-page {
 .chart-key--bar { background: var(--c-with); opacity: .85; }
 .chart-key--bar-base { background: var(--c-without); opacity: .55; }
 .cg-chart { position: relative; flex: 1; }
+/* A column chart that grows to the height of the card beside it instead of leaving a gap below. */
+.cg-chart--fill { min-height: 364px; }
+.cg-chart--fill > .cg-svg { position: absolute; inset: 0; height: 100%; }
 .cg-fallback { color: var(--color-ink-soft); font-size: 15px; }
 .cg-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
-.dc-title { fill: var(--color-ink); font-size: 12.5px; font-weight: 600; }
-.dc-group { fill: var(--color-ink); font-size: 11.5px; font-weight: 600; }
-.dc-tick { fill: var(--color-ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
-.dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 10.5px; }
-.dc-value { fill: var(--color-ink); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+/* Chart text: charts are drawn at their real pixel width, so these are the sizes on screen (as on the other project pages). */
+.dc-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
+.dc-group { fill: var(--color-ink); font-size: 14px; font-weight: 600; }
+.dc-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 14px; }
+.dc-value { fill: var(--color-ink); font-size: 13px; font-variant-numeric: tabular-nums; }
 .dc-value--ours { fill: var(--c-with); font-weight: 700; }
-.dc-label { fill: var(--color-ink-soft); font-size: 11px; }
+.dc-label { fill: var(--color-ink-soft); font-size: 14px; }
 .dc-label--ours { fill: var(--c-with); font-weight: 700; }
 .dc-grid { stroke: var(--color-border); stroke-width: 1; }
 .dc-ref { stroke: var(--color-ink-soft); stroke-width: 1.2; stroke-dasharray: 4 3; }
@@ -114,6 +118,11 @@ html[data-theme='dark'] .project-page {
 .dc-bar--base { fill: var(--c-without); opacity: .55; }
 .dc-whisker { fill: none; stroke: var(--color-ink); stroke-width: 1.2; opacity: .7; }
 .dc-band { fill: color-mix(in srgb, var(--color-ink-soft) 7%, transparent); }
+@media (max-width: 600px) {
+  .dc-label, .dc-tick, .dc-axis, .dc-note, .dc-group { font-size: 13px; }
+  .dc-title { font-size: 14px; }
+  .dc-value { font-size: 12.5px; }
+}
 .chart-data { overflow-x: auto; margin-top: 10px; color: var(--color-ink-soft); font-size: 14px; }
 .chart-data summary { cursor: pointer; width: max-content; }
 .chart-data table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -125,7 +134,8 @@ html[data-theme='dark'] .project-page {
 /* Small multiples: one panel per dataset, each with its own axis. */
 .cg-wide { margin-top: 28px; }
 .cg-panels { display: grid; gap: 18px 22px; }
-.cg-panels--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Four dataset panels in a row leave each plot under 100px wide, so they go two by two. */
+.cg-panels--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cg-panels--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Section building blocks. */
@@ -148,10 +158,6 @@ html[data-theme='dark'] .project-page {
 /* KaTeX: one math face, sized to sit level with Inter. */
 .project-body .katex { font-size: 1.1em; }
 
-/* Four dataset panels need about 200px each; go to two columns before they get cramped. */
-@media (max-width: 1000px) {
-  .cg-panels--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 860px) {
   .cg-overview, .card-pair, .claim-grid { grid-template-columns: minmax(0, 1fr); }
   .overview-card { padding: 20px 12px 18px; }
@@ -160,15 +166,14 @@ html[data-theme='dark'] .project-page {
   .overview-card > .overview-steps { padding-left: 28px; }
   .overview-card :is(h2, h3) { font-size: 24px; }
   .section-lede, .takeaway p { font-size: 17px; }
-  .cg-panels--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cg-panels--3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .cg-panels--4 { grid-template-columns: minmax(0, 1fr); }
-  /* The schematic scales down to about three quarters on phones; keep its labels legible. */
-  .sch-head { font-size: 12px; }
-  .sch-note { font-size: 12.5px; }
-  .sch-q { font-size: 13px; }
+  /* The schematic scales down to about three quarters on phones; these sizes keep its labels at 12px there. */
+  .sch-head { font-size: 16.5px; letter-spacing: .04em; }
+  .sch-note, .sch-t { font-size: 16.5px; }
+  .sch-q { font-size: 17px; }
 }
 
 /* Sidebar index: full section titles in sentence case, so each entry reads on its own. */

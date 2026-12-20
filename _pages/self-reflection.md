@@ -39,7 +39,7 @@ nav:
     toc: What the vector captures
 resources:
   - label: OpenReview
-    icon: paper
+    icon: venue
     url: https://openreview.net/forum?id=AwVIfBZwy0
   - label: arXiv
     icon: arxiv

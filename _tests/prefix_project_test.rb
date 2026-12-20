@@ -78,4 +78,11 @@ assert phone_css.include?('.prefix-overview { grid-template-columns: minmax(0, 1
        'On phones the overview cards must stack in one column'
 assert phone_css.include?('.overview-card > .overview-steps { padding-left: 28px; }'),
        'On phones the overview list numbers must stay inside the card'
+
+# Chart text is drawn at real pixel size, so the stylesheet's sizes are what readers see: 12.5px at least.
+chart_css = File.read(File.join(SITE, 'assets/css/prefix-project.css'))
+chart_css.scan(/\.(dc-[\w-]+|seg-label)[^{]*\{[^}]*font-size: ([\d.]+)px/).each do |name, size|
+  assert size.to_f >= 12.5, "Chart text .#{name} is #{size}px; keep chart text at 12.5px or more"
+end
+assert File.read(File.expand_path('../assets/js/prefix-overview.js', __dir__)).include?('const drawAtSize'), 'Charts must be drawn at their holder\'s pixel width'
 puts 'Prefix project checks passed.'

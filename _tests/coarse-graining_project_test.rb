@@ -91,4 +91,11 @@ assert !page.include?('noindex, nofollow'), 'Published paper page should be inde
 heading_levels = page.scan(/<h([1-6])[\s>]/).flatten.map(&:to_i)
 assert heading_levels.first == 1 && heading_levels.each_cons(2).all? { |above, below| below <= above + 1 },
        'Headings must not skip a level, so the page outline reads in order'
+
+# Chart text is drawn at real pixel size, so the stylesheet's sizes are what readers see: 12.5px at least.
+chart_css = File.read(File.join(ROOT, 'assets/css/coarse-graining-project.css'))
+chart_css.scan(/\.(dc-[\w-]+)[^{]*\{[^}]*font-size: ([\d.]+)px/).each do |name, size|
+  assert size.to_f >= 12.5, "Chart text .#{name} is #{size}px; keep chart text at 12.5px or more"
+end
+assert File.read(File.join(ROOT, 'assets/js/coarse-graining-charts.js')).include?('const mount = '), 'Charts must be drawn at their holder\'s pixel width'
 puts 'Coarse-graining project checks passed.'

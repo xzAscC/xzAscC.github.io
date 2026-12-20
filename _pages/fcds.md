@@ -42,7 +42,7 @@ resources:
     icon: paper
     url: /files/papers/fcds.pdf
   - label: ACL Anthology
-    icon: arxiv
+    icon: venue
     url: https://aclanthology.org/2024.lrec-main.627/
   - label: Code
     icon: code

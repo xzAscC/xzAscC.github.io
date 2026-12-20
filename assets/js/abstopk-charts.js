@@ -89,31 +89,31 @@ if (saeCard) {
     const scores = Object.fromEntries(data.rows.filter((r) => r.setting === setting).map((r) => [r.method, r.scores]));
     const W = Math.max(300, Math.round(holder.clientWidth || 1000));
     const narrow = W < 560;
-    const BAR = 12;
-    const GAP = 2;
+    const BAR = 13;
+    const GAP = 3;
     const GROUP = METHODS.length * BAR + (METHODS.length - 1) * GAP;
-    const ROW = GROUP + (narrow ? 14 : 18);
-    const box = { left: narrow ? 86 : 118, right: W - 40, top: 6 };
+    const ROW = GROUP + (narrow ? 16 : 20);
+    const box = { left: narrow ? 98 : 128, right: W - 44, top: 6 };
     box.bottom = box.top + data.tasks.length * ROW - (ROW - GROUP);
-    const H = box.bottom + 34;
+    const H = box.bottom + 44;
     const xOf = linear([0, 1], [box.left, box.right]);
     const best = data.tasks.filter((_, i) => scores.AbsTopK[i] >= Math.max(scores.TopK[i], scores.JumpReLU[i])).length;
     const modelName = MODELS.find(([key]) => key === state.model)[1];
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart-svg', role: 'img', 'aria-label': `${modelName}, layer ${state.layer.slice(1)}: AbsTopK scores at least as high as TopK and JumpReLU on ${best} of ${data.tasks.length} SAEBench tasks.` });
     [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
       el('line', { x1: xOf(t), x2: xOf(t), y1: box.top - 4, y2: box.bottom + 4, class: 'dc-grid' }, svg);
-      text(t === 0 ? '0' : t === 1 ? '1' : String(t).replace(/^0/, ''), { x: xOf(t), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
+      text(t === 0 ? '0' : t === 1 ? '1' : String(t).replace(/^0/, ''), { x: xOf(t), y: box.bottom + 20, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
     });
-    text('Score (higher is better)', { x: (box.left + box.right) / 2, y: box.bottom + 32, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+    text('Score (higher is better)', { x: (box.left + box.right) / 2, y: box.bottom + 39, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
     data.tasks.forEach((task, i) => {
       const y0 = box.top + i * ROW;
       const words = narrow && task.includes(' ') ? task.split(' ') : [task];
-      words.forEach((word, k) => text(word, { x: box.left - 10, y: y0 + GROUP / 2 + 4 + (k - (words.length - 1) / 2) * 14, class: 'dc-label', 'text-anchor': 'end' }, svg));
+      words.forEach((word, k) => text(word, { x: box.left - 10, y: y0 + GROUP / 2 + 5 + (k - (words.length - 1) / 2) * 17, class: 'dc-label', 'text-anchor': 'end' }, svg));
       METHODS.forEach(([key, cls], j) => {
         const v = scores[key][i];
         const y = y0 + j * (BAR + GAP);
         el('rect', { x: box.left, y, width: Math.max(0, xOf(v) - box.left), height: BAR, rx: 2, class: `bar--${cls}` }, svg);
-        text(fmt2(v), { x: xOf(v) + 5, y: y + BAR - 2, class: key === 'AbsTopK' ? 'dc-value dc-value--ours' : 'dc-value' }, svg);
+        text(fmt2(v), { x: xOf(v) + 5, y: y + BAR - 1.5, class: key === 'AbsTopK' ? 'dc-value dc-value--ours' : 'dc-value' }, svg);
       });
     });
     holder.replaceChildren(svg);
@@ -156,8 +156,8 @@ if (steeringCard) {
 
   const drawPanel = (wrap, s, W) => {
     const narrow = W < 200;
-    const H = Math.round(Math.max(172, Math.min(226, W)));
-    const box = { left: 32, right: W - 8, top: 40, bottom: H - 34 };
+    const H = Math.round(Math.max(190, Math.min(236, W)));
+    const box = { left: 40, right: W - 8, top: 46, bottom: H - 40 };
     const pts = ORDER.map((m) => ({ method: m, x: s.mmlu[m], y: s.harmbench[m] }));
     const xd = pad(pts.map((p) => p.x));
     const yd = pad(pts.map((p) => p.y));
@@ -165,22 +165,22 @@ if (steeringCard) {
     const yOf = linear(yd, [box.bottom, box.top]);
     const model = NAMES[s.model] || s.model;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart-svg', role: 'img', 'aria-label': `${model}, layer ${s.layer}: AbsTopK reaches ${fmt1(s.harmbench['AbsTopK SAE'])} on HarmBench and ${fmt1(s.mmlu['AbsTopK SAE'])} on MMLU; DiM reaches ${fmt1(s.harmbench.DiM)} and ${fmt1(s.mmlu.DiM)}.` });
-    text(`${model} · ${narrow ? 'L' : 'layer '}${s.layer}`, { x: 0, y: 13, class: 'dc-title' }, svg);
-    text('HarmBench ↑', { x: 0, y: 30, class: 'dc-axis' }, svg);
+    text(`${model} · ${narrow ? 'L' : 'layer '}${s.layer}`, { x: 0, y: 15, class: 'dc-title' }, svg);
+    text('HarmBench ↑', { x: 0, y: 34, class: 'dc-axis' }, svg);
     niceTicks(yd[0], yd[1], narrow ? 3 : 4).forEach((label) => {
       const y = yOf(Number(label));
       el('line', { x1: box.left, x2: box.right, y1: y, y2: y, class: 'dc-grid' }, svg);
-      text(label, { x: box.left - 5, y: y + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+      text(label, { x: box.left - 5, y: y + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
     });
     el('line', { x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: 'dc-grid' }, svg);
-    // About one tick label per 36 px, so labels such as "75.5" never touch.
-    niceTicks(xd[0], xd[1], Math.max(2, Math.floor((box.right - box.left) / 36))).forEach((label) => {
+    // About one tick label per 44 px, so labels such as "75.5" never touch.
+    niceTicks(xd[0], xd[1], Math.max(2, Math.floor((box.right - box.left) / 44))).forEach((label) => {
       const x = xOf(Number(label));
-      // Skip a label that would run past the panel's right edge (about 3 px per character either side).
-      if (x + label.length * 3 > W) return;
-      text(label, { x, y: box.bottom + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
+      // Skip a label that would run past the panel's right edge (about 4 px per character either side).
+      if (x + label.length * 4 > W) return;
+      text(label, { x, y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
     });
-    text('MMLU →', { x: box.right, y: box.bottom + 30, class: 'dc-axis', 'text-anchor': 'end' }, svg);
+    text('MMLU →', { x: box.right, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'end' }, svg);
     const hits = pts.map((p) => {
       const x = xOf(p.x);
       const y = yOf(p.y);
@@ -231,12 +231,12 @@ if (polarityCard) {
   const get = (name, layer, method) => categories.find((c) => c.category === name)[layer][method];
   const BAR = 24;
   const rows = [];
-  let y = 0;
+  let y = 6;
   [['layer12', 'Layer 12'], ['layer16', 'Layer 16']].forEach(([layer, label]) => {
-    rows.push({ header: label, y: y + 12 });
-    y += 22;
+    rows.push({ header: label, y: y + 14 });
+    y += 24;
     ['AbsTopK', 'TopK'].forEach((method) => {
-      y += 14;
+      y += 18;
       rows.push({
         method, label, y,
         double: get('Double-sided meaning (all)', layer, method),
@@ -249,26 +249,26 @@ if (polarityCard) {
     y += 6;
   });
   const axisY = y;
-  const H = axisY + 32;
+  const H = axisY + 42;
 
   const draw = () => {
     const W = Math.max(280, Math.round(holder.clientWidth || 440));
     // Room on the right for the centered "100%" tick label.
-    const box = { left: 66, right: W - 16 };
+    const box = { left: 76, right: W - 22 };
     const xOf = linear([0, 100], [box.left, box.right]);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart-svg', role: 'img', 'aria-label': 'At layers 12 and 16, 29.7 and 31.2 percent of AbsTopK features are double-sided, most of them with opposite meanings, against 5.3 and 4.1 percent for TopK; the share with no clear meaning is comparable.' });
     [0, 25, 50, 75, 100].forEach((t) => {
       el('line', { x1: xOf(t), x2: xOf(t), y1: 0, y2: axisY, class: 'dc-grid' }, svg);
-      text(`${t}%`, { x: xOf(t), y: axisY + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
+      text(`${t}%`, { x: xOf(t), y: axisY + 19, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
     });
-    text('Share of features', { x: (box.left + box.right) / 2, y: axisY + 29, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+    text('Share of features', { x: (box.left + box.right) / 2, y: axisY + 37, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
     const tip = makeTooltip();
     rows.forEach((r) => {
       if (r.header) {
         text(r.header, { x: 0, y: r.y, class: 'dc-title' }, svg);
         return;
       }
-      text(r.method, { x: box.left - 8, y: r.y + BAR / 2 + 4, class: r.method === 'AbsTopK' ? 'dc-label dc-value--ours' : 'dc-label', 'text-anchor': 'end' }, svg);
+      text(r.method, { x: box.left - 8, y: r.y + BAR / 2 + 5, class: r.method === 'AbsTopK' ? 'dc-label dc-value--ours' : 'dc-label', 'text-anchor': 'end' }, svg);
       // Opposite meaning is a subset of double-sided: draw it first, then the rest of the double-sided share.
       const segs = [
         { key: 'opposite', value: r.opposite, label: fmt1(r.opposite), tone: 'light' },
@@ -281,13 +281,13 @@ if (polarityCard) {
         const x0 = xOf(start);
         const x1 = xOf(start + s.value);
         el('rect', { x: x0, y: r.y, width: Math.max(0, x1 - x0), height: BAR, class: `seg--${s.key}` }, svg);
-        if (s.label && x1 - x0 > 24) text(s.label, { x: (x0 + x1) / 2, y: r.y + BAR / 2 + 4, class: `seg-label seg-label--${s.tone}`, 'text-anchor': 'middle' }, svg);
+        if (s.label && x1 - x0 > 28) text(s.label, { x: (x0 + x1) / 2, y: r.y + BAR / 2 + 4.5, class: `seg-label seg-label--${s.tone}`, 'text-anchor': 'middle' }, svg);
         start += s.value;
       });
       // Bracket over the whole double-sided share, labeled with its total.
       const bx1 = xOf(r.double);
       el('path', { d: `M${box.left} ${r.y - 3}V${r.y - 7}H${bx1}V${r.y - 3}`, class: 'dc-bracket' }, svg);
-      text(`${fmt1(r.double)} double-sided`, { x: bx1 + 4, y: r.y - 3, class: 'dc-note' }, svg);
+      text(`${fmt1(r.double)} double-sided`, { x: bx1 + 4, y: r.y - 4, class: 'dc-note' }, svg);
       const hit = el('rect', { x: box.left, y: r.y - 10, width: box.right - box.left, height: BAR + 12, class: 'dc-hit' }, svg);
       const html = `<strong>${r.label} · ${r.method}</strong><span>Double-sided ${fmt1(r.double)}</span><span>· opposite meaning ${fmt1(r.opposite)}</span><span>Single-sided ${fmt1(r.single)}</span><span>No clear meaning ${fmt1(r.none)}</span>`;
       const show = (event) => {

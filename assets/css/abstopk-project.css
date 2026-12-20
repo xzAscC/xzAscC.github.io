@@ -58,6 +58,8 @@ html[data-theme='dark'] .project-page { --c-abstopk: #e2674f; --c-topk: #7aa0dc;
 .section-lede code { font-size: .86em; }
 .nowrap { white-space: nowrap; }
 .card-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+/* Polarity chart above the examples: side by side, the examples' short slides left a blank under them. */
+.card-pair--stack { grid-template-columns: minmax(0, 1fr); }
 .claim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
 .claim-card { padding: 22px 22px 20px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
 .claim-card h3 { margin: 6px 0 10px; font-size: 22px; }
@@ -89,39 +91,38 @@ html[data-theme='dark'] .project-page { --c-abstopk: #e2674f; --c-topk: #7aa0dc;
 .overview-schematic { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
 /* The table card beside it is taller; center the schematic in the spare height instead of leaving it at the bottom. */
 .bidir-card .overview-schematic { margin-block: auto; }
-.sch-name { fill: var(--color-ink); font-size: 13px; font-weight: 600; }
+.sch-name { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
 .sch-name--ours { fill: var(--c-abstopk); }
-.sch-sub { fill: var(--color-ink-soft); font-size: 11px; }
+.sch-sub { fill: var(--color-ink-soft); font-size: 14px; }
 .sch-divider { stroke: var(--color-border); stroke-dasharray: 3 3; }
 .overview-schematic line { stroke-linecap: round; }
 .bd-word { stroke: var(--color-ink-soft); stroke-width: 1.4; stroke-dasharray: 4 3; }
-.bd-word-label { fill: var(--color-ink); font-size: 12px; font-style: italic; }
+.bd-word-label { fill: var(--color-ink); font-size: 14.5px; font-style: italic; }
 .bd-people { stroke: var(--c-relu); stroke-width: 2; }
-.bd-people-label { fill: var(--color-ink-soft); font-size: 11.5px; }
+.bd-people-label { fill: var(--color-ink-soft); font-size: 14px; }
 .bd-split { stroke: var(--c-topk); stroke-width: 2.2; }
-.bd-split-label { fill: var(--c-topk); font-size: 11.5px; font-weight: 600; }
+.bd-split-label { fill: var(--c-topk); font-size: 14px; font-weight: 600; }
 .bd-axis { stroke: var(--c-abstopk); stroke-width: 2.8; }
 .bd-axis-neg { stroke: var(--c-abstopk); stroke-width: 1.6; stroke-dasharray: 2 3; }
-.bd-axis-label { fill: var(--c-abstopk); font-size: 11.5px; font-weight: 700; }
-.bd-axis-sign { fill: var(--c-abstopk); font-size: 11px; }
+.bd-axis-label { fill: var(--c-abstopk); font-size: 14px; font-weight: 700; }
+.bd-axis-sign { fill: var(--c-abstopk); font-size: 14px; }
 .bd-origin { fill: var(--color-ink); }
-/* On phones the schematic shrinks to about three quarters; larger type in viewBox units keeps its labels readable. */
+/* On phones the schematic shrinks to about 0.7 px per unit; larger type in viewBox units keeps its labels at 12px or more. */
 @media (max-width: 520px) {
-  .bidir-card .sch-name { font-size: 17px; }
-  .bidir-card .sch-sub { font-size: 14px; }
-  .bd-word-label { font-size: 15px; }
-  .bd-people-label, .bd-split-label, .bd-axis-label { font-size: 14.5px; }
-  .bd-axis-sign { font-size: 13.5px; }
+  .bidir-card .sch-name { font-size: 18px; }
+  .bidir-card .sch-sub { font-size: 17px; }
+  .bd-word-label { font-size: 17.5px; }
+  .bd-people-label, .bd-split-label, .bd-axis-label, .bd-axis-sign { font-size: 17px; }
 }
 
-/* Charts: shared text and axis styles. */
+/* Charts: shared text and axis styles. Charts are drawn at their real pixel width, so these are the sizes on screen. */
 .chart-fallback { color: var(--color-ink-soft); font-size: 15px; }
-.chart-svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
-.dc-title { fill: var(--color-ink); font-size: 12.5px; font-weight: 600; }
-.dc-tick { fill: var(--color-ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
-.dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 10.5px; }
-.dc-label { fill: var(--color-ink); font-size: 12px; }
-.dc-value { fill: var(--color-ink-soft); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.chart-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+.dc-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
+.dc-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 14px; }
+.dc-label { fill: var(--color-ink); font-size: 14px; }
+.dc-value { fill: var(--color-ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
 .dc-value--ours { fill: var(--c-abstopk); font-weight: 700; }
 .dc-grid { stroke: var(--color-border); stroke-width: 1; }
 .dc-bracket { fill: none; stroke: var(--color-ink-soft); stroke-width: 1; opacity: .6; }
@@ -131,7 +132,7 @@ html[data-theme='dark'] .project-page { --c-abstopk: #e2674f; --c-topk: #7aa0dc;
 .dc-tooltip[hidden] { display: none; }
 .dc-tooltip--above { transform: translateY(calc(-100% - 12px)); }
 .dc-tooltip strong { color: var(--color-ink); }
-.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 13px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 14.5px; }
 .chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
 .chart-key { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
 .chart-key--pt { width: 9px; height: 9px; border-radius: 50%; }
@@ -177,7 +178,13 @@ html[data-theme='dark'] .project-page { --c-abstopk: #e2674f; --c-topk: #7aa0dc;
 .seg--double { fill: var(--c-double); }
 .seg--single { fill: var(--c-single); }
 .seg--none { fill: var(--c-none); stroke: var(--color-border); stroke-width: .8; }
-.seg-label { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.seg-label { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Phones: slightly smaller chart text, as on the Prefix Steering page. */
+@media (max-width: 600px) {
+  .dc-tick, .dc-axis, .dc-note, .dc-label { font-size: 13px; }
+  .dc-title { font-size: 14px; }
+  .dc-value, .seg-label { font-size: 12.5px; }
+}
 .seg-label--light { fill: var(--color-surface); }
 .seg-label--dark { fill: var(--color-ink); }
 @media (max-width: 860px) { .steering-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .steering-key { padding: 12px; } .steering-key p { font-size: 13px; } }
@@ -192,12 +199,13 @@ html[data-theme='dark'] .project-page { --c-abstopk: #e2674f; --c-topk: #7aa0dc;
 .carousel-slide { grid-area: 1 / 1; min-width: 0; }
 .carousel-slide[data-inactive] { visibility: hidden; }
 /* In one column nothing sits beside the card, so it follows the shown slide instead of the tallest one. */
+.card-pair--stack .carousel-slide[data-inactive] { display: none; }
 @media (max-width: 860px) { .carousel-slide[data-inactive] { display: none; } }
 .carousel-slide h3 { margin: 2px 0 14px; font-size: 25px; }
 .example-task { margin-top: 8px; color: var(--color-accent-strong); font-size: 13px; font-weight: 700; }
 [data-carousel]:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 .activations { padding: 14px 16px; border-radius: 10px; background: var(--color-bg); font-size: 14.5px; line-height: 1.5; }
-.activations-side { color: var(--color-ink-soft); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.activations-side { color: var(--color-ink-soft); font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .activations-side--pos { color: var(--c-abstopk); }
 .activations-side--neg { margin-top: 12px; color: var(--color-accent-strong); }
 .activations ul { margin: 6px 0 0; padding: 0; list-style: none; }
@@ -241,3 +249,5 @@ html[data-theme='dark'] .pdf-viewer__document { filter: brightness(.82); }
 /* KaTeX sized to sit level with Inter. */
 .project-body .katex { font-size: 1.08em; }
 .prox-table .katex { font-size: 1.02em; }
+/* Phones: tighter cells and formulas, so the whole table fits the card instead of scrolling sideways. */
+@media (max-width: 520px) { .prox-table th, .prox-table td { padding-inline: 4px; } .prox-table thead th { white-space: normal; } .prox-table .katex { font-size: .9em; } }

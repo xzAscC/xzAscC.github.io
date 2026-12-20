@@ -206,6 +206,8 @@ end
 end
 assert !publications_page.include?('home-publication-card'),
        'Dedicated publications page must not use homepage-only research cards'
+icons = File.read(File.join(ROOT, '_includes/project-icon.html'))
+named_icons = icons.scan(/\{% when '(\w+)' %\}(<svg.*?<\/svg>)/m)
 project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source|
   front = File.read(source)
   project = front[/^projecturl:\s*(\S+)/, 1]
@@ -217,6 +219,27 @@ project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source
   assert File.file?(site_file("#{project.delete_prefix('/')}index.html")), "Missing project page: #{project}"
   assert File.read(site_file("#{permalink.delete_prefix('/')}index.html")).include?(%(url=https://xudongzhu.com#{project}")),
          "Old address #{permalink} must redirect to #{project}"
+  # Resource buttons in one order on every project page: paper, venue page, arXiv, code, any other link, BibTeX.
+  # Each button's icon is read from the icon include; links to arXiv, GitHub, OpenReview, ACL Anthology and the
+  # citation must show their own icon, and so must a paper PDF; other links (a publisher page, a thread) any icon.
+  page = File.read(site_file("#{project.delete_prefix('/')}index.html"))
+  buttons = page[%r{<div class="project-resources">.*?</div>}m].scan(%r{<a class="project-resource[^"]*" href="([^"]*)"[^>]*>(.*?)</a>}m)
+  kinds = buttons.map do |url, inner|
+    icon = named_icons.find { |_, svg| inner.include?(svg) }&.first
+    expected = if url == '#citation' then 'cite'
+               elsif url.include?('arxiv.org') then 'arxiv'
+               elsif url.include?('github.com') then 'code'
+               elsif url.match?(/openreview\.net|aclanthology\.org/) then 'venue'
+               elsif url.end_with?('.pdf') then 'paper'
+               end
+    assert icon, "#{project}: the button for #{url} must show an icon"
+    assert expected.nil? || icon == expected, "#{project}: the button for #{url} must show the #{expected} icon, not #{icon}"
+    icon
+  end
+  order = %w[paper venue arxiv code]
+  rank = ->(icon) { icon == 'cite' ? order.size + 1 : (order.index(icon) || order.size) }
+  assert kinds == kinds.each_with_index.sort_by { |kind, i| [rank.call(kind), i] }.map(&:first),
+         "#{project}: buttons must run paper, venue, arXiv, code, other links, BibTeX (got #{kinds.join(', ')})"
   [project, permalink]
 end
 

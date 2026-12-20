@@ -29,17 +29,23 @@ const responsive = (holder, draw) => {
   return () => render(true);
 };
 
-// Ticks at a round step that leaves at least ~44px between labels.
+// Ticks at the finest round step whose labels keep about 28px apart (8px per character at 14px);
+// if that leaves a single tick, the finest step whose labels still keep 8px apart.
 const ticksFor = (lo, hi, plotWidth) => {
-  const step = [0.5, 1, 2, 5, 10].find((s) => (hi - lo) / s <= plotWidth / 44) || 20;
-  const ticks = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(Math.round(v * 100) / 100);
-  return ticks;
+  const STEPS = [0.5, 1, 2, 5, 10, 20];
+  const make = (step) => {
+    const ticks = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(Math.round(v * 100) / 100);
+    return ticks;
+  };
+  const fits = (gap) => (step) => (hi - lo) / step * (Math.max(...make(step).map((t) => String(t).length)) * 8 + gap) <= plotWidth;
+  const ticks = make(STEPS.find(fits(28)) || 20);
+  return ticks.length >= 2 ? ticks : make(STEPS.find(fits(8)) || 20);
 };
 
 // Rows stacked top to bottom, each group under a small uppercase heading.
-const ROW = 28;
-const GROUP = 26;
+const ROW = 30;
+const GROUP = 28;
 const layoutRows = (groups, rowH) => {
   let y = 0;
   const items = [];
@@ -64,29 +70,29 @@ const rowChart = (width, spec) => {
   const nameOf = (row) => (narrow && row.short) || row.name;
   const rows = spec.groups.flatMap((g) => g.rows);
   const chars = Math.max(...rows.map((r) => nameOf(r).length));
-  const labelW = stack ? 0 : Math.min(narrow ? 132 : 200, Math.ceil(chars * 7.6) + 4);
+  const labelW = stack ? 0 : Math.min(narrow ? 140 : 210, Math.ceil(chars * 8.1) + 4);
   const cols = spec.columns || [];
   const colsW = cols.reduce((sum, c) => sum + c.width, 0);
   const x0 = stack ? 6 : labelW + 14;
   const x1 = width - (cols.length ? colsW + 18 : spec.rightPad);
   const rowH = (spec.rowHeight || ROW) + (stack ? 18 : 0);
-  const top = (spec.title ? 26 : 4) + (cols.length ? 18 : 0);
+  const top = (spec.title ? 30 : 4) + (cols.length ? 20 : 0);
   const { items, height } = layoutRows(spec.groups, rowH);
   const bottom = top + height;
-  const H = bottom + 40;
+  const H = bottom + 46;
   const [lo, hi] = spec.domain;
   const xOf = (v) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
   const svg = el('svg', { viewBox: `0 0 ${width} ${H}`, class: 'dot-svg', role: 'img', 'aria-label': spec.label });
-  if (spec.title) text(spec.title, { x: 0, y: 14, class: 'dp-title' }, svg);
+  if (spec.title) text(spec.title, { x: 0, y: 15, class: 'dp-title' }, svg);
   // Value columns are right-aligned; col.x is each column's right edge.
   let right = width;
   [...cols].reverse().forEach((col) => { col.x = right; right -= col.width; });
   cols.forEach((col) => text(col.label, { x: col.x, y: top - 6, class: 'dp-col', 'text-anchor': 'end' }, svg));
   ticksFor(lo, hi, x1 - x0).forEach((t) => {
     el('line', { x1: xOf(t), x2: xOf(t), y1: top, y2: bottom, class: 'dp-grid' }, svg);
-    text(String(t), { x: xOf(t), y: bottom + 16, class: 'dp-tick', 'text-anchor': 'middle' }, svg);
+    text(String(t), { x: xOf(t), y: bottom + 19, class: 'dp-tick', 'text-anchor': 'middle' }, svg);
   });
-  text(spec.axis, { x: (x0 + x1) / 2, y: bottom + 34, class: 'dp-axis', 'text-anchor': 'middle' }, svg);
+  text(spec.axis, { x: (x0 + x1) / 2, y: bottom + 39, class: 'dp-axis', 'text-anchor': 'middle' }, svg);
   (spec.refs || []).forEach((v) => el('line', { x1: xOf(v), x2: xOf(v), y1: top, y2: bottom, class: 'dp-ref' }, svg));
   items.forEach((item) => {
     if (item.kind === 'group') {
@@ -102,7 +108,7 @@ const rowChart = (width, spec) => {
     el('line', { x1: x0, x2: x1, y1: markY, y2: markY, class: 'dp-row' }, g);
     const labelClass = row.ours ? 'dp-label dp-label--ours' : 'dp-label';
     if (stack) text(nameOf(row), { x: 0, y: y - 7, class: labelClass }, g);
-    else text(nameOf(row), { x: labelW, y: y + 4.5, class: labelClass, 'text-anchor': 'end' }, g);
+    else text(nameOf(row), { x: labelW, y: y + 5, class: labelClass, 'text-anchor': 'end' }, g);
     spec.drawRow(g, row, markY, xOf, x0, cols);
   });
   return svg;
@@ -112,12 +118,12 @@ const rowChart = (width, spec) => {
 const drawDot = (g, row, y, xOf, x0) => {
   const { v } = row;
   if (v === null) {
-    text('not reported', { x: x0 + 4, y: y + 4, class: 'dp-missing' }, g);
+    text('not reported', { x: x0 + 4, y: y + 4.5, class: 'dp-missing' }, g);
     return;
   }
   const ours = row.ours ? ' dp-dot--ours' : '';
   el('circle', { cx: xOf(v), cy: y, r: row.ours ? 6.5 : 5.5, class: `dp-dot${ours}` }, g);
-  text(fmt(v), { x: xOf(v) + 10, y: y + 4, class: row.ours ? 'dp-value dp-value--ours' : 'dp-value' }, g);
+  text(fmt(v), { x: xOf(v) + 10, y: y + 4.5, class: row.ours ? 'dp-value dp-value--ours' : 'dp-value' }, g);
 };
 
 // Domain padded by about one point around the values shown, on whole numbers.
@@ -151,7 +157,7 @@ if (docredCard) {
       groups,
       domain: padDomain(rows.map((r) => r[metric]).filter((v) => v !== null)),
       axis: `DocRED ${name} (%)`,
-      rightPad: 52,
+      rightPad: 58,
       label: `DocRED ${name}: ${summary}.`,
       drawRow: drawDot,
     });
@@ -180,7 +186,7 @@ if (bioCard) {
       groups: [{ rows: rows.map((r) => ({ name: label(r), ours: r.ours, v: r[key], tip: `${label(r)}: ${r[key] === null ? 'not reported' : fmt(r[key])}` })).sort(byValue) }],
       domain: padDomain(shown.map((r) => r[key])),
       axis: `${dataset} test F1 (%)`,
-      rightPad: 52,
+      rightPad: 58,
       label: `${dataset} test F1: FCDS ${fmt(ours[key])}, the best other method, ${label(best)}, ${fmt(best[key])}.`,
       drawRow: drawDot,
     }));
@@ -199,8 +205,8 @@ if (ablationCard) {
     el('circle', { cx: xOf(row.f1), cy: y, r: row.ours ? 6.5 : 5.5, class: `dp-dot${ours}` }, g);
     el('circle', { cx: xOf(row.ign_f1), cy: y, r: row.ours ? 5.5 : 4.5, class: `dp-dot dp-dot--hollow${ours}` }, g);
     const cls = row.ours ? 'dp-value dp-value--ours' : 'dp-value';
-    text(fmt(row.f1), { x: cols[0].x, y: y + 4, class: cls, 'text-anchor': 'end' }, g);
-    text(fmt(row.ign_f1), { x: cols[1].x, y: y + 4, class: cls, 'text-anchor': 'end' }, g);
+    text(fmt(row.f1), { x: cols[0].x, y: y + 4.5, class: cls, 'text-anchor': 'end' }, g);
+    text(fmt(row.ign_f1), { x: cols[1].x, y: y + 4.5, class: cls, 'text-anchor': 'end' }, g);
   };
   responsive(ablationCard.querySelector('.dot-chart'), (width) => rowChart(width, {
     groups: [{ rows: rows.map((r, i) => ({
@@ -213,7 +219,7 @@ if (ablationCard) {
     })) }],
     domain: [Math.floor(Math.min(...values)) - 1, Math.ceil(Math.max(...values)) + 1],
     refs: [full.f1, full.ign_f1],
-    columns: [{ label: 'F1', width: 50 }, { label: 'IgnF1', width: 58 }],
+    columns: [{ label: 'F1', width: 54 }, { label: 'IgnF1', width: 62 }],
     rowHeight: 44,
     stackBelow: 400,
     axis: 'DocRED dev (%)',
@@ -233,7 +239,7 @@ if (distanceCard) {
     el('line', { x1: xOf(d.min), x2: xOf(d.max), y1: y, y2: y, class: `dp-range ${cls}` }, g);
     [d.min, d.max].forEach((v) => el('line', { x1: xOf(v), x2: xOf(v), y1: y - 5, y2: y + 5, class: `dp-range ${cls}` }, g));
     el('circle', { cx: xOf(d.avg), cy: y, r: 5.5, class: `dp-avg ${cls}` }, g);
-    text(`${fmt(d.avg)} ± ${fmt(d.std)}`, { x: cols[0].x, y: y + 4, class: d.document_node ? 'dp-value dp-value--ours' : 'dp-value', 'text-anchor': 'end' }, g);
+    text(`${fmt(d.avg)} ± ${fmt(d.std)}`, { x: cols[0].x, y: y + 4.5, class: d.document_node ? 'dp-value dp-value--ours' : 'dp-value', 'text-anchor': 'end' }, g);
   };
   const avgOf = (dataset, withNode) => rows.find((r) => r.dataset === dataset && r.document_node === withNode).avg;
   responsive(distanceCard.querySelector('.dot-chart'), (width) => rowChart(width, {
@@ -246,7 +252,7 @@ if (distanceCard) {
       })),
     })),
     domain: [Math.min(...rows.map((r) => r.min)) - 1, Math.max(...rows.map((r) => r.max)) + 1],
-    columns: [{ label: 'Avg ± std', width: 84 }],
+    columns: [{ label: 'Avg ± std', width: 96 }],
     axis: 'Entity distance',
     label: `Average entity distance with and without the document node: ${datasets.map((d) => `${d} ${fmt(avgOf(d, true))} vs. ${fmt(avgOf(d, false))}`).join(', ')}.`,
     drawRow: drawRange,

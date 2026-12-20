@@ -42,7 +42,7 @@ resources:
     icon: paper
     url: /files/papers/abstopk.pdf
   - label: OpenReview
-    icon: paper
+    icon: venue
     url: https://openreview.net/forum?id=EEs6I4cO7S
   - label: Code
     icon: code
@@ -92,15 +92,15 @@ bibtex: |
     <article class="overview-card bidir-card">
       <p class="overview-label">The consequence</p>
       <h3>Non-negativity splits a concept in two</h3>
-      <svg class="overview-schematic" viewBox="0 0 440 236" role="img" aria-labelledby="bidir-title">
+      <svg class="overview-schematic" viewBox="0 0 456 236" role="img" aria-labelledby="bidir-title">
         <title id="bidir-title">With man approximately male plus people and woman approximately female plus people, a non-negative SAE needs a male feature and a separate female feature pointing the opposite way; AbsTopK uses one gender feature, positive for man and negative for woman.</title>
         <defs>
           <marker id="bidir-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="context-stroke"/></marker>
         </defs>
         <text class="sch-name" x="0" y="14">Non-negative SAE</text>
-        <text class="sch-sub" x="0" y="29">two gender features</text>
+        <text class="sch-sub" x="0" y="34">two gender features</text>
         <text class="sch-name sch-name--ours" x="232" y="14">AbsTopK SAE</text>
-        <text class="sch-sub" x="232" y="29">one signed gender feature</text>
+        <text class="sch-sub" x="232" y="34">one signed gender feature</text>
         <line class="sch-divider" x1="220" y1="4" x2="220" y2="232"/>
         <g transform="translate(110 150)">
           <line class="bd-word" x1="0" y1="0" x2="12" y2="-82" marker-end="url(#bidir-head)"/>
@@ -125,7 +125,7 @@ bibtex: |
           <line class="bd-axis-neg" x1="0" y1="0" x2="-56" y2="40"/>
           <line class="bd-axis" x1="0" y1="0" x2="56" y2="-40" marker-end="url(#bidir-head)"/>
           <text class="bd-axis-label" x="60" y="-42">gender</text>
-          <text class="bd-axis-sign" x="60" y="-28">+ male</text>
+          <text class="bd-axis-sign" x="60" y="-21">+ male</text>
           <text class="bd-axis-sign" x="-52" y="60" text-anchor="middle">− female</text>
           <circle class="bd-origin" r="2.5"/>
         </g>
@@ -218,7 +218,7 @@ bibtex: |
 <section id="features" class="project-section">
   <h2>One feature, two directions</h2>
   <p class="section-lede">Do AbsTopK features actually use both signs? For SAEs on Gemma 2 2B, Gemini 2.5 Flash reads short documents on which a feature has large positive and large negative activations, then labels the feature double-sided if both polarities are meaningful, single-sided if only one is, or no clear meaning. Among double-sided features it also marks those whose two polarities express opposite meanings.</p>
-  <div class="card-pair">
+  <div class="card-pair card-pair--stack">
     <article class="overview-card" data-polarity-chart>
       <p class="overview-label">Feature polarity · Gemma 2 2B</p>
       <h3>Many more features read both ways</h3>

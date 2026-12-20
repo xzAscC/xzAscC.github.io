@@ -79,4 +79,11 @@ assert css.include?('.takeaway > span'), 'Style only the takeaway label, not the
 heading_levels = page.scan(/<h([1-6])[\s>]/).flatten.map(&:to_i)
 assert heading_levels.first == 1 && heading_levels.each_cons(2).all? { |above, below| below <= above + 1 },
        'Headings must not skip a level, so the page outline reads in order'
+
+# Chart text is drawn at real pixel size, so the stylesheet's sizes are what readers see: 12.5px at least.
+chart_css = File.read(File.join(SITE, 'assets/css/self-reflection-project.css'))
+chart_css.scan(/\.(dc-[\w-]+)[^{]*\{[^}]*font-size: ([\d.]+)px/).each do |name, size|
+  assert size.to_f >= 12.5, "Chart text .#{name} is #{size}px; keep chart text at 12.5px or more"
+end
+assert File.read(File.expand_path('../assets/js/self-reflection-charts.js', __dir__)).include?('const fit = '), 'Charts must be drawn at their holder\'s pixel width'
 puts 'Self-reflection project checks passed.'
