@@ -30,7 +30,7 @@ const mount = (holder, draw) => {
     holder.replaceChildren(...[].concat(draw(width)));
   };
   render();
-  new ResizeObserver(render).observe(holder);
+  if ('ResizeObserver' in window) new ResizeObserver(render).observe(holder);
 };
 
 // Rows grouped by dataset: a header line per dataset, then one line per backbone.

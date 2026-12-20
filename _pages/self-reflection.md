@@ -38,9 +38,6 @@ nav:
     label: Analysis
     toc: What the vector captures
 resources:
-  - label: Paper
-    icon: paper
-    url: /files/papers/self-reflection.pdf
   - label: OpenReview
     icon: paper
     url: https://openreview.net/forum?id=AwVIfBZwy0
@@ -50,11 +47,8 @@ resources:
   - label: Code
     icon: code
     url: https://github.com/xzAscC/ProbingReflection
-project_pdf: /files/papers/self-reflection.pdf
-pdf_preview: /assets/images/publications/self-reflection-paper-preview.jpg
-pdf_title: Probing and Controlling Self-Reflection in Language Models
-pdf_pages: 18
-pdf_caption: false
+# No embedded PDF yet: the hosted file is arXiv v1, whose title, numbers and tables differ from the TMLR
+# version this page describes. Add project_pdf again once the TMLR camera-ready is in files/papers/.
 footer_note: "Xudong Zhu · The Ohio State University"
 footer_logo:
   light: /images/logo-light.svg

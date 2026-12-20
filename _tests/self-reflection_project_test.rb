@@ -31,7 +31,7 @@ page.scan(/(?:href|src)="(\/[^"]+)"/).flatten.each do |url|
   path += 'index.html' if path.end_with?('/')
   assert File.file?(File.join(SITE, path)), "Missing local project resource: #{url}"
 end
-assert page.include?('src="/assets/images/publications/self-reflection-paper-preview.jpg"'), 'The PDF viewer shows the first page as a fallback'
+assert !page.include?('/files/papers/self-reflection.pdf'), 'The page must not offer the arXiv v1 PDF as the TMLR paper'
 nav = page[%r{<nav class="project-nav".*?</nav>}m]
 nav.scan(/href="#([\w-]+)"/).flatten.each do |id|
   assert page.include?(%(id="#{id}")), "Missing navigation target: #{id}"
@@ -42,7 +42,7 @@ authors = page[%r{<ul class="project-authors".*?</ul>}m]
 affiliations = page[%r{<ul class="project-affiliations".*?</ul>}m]
 assert !authors.include?('<sup>') && !affiliations.include?('<sup>'), 'A shared affiliation needs no numeric markers'
 
-body = page[%r{<div class="project-body".*?<section id="paper"}m]
+body = page[%r{<div class="project-body".*?<div class="project-citation"}m]
 assert !body.include?('class="paper-figure"') && !body.include?('<img'), 'Every result is a native chart or table, not a paper image'
 order = ['id="emergence"', 'id="control"', 'id="analysis"'].map { |id| body.index(id) }
 assert order.all? && order == order.sort, 'Follow the paper: emergence, then control, then analysis'

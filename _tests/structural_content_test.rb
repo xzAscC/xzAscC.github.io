@@ -213,7 +213,7 @@ project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source
   assert File.file?(site_file("#{project.delete_prefix('/')}index.html")), "Missing project page: #{project}"
   assert File.read(site_file("#{permalink.delete_prefix('/')}index.html")).include?(%(url=https://xudongzhu.com#{project}")),
          "Old address #{permalink} must redirect to #{project}"
-  project
+  [project, permalink]
 end
 
 # A paper's page title is the one in its BibTeX, which comes from the venue.
@@ -436,8 +436,11 @@ assert !homepage.match?(/"@type"\s*:\s*"Organization"/), 'A personal site is a P
 assert !sitemap_page.match?(%r{<a href="[^"]*"[^>]*>\s*</a>}), 'Sitemap must not list untitled entries'
 assert sitemap_page.include?('rel="permalink">Home</a>'), 'Sitemap must list the home page'
 assert !sitemap_page.include?('/publications/prefix-steering/'), 'Sitemap must not list redirect-only entries'
-project_urls.each do |project|
+sitemap_xml = File.read(site_file('sitemap.xml'))
+project_urls.each do |project, permalink|
   assert sitemap_page.include?(%(href="https://xudongzhu.com#{project}")), "Sitemap must list the project page #{project}"
+  assert !sitemap_page.include?(%(href="https://xudongzhu.com#{permalink}")) && !sitemap_xml.include?("<loc>https://xudongzhu.com#{permalink}</loc>"),
+         "Sitemaps must not list the redirect-only address #{permalink}"
 end
 
 assert main_css.include?('body>main{flex:1 0 auto}'), 'Footer must stay at the bottom of short pages'
