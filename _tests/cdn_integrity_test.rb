@@ -37,7 +37,7 @@ def check(path)
   end
   # An inline module that imports from another origin would pass the tag check without a hash.
   html.scan(%r{<script\b[^>]*>(.*?)</script>}im).flatten.each do |code|
-    assert !code.match?(%r{\bimport\b[^;]*?["'](?:https?:)?//}), "#{name}: an inline script imports code from another origin"
+    assert !code.match?(%r{\bimport\b[^;]*?["'`](?:https?:)?//}), "#{name}: an inline script imports code from another origin"
   end
   foreign.length
 end

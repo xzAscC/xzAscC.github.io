@@ -2,8 +2,10 @@
 {% comment %}
   Heavy client libraries load only on pages that use them. Detection runs on the
   rendered page HTML; front matter flags (math, plotly, mermaid) force a library on.
-  Each library is pinned to an exact version with an integrity hash, so a changed file
-  is refused. To upgrade, change the version and the hash together:
+  Each library is pinned to an exact version with an integrity hash, so a changed copy of
+  these files is refused. Files a library fetches by itself (MathJax's TeX extensions and
+  fonts, KaTeX's fonts) come from the same pinned path but carry no hash.
+  To upgrade, change the version and the hash together:
   curl -sL URL | openssl dgst -sha384 -binary | openssl base64 -A
 {% endcomment %}
 
