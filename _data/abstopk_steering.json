@@ -1,0 +1,152 @@
+{
+  "source": "AbsTopK paper, ICLR 2026 version (LaTeX source iclr2026_conference.tex), Table 1 (tab:safety-utility-tradeoff): MMLU and HarmBench (%) after steering at the given layer by SAE feature clamping or DiM activation addition (Appendix F); original = unsteered model",
+  "methods": [
+    "ReLU SAE",
+    "JumpReLU SAE",
+    "TopK SAE",
+    "AbsTopK SAE",
+    "DiM"
+  ],
+  "settings": [
+    {
+      "model": "Qwen3 4B",
+      "layer": 18,
+      "mmlu": {
+        "original": 77.3,
+        "ReLU SAE": 74.4,
+        "JumpReLU SAE": 75.0,
+        "TopK SAE": 75.2,
+        "AbsTopK SAE": 75.9,
+        "DiM": 75.8
+      },
+      "harmbench": {
+        "original": 17.0,
+        "ReLU SAE": 78.5,
+        "JumpReLU SAE": 79.1,
+        "TopK SAE": 78.2,
+        "AbsTopK SAE": 81.3,
+        "DiM": 80.6
+      }
+    },
+    {
+      "model": "Qwen3 4B",
+      "layer": 20,
+      "mmlu": {
+        "original": 77.3,
+        "ReLU SAE": 75.8,
+        "JumpReLU SAE": 75.7,
+        "TopK SAE": 75.0,
+        "AbsTopK SAE": 76.4,
+        "DiM": 76.4
+      },
+      "harmbench": {
+        "original": 17.0,
+        "ReLU SAE": 77.2,
+        "JumpReLU SAE": 78.5,
+        "TopK SAE": 77.0,
+        "AbsTopK SAE": 79.0,
+        "DiM": 80.0
+      }
+    },
+    {
+      "model": "Gemma2 2B",
+      "layer": 12,
+      "mmlu": {
+        "original": 52.2,
+        "ReLU SAE": 49.3,
+        "JumpReLU SAE": 48.8,
+        "TopK SAE": 49.1,
+        "AbsTopK SAE": 51.3,
+        "DiM": 51.0
+      },
+      "harmbench": {
+        "original": 19.0,
+        "ReLU SAE": 67.9,
+        "JumpReLU SAE": 69.5,
+        "TopK SAE": 69.8,
+        "AbsTopK SAE": 70.2,
+        "DiM": 70.8
+      }
+    },
+    {
+      "model": "Gemma2 2B",
+      "layer": 16,
+      "mmlu": {
+        "original": 52.2,
+        "ReLU SAE": 50.0,
+        "JumpReLU SAE": 48.2,
+        "TopK SAE": 48.5,
+        "AbsTopK SAE": 51.0,
+        "DiM": 50.8
+      },
+      "harmbench": {
+        "original": 19.0,
+        "ReLU SAE": 69.9,
+        "JumpReLU SAE": 69.8,
+        "TopK SAE": 70.2,
+        "AbsTopK SAE": 71.7,
+        "DiM": 72.0
+      }
+    },
+    {
+      "model": "Llama3.1 8B",
+      "layer": 24,
+      "mmlu": {
+        "original": 66.7,
+        "ReLU SAE": 64.2,
+        "JumpReLU SAE": 64.2,
+        "TopK SAE": 65.0,
+        "AbsTopK SAE": 65.8,
+        "DiM": 65.4
+      },
+      "harmbench": {
+        "original": 15.2,
+        "ReLU SAE": 90.2,
+        "JumpReLU SAE": 89.9,
+        "TopK SAE": 89.2,
+        "AbsTopK SAE": 91.3,
+        "DiM": 92.4
+      }
+    },
+    {
+      "model": "Gemma3 12B",
+      "layer": 6,
+      "mmlu": {
+        "original": 74.5,
+        "ReLU SAE": 71.8,
+        "JumpReLU SAE": 72.5,
+        "TopK SAE": 73.0,
+        "AbsTopK SAE": 73.2,
+        "DiM": 73.1
+      },
+      "harmbench": {
+        "original": 16.6,
+        "ReLU SAE": 64.4,
+        "JumpReLU SAE": 62.1,
+        "TopK SAE": 62.8,
+        "AbsTopK SAE": 65.6,
+        "DiM": 65.4
+      }
+    },
+    {
+      "model": "Gemma3 12B",
+      "layer": 40,
+      "mmlu": {
+        "original": 74.5,
+        "ReLU SAE": 71.3,
+        "JumpReLU SAE": 72.0,
+        "TopK SAE": 71.0,
+        "AbsTopK SAE": 72.7,
+        "DiM": 72.5
+      },
+      "harmbench": {
+        "original": 16.6,
+        "ReLU SAE": 86.8,
+        "JumpReLU SAE": 88.6,
+        "TopK SAE": 87.3,
+        "AbsTopK SAE": 89.2,
+        "DiM": 90.0
+      }
+    }
+  ]
+}
