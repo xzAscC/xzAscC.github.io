@@ -12,6 +12,11 @@ const text = (content, attrs, parent) => {
   return node;
 };
 const readData = (scope) => JSON.parse(scope.querySelector('script[type="application/json"]').textContent);
+// An x-axis tick label; one at the plot's left edge starts there, so it clears the lowest y-axis label.
+const xTick = (svg, label, x, left, y) => {
+  const atEdge = x - left < 10;
+  return text(label, { x: atEdge ? left - 2 : x, y, class: 'dc-tick', 'text-anchor': atEdge ? 'start' : 'middle' }, svg);
+};
 const makeTooltip = () => {
   const tip = document.createElement('div');
   tip.className = 'dc-tooltip';
@@ -215,9 +220,15 @@ if (strengthCard) {
     const y = yOf(r.behavioral_control);
     const name = r.method === 'Prompt' ? 'Prompting' : r.method;
     el('rect', { x: x - 4, y: y - 4, width: 8, height: 8, class: r.method === 'Prompt' ? 'sc-prompt' : 'sc-base' }, svg);
-    // Labels near the right edge go above the mark instead of beside it.
-    const edge = x + 9 + name.length * 7.5 > W;
-    text(name, edge ? { x: x + 4, y: y - 9, class: 'dc-note', 'text-anchor': 'end' } : { x: x + 9, y: y + 5, class: 'dc-note' }, svg);
+    // The label goes right of the mark, or left of it if the right edge is too close; if marks crowd both sides
+    // (narrow charts), it is left out: the legend names the square and hovering shows it.
+    const width = name.length * 7.5;
+    // Obstacles: the marks, and the two-line note at the bottom left of the shading.
+    const note = { x0: box.left, x1: box.left + 8 + 23 * 7.5, y0: box.bottom - 40, y1: box.bottom };
+    const clear = (x0, x1) => points.every((p) => p.y < y - 16 || p.y > y + 11 || p.x < x0 - 6 || p.x > x1 + 6)
+      && (x1 < note.x0 || x0 > note.x1 || y + 5 < note.y0 || y - 10 > note.y1);
+    if (x + 9 + width <= W) text(name, { x: x + 9, y: y + 5, class: 'dc-note' }, svg);
+    else if (clear(x - 9 - width, x - 9)) text(name, { x: x - 9, y: y + 5, class: 'dc-note', 'text-anchor': 'end' }, svg);
     points.push({ x, y, html: `<strong>${name}</strong><span>Control ${r.behavioral_control.toFixed(1)}</span><span>Capability ${r.general_capability.toFixed(1)}</span>` });
   });
 
@@ -263,7 +274,7 @@ if (matchingCard) {
     el('line', { x1: box.left, x2: box.right, y1: yOf(t), y2: yOf(t), class: 'dc-grid' }, svg);
     text(t === 0 ? '0' : t.toFixed(1).replace(/^0/, ''), { x: box.left - 6, y: yOf(t) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  [['10⁻³', 0.001], ['10⁻²', 0.01], ['10⁻¹', 0.1], ['1', 1], ['10', 10]].forEach(([label, v]) => text(label, { x: xOf(v), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  [['10⁻³', 0.001], ['10⁻²', 0.01], ['10⁻¹', 0.1], ['1', 1], ['10', 10]].forEach(([label, v]) => xTick(svg, label, xOf(v), box.left, box.bottom + 18));
   text('Relative strength β / β*', { x: (box.left + box.right) / 2, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
   el('line', { x1: xOf(1), x2: xOf(1), y1: box.top, y2: box.bottom, class: 'dc-ref dc-ref--base' }, svg);
   text('predicted β*', { x: xOf(1) + 6, y: box.top + 13, class: 'dc-note' }, svg);
@@ -313,7 +324,7 @@ const lineChart = (holder, spec) => drawAtSize(holder, (W) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(v), y2: yOf(v), class: 'dc-grid' }, svg);
     text(label, { x: box.left - 6, y: yOf(v) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  spec.x.ticks.forEach(([v, label]) => text(label, { x: xOf(v), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  spec.x.ticks.forEach(([v, label]) => xTick(svg, label, xOf(v), box.left, box.bottom + 18));
   text(spec.x.label, { x: (box.left + box.right) / 2, y: box.bottom + 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
   (spec.refs || []).forEach((ref) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(ref.y), y2: yOf(ref.y), class: 'dc-ref dc-ref--base', fill: 'none' }, svg);
@@ -452,7 +463,7 @@ const scatterPanel = (wrap, { title, label, points, path = [] }) => drawAtSize(w
     el('line', { x1: box.left, x2: box.right, y1: yOf(v), y2: yOf(v), class: 'dc-grid' }, svg);
     text(String(v), { x: box.left - 5, y: yOf(v) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  niceTicks(xd[0], xd[1], tickCount).forEach((v) => text(String(v), { x: xOf(v), y: box.bottom + 18, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  niceTicks(xd[0], xd[1], tickCount).forEach((v) => xTick(svg, String(v), xOf(v), box.left, box.bottom + 18));
   if (path.length > 1) el('polyline', { points: path.map((p) => `${xOf(p.capability)},${yOf(p.control)}`).join(' '), class: 'mp-path', fill: 'none' }, svg);
   const hits = points.map((p) => {
     const x = xOf(p.capability);
@@ -567,11 +578,16 @@ const drawConnector = (transcript) => {
     const bulge = base.width - 6;
     d = `M${x1} ${y1} C${bulge} ${y1} ${bulge} ${y2} ${x2} ${y2}`;
     // The label sits under the start of the line, in the gap between turns, not beside the text in the gutter.
-    label = { x: x1 + 8, y: y1 + 20, anchor: 'start' };
+    label = { x: x1 + 8, y: y1 + 20, anchor: 'start', back: x1 - 8 };
   }
   el('path', { d, class: 'arc-line', fill: 'none', 'marker-end': `url(#arc-head-${Math.round(b.top)})` }, svg);
-  text('attention', { x: label.x, y: label.y, class: 'arc-label', 'text-anchor': label.anchor }, svg);
+  const tag = text('attention', { x: label.x, y: label.y, class: 'arc-label', 'text-anchor': label.anchor }, svg);
   transcript.append(svg);
+  // If the label would run past the transcript's right edge, it ends under the start of the line instead.
+  if (label.back !== undefined && label.x + tag.getComputedTextLength() > base.width - 4) {
+    tag.setAttribute('x', label.back);
+    tag.setAttribute('text-anchor', 'end');
+  }
 };
 
 // Carousels: buttons, arrow keys, and horizontal swipes; slides share one grid cell so height stays put.

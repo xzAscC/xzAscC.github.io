@@ -118,7 +118,7 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .chart-key--base { border-top-style: dashed; border-color: var(--c-base); }
 /* The duration chart fills the height its card has left beside the schematic card, so no blank gap opens under it. */
 .duration-chart { position: relative; flex: 1; min-height: 360px; }
-.duration-svg--fill { position: absolute; inset: 0; height: 100%; }
+.duration-svg.duration-svg--fill { position: absolute; inset: 0; height: 100%; }
 .duration-chart__fallback { color: var(--color-ink-soft); font-size: 15px; }
 .duration-svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
 /* Chart text: charts are drawn at their real pixel size (prefix-overview.js), so these are the sizes on screen. */

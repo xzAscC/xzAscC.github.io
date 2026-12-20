@@ -79,7 +79,7 @@ html[data-theme='dark'] .project-page { --c-fcds: #e3a75c; --c-const: #6cc08f; -
 /* Schematic: constituency in green, dependency in blue, the entity path and the final score in the FCDS color.
    The viewBox is 360 wide: about 1.2 px per unit in a half-width card and 0.87 on a phone, where the type grows below. */
 .overview-schematic { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; font-family: var(--font-body); }
-.sch-head { fill: var(--color-ink-soft); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+.sch-head { fill: var(--color-ink-soft); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; }
 .sch-divider { fill: none; stroke: var(--color-border); stroke-dasharray: 3 3; }
 .sch-sub { fill: var(--color-ink-soft); font-size: 11px; }
 .sch-sub--ink { fill: var(--color-ink); }
@@ -106,7 +106,7 @@ html[data-theme='dark'] .project-page { --c-fcds: #e3a75c; --c-const: #6cc08f; -
 .sch-score-label, .sch-final { fill: var(--color-ink); font-family: var(--font-display); font-size: 13.5px; font-style: italic; }
 .sch-final { font-size: 15px; }
 @media (max-width: 520px) {
-  .sch-head { font-size: 13.5px; }
+  .sch-head { font-size: 14px; }
   .sch-sub, .sch-note, .sch-doc-label, .sch-score-label { font-size: 14px; }
   .sch-final { font-size: 16px; }
 }

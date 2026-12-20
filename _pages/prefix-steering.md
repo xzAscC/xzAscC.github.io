@@ -83,7 +83,8 @@ bibtex: |
       <title id="schematic-title">Prompting adds a token at the start; full steering intervenes on every token, although its first intervention already reaches later tokens through attention; Prefix Steering intervenes only on a short span starting at the final prompt token, whose effect reaches later tokens through attention.</title>
       <text class="sch-head" x="149" y="16" text-anchor="middle">INPUT</text>
       <text class="sch-head" x="316" y="16" text-anchor="middle">GENERATION</text>
-      <line class="sch-divider" x1="195" y1="24" x2="195" y2="308"/>
+      <!-- The divider stops at each method's label row, so it never runs through the label text. -->
+      <path class="sch-divider" d="M195 46V104M195 126V208M195 234V308"/>
       <!-- Prompting: one added token that later tokens attend to. -->
       <g transform="translate(0 84)">
         <text class="sch-name" x="108" y="-46">Prompting<tspan class="sch-sub" dx="8">adds control text</tspan></text>

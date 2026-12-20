@@ -50,8 +50,17 @@ const ticksFor = (lo, hi, plotWidth) => {
   return ticks.length >= 2 ? ticks : make(STEPS.find(fits(8)) || 100);
 };
 
-// An axis title centered under the plot, moved left if it would run past the right edge (about 7px per character).
-const axisX = (label, center, W) => Math.max(label.length * 3.5, Math.min(center, W - label.length * 3.5));
+// An axis title centered under the plot; on a chart too narrow for it (about 6.6px per character at 13–14px),
+// it breaks at the middle space into two lines centered on the chart. Returns the height it adds.
+const axisTitle = (svg, label, center, y, W) => {
+  if (label.length * 6.6 <= W - 8) {
+    text(label, { x: Math.max(label.length * 3.3, Math.min(center, W - label.length * 3.3)), y, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+    return 0;
+  }
+  const mid = label.lastIndexOf(' ', Math.ceil(label.length / 2));
+  [label.slice(0, mid), label.slice(mid + 1)].forEach((line, i) => text(line, { x: W / 2, y: y + i * 18, class: 'dc-axis', 'text-anchor': 'middle' }, svg));
+  return 18;
+};
 
 // Rows grouped by dataset: a header line per dataset, then one line per backbone.
 const groupRows = (rows, top, { row = 22, head = 24, gap = 8 } = {}) => {
@@ -227,13 +236,14 @@ if (timeCard) {
     const xOf = (v) => box.left + (v / 100) * (box.right - box.left);
     const { items, bottom } = groupRows(data.rows, 6);
     const svg = svgFor(W, bottom + 46, label);
+    const axis = 'Time per epoch, relative to without coarse graining';
     // Quarter ticks need about 60px each; a phone gets halves.
     (box.right - box.left < 240 ? [0, 50, 100] : [0, 25, 50, 75, 100]).forEach((t) => {
       el('line', { x1: xOf(t), x2: xOf(t), y1: 6, y2: bottom, class: t === 100 ? 'dc-ref' : 'dc-grid' }, svg);
       text(`${t}%`, { x: xOf(t), y: bottom + 19, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
     });
-    const axis = 'Time per epoch, relative to without coarse graining';
-    text(axis, { x: axisX(axis, (box.left + box.right) / 2, W), y: bottom + 39, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
+    const extra = axisTitle(svg, axis, (box.left + box.right) / 2, bottom + 39, W);
+    svg.setAttribute('viewBox', `0 0 ${W} ${bottom + 46 + extra}`);
     items.forEach((item) => {
       if (item.header) {
         text(item.header, { x: 0, y: item.y, class: 'dc-group' }, svg);
