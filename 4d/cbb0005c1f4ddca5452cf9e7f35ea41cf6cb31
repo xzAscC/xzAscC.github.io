@@ -1,0 +1,23 @@
+_tests/fcds_project_test.rb
+  s_69cbf0c996979b::t_ce5f750e56e714 96-102
+assets/css/fcds-project.css
+  s_69cbf0c996979b::t_b808c7bb588ea4 80,108-112,126-130,132-134,136-141,180
+assets/js/fcds-charts.js
+  s_69cbf0c996979b::t_32cfdd3527dde9 32-33,35-43,47-48,73,79,82,86,93,95,111,121,126,160,189,208-209,222,242,255
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4dcbb0005c1f4ddca5452cf9e7f35ea41cf6cb31",
+  "prompts": {},
+  "sessions": {
+    "s_69cbf0c996979b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ace9e04-7c2e-4fde-a4c1-3e2ddda6b7e6",
+        "model": "unknown"
+      },
+      "human_author": "xzascc <xudongzhu3944@gmail.com>"
+    }
+  }
+}
