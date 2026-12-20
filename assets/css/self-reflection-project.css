@@ -106,8 +106,8 @@ html[data-theme='dark'] .project-page { --c-enh: #5fbf86; --c-sup: #7ea8e3; --c-
 @media (max-width: 520px) {
   .transcript, .probe-diagram { padding: 14px 12px; }
   .probe-chip { padding: 4px 8px; font-size: 14px; }
-  .turn { grid-template-columns: 58px minmax(0, 1fr); gap: 8px; }
-  .turn .transcript-role { font-size: 10px; letter-spacing: .06em; }
+  .turn { grid-template-columns: 68px minmax(0, 1fr); gap: 8px; }
+  .turn .transcript-role { font-size: 12px; letter-spacing: .02em; }
   .onset-list li { grid-template-columns: minmax(0, 1fr) auto; }
   .onset-list q { grid-column: 1 / -1; }
 }
@@ -121,7 +121,7 @@ html[data-theme='dark'] .project-page { --c-enh: #5fbf86; --c-sup: #7ea8e3; --c-
 .method-pair p:not(.claim-math) { color: var(--color-ink-soft); font-size: 15.5px; line-height: 1.6; }
 
 /* Charts: shared text classes, legend, tooltip and data tables. */
-.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 13px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 14.5px; }
 .chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
 .chart-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .chart-key--enh { background: var(--c-enh); }
@@ -131,10 +131,15 @@ html[data-theme='dark'] .project-page { --c-enh: #5fbf86; --c-sup: #7ea8e3; --c-
 .chart-key--ref { width: 16px; height: 0; border-radius: 0; border-top: 1.5px dashed var(--c-base); }
 .duration-chart__fallback { color: var(--color-ink-soft); font-size: 15px; }
 .duration-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
-.dc-title { fill: var(--color-ink); font-size: 12.5px; font-weight: 600; }
-.dc-tick { fill: var(--color-ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
-.dc-axis { fill: var(--color-ink-soft); font-size: 10.5px; }
-.dc-label { fill: var(--color-ink); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Chart text: charts are drawn at their real pixel width, so these are the sizes on screen (as on the other project pages). */
+.dc-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
+.dc-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dc-axis { fill: var(--color-ink-soft); font-size: 14px; }
+.dc-label { fill: var(--color-ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .dc-tick, .dc-axis, .dc-label { font-size: 13px; }
+  .dc-title { font-size: 14px; }
+}
 .dc-grid { stroke: var(--color-border); stroke-width: 1; }
 .dc-ref { stroke-width: 1.5; stroke-dasharray: 4 3; }
 .dc-ref--base { stroke: var(--c-base); }

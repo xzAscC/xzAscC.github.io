@@ -99,36 +99,36 @@ if (prefixCard) {
   const NAMES = { Original: 'No prefix', 'Len.-matched': 'Length-matched' };
   const ON = ['Reflective', 'Rewritten'];
   fit(holder, (W) => {
-    const ROW = 31;
-    const TOP = 44;
+    const ROW = 30;
+    const TOP = 50;
     const H = TOP + rows.length * ROW + 6;
     const narrow = W < 400;
-    const LABEL = narrow ? 92 : 98;
+    const LABEL = narrow ? 104 : 112;
     // Leave room after each bar for its value label, and a gap between the two panels.
-    const avail = W - LABEL - 8 - 26 - 22;
+    const avail = W - LABEL - 8 - 34 - 40;
     const p1 = LABEL + 8 + avail * 0.52;
     const PANELS = [
       { key: 'reflection_rate', title: narrow ? 'Reflection (%)' : 'Reflection rate (%)', x0: LABEL + 8, x1: p1, domain: [0, 50], ticks: [0, 25, 50] },
-      { key: 'accuracy', title: 'Accuracy (%)', x0: p1 + 22, x1: W - 26, domain: [0, 40], ticks: [0, 20, 40] },
+      { key: 'accuracy', title: 'Accuracy (%)', x0: p1 + 40, x1: W - 34, domain: [0, 40], ticks: [0, 20, 40] },
     ];
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': 'The reflective prefix raises the reflection rate from 0.4% to 38.9% and a rewritten one to 34.2%, while length-matched, style-matched and shuffled prefixes give almost no reflection; the shuffled prefix also cuts accuracy to 10.8%.' });
     PANELS.forEach((panel) => {
       const xOf = scale(panel.domain, panel.x0, panel.x1);
-      text(panel.title, { x: panel.x0, y: 12, class: 'dc-title' }, svg);
+      text(panel.title, { x: panel.x0, y: 15, class: 'dc-title' }, svg);
       panel.ticks.forEach((t) => {
         el('line', { x1: xOf(t), x2: xOf(t), y1: TOP - 10, y2: H - 4, class: 'dc-grid' }, svg);
-        text(String(t), { x: xOf(t), y: TOP - 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
+        text(String(t), { x: xOf(t), y: TOP - 16, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
       });
       rows.forEach((row, i) => {
         const y = TOP + i * ROW;
         const on = ON.includes(row.prefix);
         const value = row[panel.key];
         el('rect', { x: panel.x0, y: y + 4, width: Math.max(xOf(value) - panel.x0, 1.5), height: ROW - 12, rx: 2, class: on ? 'pc-bar pc-bar--on' : 'pc-bar' }, svg);
-        text(value.toFixed(1), { x: xOf(value) + 5, y: y + ROW / 2 + 3, class: on ? 'dc-label' : 'dc-tick' }, svg);
+        text(value.toFixed(1), { x: xOf(value) + 5, y: y + ROW / 2 + 4, class: on ? 'dc-label' : 'dc-tick' }, svg);
       });
     });
     rows.forEach((row, i) => {
-      const y = TOP + i * ROW + ROW / 2 + 3;
+      const y = TOP + i * ROW + ROW / 2 + 4;
       text(NAMES[row.prefix] || row.prefix, { x: LABEL, y, class: row.prefix === 'Reflective' ? 'dc-label' : 'dc-tick', 'text-anchor': 'end' }, svg);
     });
     holder.replaceChildren(svg);
@@ -149,7 +149,7 @@ const drawMark = (svg, mark, x, y) => {
 };
 const resultsPanel = (wrap, W, model, points, benchmark) => {
   const H = Math.round(Math.min(222, Math.max(176, W * 0.92)));
-  const box = { left: 34, right: W - 12, top: 26, bottom: H - 24 };
+  const box = { left: 40, right: W - 12, top: 30, bottom: H - 28 };
   const lo = (p, k) => p[k] - (p[`${k}_std`] || 0);
   const hi = (p, k) => p[k] + (p[`${k}_std`] || 0);
   const pad = (a, b, frac, min) => Math.max((b - a) * frac, min);
@@ -168,12 +168,12 @@ const resultsPanel = (wrap, W, model, points, benchmark) => {
   const verdict = [`SR Enhanced ${enh.pass1 >= van.pass1 ? 'raises' : 'lowers'} Pass@1 from ${van.pass1} to ${enh.pass1}`];
   if (sup) verdict.push(`SR Suppressed cuts length from ${van.length} to ${sup.length} tokens at Pass@1 ${sup.pass1}`);
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'duration-svg', role: 'img', 'aria-label': `${model}, ${benchmark}: ${verdict.join('; ')}.` });
-  text(model, { x: 0, y: 12, class: 'dc-title' }, svg);
+  text(model, { x: 0, y: 15, class: 'dc-title' }, svg);
   niceTicks(yd[0], yd[1], 4, ACC_STEPS).forEach((v) => {
     el('line', { x1: box.left, x2: box.right, y1: yOf(v), y2: yOf(v), class: 'dc-grid' }, svg);
-    text(String(v), { x: box.left - 5, y: yOf(v) + 3.5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
+    text(String(v), { x: box.left - 5, y: yOf(v) + 5, class: 'dc-tick', 'text-anchor': 'end' }, svg);
   });
-  niceTicks(xd[0], xd[1], 3, LEN_STEPS, 2).forEach((v) => text(kTokens(v), { x: xOf(v), y: box.bottom + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
+  niceTicks(xd[0], xd[1], 3, LEN_STEPS, 2).forEach((v) => text(kTokens(v), { x: xOf(v), y: box.bottom + 19, class: 'dc-tick', 'text-anchor': 'middle' }, svg));
   // Dashed paths from Vanilla to each SR setting show which way steering moves the model.
   [enh, sup].filter(Boolean).forEach((p) => el('line', { x1: xOf(van.length), y1: yOf(van.pass1), x2: xOf(p.length), y2: yOf(p.pass1), class: `rm-path ${MARKS[p.method].cls}` }, svg));
   const hits = [];
@@ -223,10 +223,10 @@ if (controlsCard) {
   const holders = controlsCard.querySelectorAll('.controls-chart');
   [...new Set(rows.map((r) => r.model))].forEach((model, k) => fit(holders[k], (W) => {
     const data = rows.filter((r) => r.model === model);
-    const ROW = 30;
-    const TOP = 46;
+    const ROW = 32;
+    const TOP = 54;
     const H = TOP + data.length * ROW + 4;
-    const LABEL = 92;
+    const LABEL = W < 400 ? 100 : 110;
     // Narrow panels get fewer ticks so the tick labels do not collide.
     const count = W < 400 ? 3 : 4;
     const span = (key, zero) => {
@@ -236,22 +236,24 @@ if (controlsCard) {
       const step = ticks[1] - ticks[0];
       return [zero ? 0 : Math.floor(a / step) * step, Math.ceil(b / step) * step];
     };
-    const half = (W - LABEL - 14 - 12 - 26) / 2;
+    // 40 px between the two panels, so the last tick of one and the first of the other stay apart.
+    const half = (W - LABEL - 14 - 12 - 40) / 2;
     const PANELS = [
       { key: 'pass1', title: 'Pass@1 (%)', x0: LABEL + 14, x1: LABEL + 14 + half, domain: span('pass1', false), fmt: String },
       { key: 'length', title: 'Length (tokens)', x0: W - 12 - half, x1: W - 12, domain: span('length', true), fmt: kTokens },
     ];
     const none = data.find((r) => r.direction === 'None');
     const sr = data.find((r) => r.direction === 'SR');
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H + 16}`, class: 'duration-svg', role: 'img', 'aria-label': `${model}: self-reflection steering gives the highest Pass@1, ${sr.pass1} against ${none.pass1} without steering; random directions lower Pass@1 and the verbosity direction lengthens responses without raising it.` });
-    text(model, { x: 0, y: 12, class: 'dc-title' }, svg);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H + 22}`, class: 'duration-svg', role: 'img', 'aria-label': `${model}: self-reflection steering gives the highest Pass@1, ${sr.pass1} against ${none.pass1} without steering; random directions lower Pass@1 and the verbosity direction lengthens responses without raising it.` });
+    text(model, { x: 0, y: 15, class: 'dc-title' }, svg);
     const hits = [];
     PANELS.forEach((panel) => {
       const xOf = scale(panel.domain, panel.x0, panel.x1);
-      text(panel.title, { x: panel.x0, y: 30, class: 'dc-axis' }, svg);
+      // Centered over its panel, so "Length (tokens)" stays inside a narrow phone chart.
+      text(panel.title, { x: (panel.x0 + panel.x1) / 2, y: 36, class: 'dc-axis', 'text-anchor': 'middle' }, svg);
       niceTicks(panel.domain[0], panel.domain[1], count, panel.key === 'pass1' ? ACC_STEPS : LEN_STEPS).forEach((t) => {
         el('line', { x1: xOf(t), x2: xOf(t), y1: TOP - 6, y2: H - 4, class: 'dc-grid' }, svg);
-        text(panel.fmt(t), { x: xOf(t), y: H + 10, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
+        text(panel.fmt(t), { x: xOf(t), y: H + 15, class: 'dc-tick', 'text-anchor': 'middle' }, svg);
       });
       el('line', { x1: xOf(none[panel.key]), x2: xOf(none[panel.key]), y1: TOP - 6, y2: H - 4, class: 'dc-ref dc-ref--base' }, svg);
       data.forEach((r, i) => {
@@ -263,9 +265,9 @@ if (controlsCard) {
         hits.push({ x: xOf(r[panel.key]), y, html: `<strong>${NAMES[r.direction]}</strong><span>Pass@1 ${pm(r.pass1, r.pass1_std, 1)}</span><span>Length ${pm(r.length, r.length_std, 0)}</span>` });
       });
     });
-    data.forEach((r, i) => text(NAMES[r.direction], { x: LABEL, y: TOP + i * ROW + ROW / 2 + 4, class: r.direction === 'SR' ? 'dc-label' : 'dc-tick', 'text-anchor': 'end' }, svg));
+    data.forEach((r, i) => text(NAMES[r.direction], { x: LABEL, y: TOP + i * ROW + ROW / 2 + 5, class: r.direction === 'SR' ? 'dc-label' : 'dc-tick', 'text-anchor': 'end' }, svg));
     const tip = makeTooltip();
-    hoverPoints(svg, W, H + 16, hits, tip, 24);
+    hoverPoints(svg, W, H + 22, hits, tip, 24);
     holders[k].replaceChildren(svg, tip);
   }));
 }
