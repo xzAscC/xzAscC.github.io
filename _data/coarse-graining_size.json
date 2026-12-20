@@ -1,0 +1,26 @@
+{
+  "source": "main.tex (the paper’s Elsevier LaTeX source), table \\label{size}: “The average sizes of subgraphs and coarse-graining subgraphs”",
+  "rows": [
+    {
+      "dataset": "CiteSeer",
+      "without": 8.73,
+      "without_std": 1.14,
+      "with": 5.17,
+      "with_std": 1.97
+    },
+    {
+      "dataset": "Cora",
+      "without": 10.69,
+      "without_std": 1.56,
+      "with": 5.81,
+      "with_std": 1.78
+    },
+    {
+      "dataset": "PubMed",
+      "without": 14.56,
+      "without_std": 2.04,
+      "with": 8.96,
+      "with_std": 2.67
+    }
+  ]
+}

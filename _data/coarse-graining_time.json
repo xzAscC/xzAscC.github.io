@@ -1,0 +1,101 @@
+{
+  "source": "main.tex (the paper’s Elsevier LaTeX source), table \\label{training}: “Training time of our model vs. VGAE/ARGVA/GIC for each epoch (over 50 epochs)”",
+  "rows": [
+    {
+      "dataset": "Cora",
+      "backbone": "VGAE",
+      "without": 18.37,
+      "without_std": 1.49,
+      "with": 13.44,
+      "with_std": 0.93
+    },
+    {
+      "dataset": "Cora",
+      "backbone": "ARGVA",
+      "without": 19.85,
+      "without_std": 0.69,
+      "with": 13.87,
+      "with_std": 0.91
+    },
+    {
+      "dataset": "Cora",
+      "backbone": "GIC",
+      "without": 18.37,
+      "without_std": 0.03,
+      "with": 12.53,
+      "with_std": 0.02
+    },
+    {
+      "dataset": "CiteSeer",
+      "backbone": "VGAE",
+      "without": 11.57,
+      "without_std": 1.72,
+      "with": 7.83,
+      "with_std": 1.77
+    },
+    {
+      "dataset": "CiteSeer",
+      "backbone": "ARGVA",
+      "without": 12.32,
+      "without_std": 1.52,
+      "with": 6.91,
+      "with_std": 1.49
+    },
+    {
+      "dataset": "CiteSeer",
+      "backbone": "GIC",
+      "without": 11.43,
+      "without_std": 1.53,
+      "with": 7.96,
+      "with_std": 1.03
+    },
+    {
+      "dataset": "PubMed",
+      "backbone": "VGAE",
+      "without": 323.18,
+      "without_std": 4.64,
+      "with": 178.75,
+      "with_std": 6.22
+    },
+    {
+      "dataset": "PubMed",
+      "backbone": "ARGVA",
+      "without": 350.73,
+      "without_std": 2.67,
+      "with": 183.9,
+      "with_std": 2.21
+    },
+    {
+      "dataset": "PubMed",
+      "backbone": "GIC",
+      "without": 323.27,
+      "without_std": 2.9,
+      "with": 180.52,
+      "with_std": 2.15
+    },
+    {
+      "dataset": "Texas",
+      "backbone": "VGAE",
+      "without": 0.29,
+      "without_std": 0.03,
+      "with": 0.15,
+      "with_std": 0.02
+    },
+    {
+      "dataset": "Texas",
+      "backbone": "ARGVA",
+      "without": 0.36,
+      "without_std": 0.07,
+      "with": 0.21,
+      "with_std": 0.04
+    },
+    {
+      "dataset": "Texas",
+      "backbone": "GIC",
+      "without": 0.31,
+      "without_std": 0.01,
+      "with": 0.24,
+      "with_std": 0.01
+    }
+  ]
+}

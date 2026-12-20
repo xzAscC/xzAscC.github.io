@@ -1,0 +1,128 @@
+{
+  "source": "main.tex (the paper’s Elsevier LaTeX source), table \\label{OGB}: “Results for our SGCG-based methods and state-of-the-art baseline algorithms for OGB datasets” (HR@K, written Hits@K here, %)",
+  "panels": [
+    {
+      "dataset": "ogbl-collab",
+      "metric": "Hits@50",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 56.44,
+          "std": 0.0
+        },
+        {
+          "method": "AA",
+          "mean": 64.35,
+          "std": 0.0
+        },
+        {
+          "method": "GCN",
+          "mean": 44.75,
+          "std": 1.07
+        },
+        {
+          "method": "SAGE",
+          "mean": 48.1,
+          "std": 0.81
+        },
+        {
+          "method": "SEAL",
+          "mean": 64.74,
+          "std": 0.43
+        },
+        {
+          "method": "SGCG+SAGE",
+          "mean": 50.4,
+          "std": 0.74
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 67.24,
+          "std": 0.98
+        }
+      ]
+    },
+    {
+      "dataset": "ogbl-ppa",
+      "metric": "Hits@100",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 27.65,
+          "std": 0.9
+        },
+        {
+          "method": "AA",
+          "mean": 32.45,
+          "std": 0.0
+        },
+        {
+          "method": "GCN",
+          "mean": 18.67,
+          "std": 1.32
+        },
+        {
+          "method": "SAGE",
+          "mean": 16.55,
+          "std": 2.4
+        },
+        {
+          "method": "SEAL",
+          "mean": 48.8,
+          "std": 3.16
+        },
+        {
+          "method": "SGCG+SAGE",
+          "mean": 23.13,
+          "std": 2.86
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 50.79,
+          "std": 2.13
+        }
+      ]
+    },
+    {
+      "dataset": "ogbl-ddi",
+      "metric": "Hits@20",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 17.73,
+          "std": 0.0
+        },
+        {
+          "method": "AA",
+          "mean": 18.61,
+          "std": 0.0
+        },
+        {
+          "method": "GCN",
+          "mean": 37.07,
+          "std": 5.07
+        },
+        {
+          "method": "SAGE",
+          "mean": 53.9,
+          "std": 4.74
+        },
+        {
+          "method": "SEAL",
+          "mean": 30.56,
+          "std": 3.86
+        },
+        {
+          "method": "SGCG+SAGE",
+          "mean": 55.78,
+          "std": 4.81
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 34.92,
+          "std": 3.74
+        }
+      ]
+    }
+  ]
+}
