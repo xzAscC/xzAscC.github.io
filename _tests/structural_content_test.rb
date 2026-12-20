@@ -477,9 +477,14 @@ assert comments_js.include?('"giscus-session"') && comments_js.include?('resizeH
        'The frame must keep the sign-in session, follow its height, and handle sign-out'
 assert main_css.include?('.giscus-frame{width:100%;min-height:150px;border:none;color-scheme:light dark}'),
        'The frame needs the styles that giscus.app/default.css used to give it'
-Dir.glob(File.join(SITE, '**', '*.{html,js}')).each do |path|
-  assert !File.read(path).include?('giscus.app/client.js'), "No page may load giscus.app/client.js, but #{path} refers to it"
+Dir.glob(File.join(SITE, '**', '*.html')).each do |path|
+  assert !File.read(path).match?(%r{<script\b[^>]*\bsrc=["']?https://giscus\.app}), "No page may load a script from giscus.app, but #{path} does"
 end
+assert !comments_js.include?('client.js"') && !comments_js.include?('/client.js`'), 'comments.js must not load giscus.app/client.js'
+# The frame loads only on a press or on the return from GitHub's sign-in: exactly two calls of load().
+assert comments_js.scan(/\bload\(\)/).length == 2, 'Comments must load only on a press or on the return from the sign-in'
+assert comments_js.include?('history.replaceState(') && comments_js.include?('store.removeItem(sessionKey)'),
+       'The session must leave the address, and sign-out must forget it'
 # The files as written, not unescaped: the blog index carries every post's text, which may mention the script.
 %w[index.html publications/index.html cv-json/index.html blog/index.html].each do |path|
   assert !File.read(site_file(path)).include?('<script type="module" src="/assets/js/comments.js"'),

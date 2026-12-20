@@ -106,7 +106,16 @@ if (holder) {
   new MutationObserver(sendTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
   const load = () => {
-    showFrame(addressSession || storage((store) => JSON.parse(store.getItem(sessionKey))) || "");
+    // A stored session that does not parse is dropped, as client.js does.
+    const savedSession = storage((store) => {
+      try {
+        return JSON.parse(store.getItem(sessionKey));
+      } catch {
+        store.removeItem(sessionKey);
+        return null;
+      }
+    });
+    showFrame(addressSession || savedSession || "");
     // The frame can fail without an error event (a site that giscus.json does not list, a blocked frame);
     // it then never sends a message. A healthy frame may also stay silent until it is on screen, so count
     // the ten seconds only while the comments are in view.
