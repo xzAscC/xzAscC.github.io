@@ -1,0 +1,35 @@
+{
+ "source": "Paper Table 9 (tab:prefix_control_simple), ProbingReflection TMLR LaTeX source main.tex: judge-labeled reflection rate (%) and accuracy (%) on MATH500 for the vanilla prompt (Original) and five prefix variants.",
+ "rows": [
+  {
+   "prefix": "Original",
+   "reflection_rate": 0.4,
+   "accuracy": 27.5
+  },
+  {
+   "prefix": "Reflective",
+   "reflection_rate": 38.9,
+   "accuracy": 32.1
+  },
+  {
+   "prefix": "Rewritten",
+   "reflection_rate": 34.2,
+   "accuracy": 31.4
+  },
+  {
+   "prefix": "Len.-matched",
+   "reflection_rate": 0.1,
+   "accuracy": 28.6
+  },
+  {
+   "prefix": "Style-matched",
+   "reflection_rate": 0.0,
+   "accuracy": 28.0
+  },
+  {
+   "prefix": "Shuffled",
+   "reflection_rate": 0.0,
+   "accuracy": 10.8
+  }
+ ]
+}

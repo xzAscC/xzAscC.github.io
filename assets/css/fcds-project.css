@@ -1,0 +1,202 @@
+/* FCDS project page. Typography and card blocks follow the Prefix Steering page (prefix-project.css). */
+body { font-size: 20px; line-height: 1.75; }
+/* One content width from the TL;DR to the paper viewer, so every block shares both edges. */
+.project-nav, .project-footer, main { max-width: 1056px; }
+.project-nav > div { font-size: 16px; }
+.project-wordmark { font-size: 26px; }
+.project-hero { padding-top: 52px; padding-bottom: 44px; max-width: none; }
+.project-subtitle {
+  display: block;
+  margin: 24px auto 0;
+  max-width: 820px;
+  color: var(--color-ink-soft);
+  font-size: clamp(24px, 2.8vw, 31px);
+  line-height: 1.35;
+  text-wrap: balance;
+  letter-spacing: -.015em;
+}
+.project-authors { font-size: 20px; gap: 16px 32px; }
+.project-affiliations { font-size: 18px; }
+.project-author-notes { font-size: 14px; }
+sup { font-size: 12px; }
+.project-resource { gap: 9px; font-size: 16px; padding: 12px 22px; border-radius: 999px; }
+/* Solid pills for available resources. */
+.project-resource:not(.project-resource--pending) { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
+.project-status { font-size: 14px; }
+.project-tldr { max-width: none; }
+.project-section { max-width: none; }
+.project-section > h2 { font-size: 40px; }
+.project-section > h2::before { font-size: 16px; }
+.pdf-viewer__title { font-size: 24px; }
+.pdf-viewer__meta, .pdf-viewer__links a, .pdf-viewer figcaption, .project-footer { font-size: 15px; }
+/* The embedded PDF stays a white page; dim it in dark mode so it does not glare. */
+html[data-theme='dark'] .pdf-viewer__document { filter: brightness(.82); }
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  .project-authors { font-size: 19px; }
+  .project-affiliations { font-size: 17px; }
+  .project-subtitle { font-size: 23px; }
+  .project-subtitle br { display: none; }
+  .project-section > h2 { font-size: 34px; }
+  .project-resources { gap: 8px; }
+  .project-resource { gap: 7px; padding: 9px 15px; font-size: 15px; }
+}
+/* Sidebar index: full section titles in sentence case, so each entry reads on its own. */
+@media (min-width: 1540px) {
+  .project-toc a { align-items: baseline; padding-block: 8px; font-size: 14px; line-height: 1.35; letter-spacing: 0; text-transform: none; white-space: normal; }
+  .project-toc a span { flex: none; font-size: 12px; letter-spacing: .04em; }
+}
+
+/* Semantic colors: FCDS, other methods, and the two kinds of syntax. Same meaning, same color in every chart. */
+.project-page { --c-fcds: #9a5b14; --c-base: var(--color-ink-soft); --c-const: #2f7a52; --c-dep: #3a679f; }
+html[data-theme='dark'] .project-page { --c-fcds: #e3a75c; --c-const: #6cc08f; --c-dep: #8cb3e6; }
+
+/* Cards and section blocks. */
+.overview-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 28px 24px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
+.overview-label { color: var(--color-accent-strong); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.overview-card :is(h3, h4) { margin: 8px 0 18px; font-family: var(--font-display); font-size: 27px; font-weight: 500; line-height: 1.15; }
+.overview-steps { margin: 4px 0 0; padding-left: 22px; color: var(--color-ink-soft); font-size: 17px; line-height: 1.6; }
+.overview-steps li + li { margin-top: 16px; }
+.overview-steps li::marker { color: var(--color-accent-strong); font-weight: 700; }
+.overview-steps strong { color: var(--color-ink); font-weight: 600; }
+.overview-caption { margin-top: 12px; color: var(--color-ink-soft); font-size: 15px; line-height: 1.6; }
+.overview-caption a, .analysis-note a { color: var(--color-ink-soft); text-decoration-color: var(--color-border); }
+.section-lede { max-width: 820px; color: var(--color-ink-soft); font-size: 19px; line-height: 1.65; }
+.project-section > h2 + .section-lede { margin-top: 14px; }
+.card-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.project-section > .overview-card { margin-top: 28px; }
+.takeaway { margin-top: 30px; padding: 18px 24px; border-left: 3px solid var(--color-accent); background: var(--color-surface); }
+.takeaway span { color: var(--color-accent-strong); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.takeaway p { margin-top: 6px; font-size: 19px; line-height: 1.6; }
+.analysis-note { max-width: 820px; margin-top: 24px; color: var(--color-ink-soft); font-size: 17px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .card-pair { grid-template-columns: minmax(0, 1fr); }
+  .overview-card { padding: 20px 18px 18px; }
+  .overview-card :is(h3, h4) { font-size: 24px; }
+  .section-lede, .takeaway p { font-size: 17px; }
+}
+
+/* Schematic: constituency in green, dependency in blue, the entity path and the final score in the FCDS color.
+   The viewBox is 360 wide: about 1.2 px per unit in a half-width card and 0.87 on a phone, where the type grows below. */
+.overview-schematic { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; font-family: var(--font-body); }
+.sch-head { fill: var(--color-ink-soft); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; }
+.sch-divider { fill: none; stroke: var(--color-border); stroke-dasharray: 3 3; }
+.sch-sub { fill: var(--color-ink-soft); font-size: 11px; }
+.sch-sub--ink { fill: var(--color-ink); }
+.sch-note { fill: var(--color-ink-soft); font-size: 10.5px; font-style: italic; }
+.sch-note--path { fill: var(--c-fcds); font-style: normal; font-weight: 600; }
+.sch-tree path { fill: none; stroke: var(--c-const); stroke-width: 1.2; opacity: .6; }
+.sch-tree circle { fill: var(--color-surface); stroke: var(--c-const); stroke-width: 1.2; }
+.sch-tree .sch-tree-inner { fill: color-mix(in srgb, var(--c-const) 45%, var(--color-surface)); }
+.sch-root-const rect { fill: var(--c-const); }
+.sch-flow { fill: none; stroke: var(--color-ink-soft); stroke-width: 1.2; opacity: .7; }
+.sch-fuse { fill: none; stroke: var(--c-const); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.sch-edges path { fill: none; stroke: var(--c-dep); stroke-width: 1.2; opacity: .5; }
+.sch-path { fill: none; stroke: var(--c-fcds); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.sch-token circle { fill: var(--color-surface); stroke: var(--c-dep); stroke-width: 1.2; }
+/* Fused roots: dependency outline around a constituency fill. */
+.sch-root-dep rect { fill: color-mix(in srgb, var(--c-const) 55%, var(--color-surface)); stroke: var(--c-dep); stroke-width: 2; }
+.sch-doc { fill: var(--color-surface); stroke: var(--c-dep); stroke-width: 2; }
+.sch-doc-label { fill: var(--c-dep); font-size: 11px; font-weight: 700; }
+.sch-entity { fill: var(--c-fcds); stroke: var(--color-surface); stroke-width: 1.5; }
+.sch-box { stroke-width: 1.5; }
+.sch-box--const { fill: color-mix(in srgb, var(--c-const) 12%, var(--color-surface)); stroke: var(--c-const); }
+.sch-box--dep { fill: color-mix(in srgb, var(--c-dep) 12%, var(--color-surface)); stroke: var(--c-dep); }
+.sch-box--final { fill: color-mix(in srgb, var(--c-fcds) 12%, var(--color-surface)); stroke: var(--c-fcds); }
+.sch-score-label, .sch-final { fill: var(--color-ink); font-family: var(--font-display); font-size: 13.5px; font-style: italic; }
+.sch-final { font-size: 15px; }
+@media (max-width: 520px) {
+  .sch-head { font-size: 14px; }
+  .sch-sub, .sch-note, .sch-doc-label, .sch-score-label { font-size: 14px; }
+  .sch-final { font-size: 16px; }
+}
+
+/* Chart building blocks. */
+.chart-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 20px; }
+.metric-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-bg); }
+/* The switch needs the script; without it the chart is the fallback sentence and the table. */
+.metric-switch[hidden] { display: none; }
+.metric-switch button { padding: 5px 12px; border: 0; border-radius: 999px; background: none; color: var(--color-ink-soft); font-size: 14px; font-weight: 600; cursor: pointer; }
+.metric-switch button:hover { color: var(--color-ink); }
+.metric-switch button[aria-pressed=true] { background: var(--color-ink); color: var(--color-bg); }
+.chart-head + .dot-chart { margin-top: 18px; }
+.dot-chart { position: relative; min-width: 0; }
+.chart-fallback { color: var(--color-ink-soft); font-size: 15px; }
+.dot-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+/* Chart text: charts are drawn at their real pixel width, so these are the sizes on screen (as on the other project pages). */
+.dp-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
+.dp-group { fill: var(--color-ink-soft); font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.dp-col { fill: var(--color-ink-soft); font-size: 13px; font-weight: 600; }
+.dp-label { fill: var(--color-ink); font-size: 14px; }
+.dp-label--ours { fill: var(--c-fcds); font-weight: 700; }
+.dp-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dp-axis { fill: var(--color-ink-soft); font-size: 14px; }
+.dp-value { fill: var(--color-ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dp-value--ours { fill: var(--c-fcds); font-weight: 700; }
+.dp-missing { fill: var(--color-ink-soft); font-size: 13px; font-style: italic; opacity: .8; }
+@media (max-width: 600px) {
+  .dp-label, .dp-tick, .dp-axis { font-size: 13px; }
+  .dp-title { font-size: 14px; }
+  .dp-value, .dp-col, .dp-missing { font-size: 12.5px; }
+}
+.dp-grid { stroke: var(--color-border); stroke-width: 1; }
+.dp-row { stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 2 3; }
+.dp-band { fill: color-mix(in srgb, var(--c-fcds) 10%, transparent); }
+.dp-ref { stroke: var(--c-fcds); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .6; }
+.dp-dot { fill: var(--c-base); stroke: var(--color-surface); stroke-width: 1.5; }
+.dp-dot--ours { fill: var(--c-fcds); }
+.dp-dot--hollow { fill: var(--color-surface); stroke: var(--c-base); stroke-width: 2; }
+.dp-dot--hollow.dp-dot--ours { stroke: var(--c-fcds); }
+.dp-range { stroke-width: 1.6; }
+.dp-with { stroke: var(--c-fcds); fill: var(--c-fcds); }
+.dp-without { stroke: var(--c-base); fill: var(--c-base); }
+.dp-avg { stroke: var(--color-surface); stroke-width: 1.5; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 14px; }
+.chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.chart-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.chart-key--f1 { background: var(--c-base); }
+.chart-key--ign { border: 2px solid var(--c-base); }
+.chart-key--with { background: var(--c-fcds); }
+.chart-key--without { background: var(--c-base); }
+.bio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 860px) { .bio-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+/* Data tables under the charts, and compact tables shown as they are. */
+.chart-data { overflow-x: auto; margin-top: 10px; color: var(--color-ink-soft); font-size: 14px; }
+.chart-data summary { cursor: pointer; width: max-content; }
+.chart-data table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-data th, .chart-data td { padding: 3px 8px; border-bottom: 1px solid var(--color-border); text-align: right; font-weight: 400; white-space: nowrap; }
+.chart-data thead th { color: var(--color-ink); font-weight: 600; }
+.chart-data :is(thead th:first-child, tbody th, .is-text) { text-align: left; }
+.chart-data .is-ours :is(th, td) { color: var(--c-fcds); font-weight: 700; }
+.compact-table-wrap { overflow-x: auto; }
+.compact-table { width: 100%; border-collapse: collapse; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.compact-table th, .compact-table td { padding: 7px 10px; border-bottom: 1px solid var(--color-border); text-align: right; white-space: nowrap; }
+.compact-table thead th { color: var(--color-ink-soft); font-size: 13.5px; font-weight: 600; }
+.compact-table :is(thead th, tbody th):first-child { padding-left: 0; text-align: left; }
+.compact-table :is(thead th, td):last-child { padding-right: 0; }
+.compact-table tbody th { color: var(--color-ink); font-weight: 500; }
+.compact-table tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 520px) { .compact-table th, .compact-table td { padding-inline: 6px; } .compact-table tbody th { white-space: normal; } }
+.table-card .overview-caption { margin-top: auto; padding-top: 14px; }
+
+/* Case study: the sentences, then the shortest path as a chain of nodes. */
+.case-block { margin-top: 40px; }
+.case-block > h3 { font-size: 27px; }
+.case-block .card-pair { margin-top: 18px; }
+.case-card h4 { margin-bottom: 14px; }
+.case-text { padding: 14px 18px; border-radius: 10px; background: var(--color-bg); font-size: 16.5px; line-height: 1.6; }
+.case-text p + p { margin-top: 4px; }
+.case-card mark, .case-caption mark { padding: 0 3px; border-radius: 3px; background: color-mix(in srgb, var(--c-fcds) 22%, transparent); color: var(--color-ink); font-weight: 600; }
+/* Each step keeps its arrow, so a wrapped path starts its new line with "→ node". */
+.case-path { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.case-path li { display: inline-flex; align-items: center; gap: 8px; }
+.case-arrow { color: var(--color-ink-soft); }
+.case-path .node { padding: 3px 11px; border: 1.5px solid var(--c-dep); border-radius: 999px; background: var(--color-surface); font-size: 15px; line-height: 1.5; white-space: nowrap; }
+.case-path .node--entity { border-color: var(--c-fcds); background: color-mix(in srgb, var(--c-fcds) 14%, var(--color-surface)); font-weight: 600; }
+.case-path .node--root { background: color-mix(in srgb, var(--c-dep) 14%, var(--color-surface)); }
+.case-caption { margin-top: 14px; color: var(--color-ink-soft); font-size: 16px; line-height: 1.6; }
+.case-legend { margin-top: 14px; }
+.node-key { display: inline-block; width: 18px; height: 11px; border: 1.5px solid var(--c-dep); border-radius: 999px; }
+.node-key--entity { border-color: var(--c-fcds); background: color-mix(in srgb, var(--c-fcds) 14%, var(--color-surface)); }
+.node-key--root { background: color-mix(in srgb, var(--c-dep) 14%, var(--color-surface)); }

@@ -1,0 +1,151 @@
+{
+ "source": "ProbingReflection TMLR LaTeX source main.tex: transfer = paper Table 3 (tab:transfer, vectors from GPQA Diamond applied to MATH500, DeepSeek-R1); methods = paper Table 4 (tab:performance_comparison, DeepSeek-R1 1.5B); roscoe = paper Table 2 (tab:roscoe_ss_all, ROSCOE-SS on MATH500).",
+ "transfer": [
+  {
+   "model": "DeepSeek-R1-1.5B",
+   "setting": "SR Enhanced",
+   "pass1": 86.4,
+   "length": 7781
+  },
+  {
+   "model": "DeepSeek-R1-1.5B",
+   "setting": "SR Suppressed",
+   "pass1": 82.6,
+   "length": 3684
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "setting": "SR Enhanced",
+   "pass1": 93.0,
+   "length": 6007
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "setting": "SR Suppressed",
+   "pass1": 91.0,
+   "length": 2992
+  }
+ ],
+ "methods": [
+  {
+   "method": "Difference-in-means",
+   "enhanced_pass1": 87.4,
+   "enhanced_length": 9458,
+   "suppressed_pass1": 83.2,
+   "suppressed_length": 3716
+  },
+  {
+   "method": "Difference-in-means, additive steering",
+   "enhanced_pass1": 86.0,
+   "enhanced_length": 9845,
+   "suppressed_pass1": 83.0,
+   "suppressed_length": 3639
+  },
+  {
+   "method": "PCA",
+   "enhanced_pass1": 84.3,
+   "enhanced_length": 10074,
+   "suppressed_pass1": 79.1,
+   "suppressed_length": 3912
+  },
+  {
+   "method": "Contrastive PCA",
+   "enhanced_pass1": 84.7,
+   "enhanced_length": 9876,
+   "suppressed_pass1": 80.6,
+   "suppressed_length": 4078
+  }
+ ],
+ "roscoe": [
+  {
+   "model": "DeepSeek-R1-1.5B",
+   "setting": "Vanilla",
+   "score": 0.562
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "setting": "Vanilla",
+   "score": 0.589
+  },
+  {
+   "model": "OLMo2-13B",
+   "setting": "Vanilla",
+   "score": 0.537
+  },
+  {
+   "model": "OLMo3-7B-Think",
+   "setting": "Vanilla",
+   "score": 0.594
+  },
+  {
+   "model": "Qwen2.5-1.5B",
+   "setting": "Vanilla",
+   "score": 0.518
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "setting": "Vanilla",
+   "score": 0.541
+  },
+  {
+   "model": "Llama 3.1-8B",
+   "setting": "Vanilla",
+   "score": 0.576
+  },
+  {
+   "model": "DeepSeek-R1-1.5B",
+   "setting": "SR Enhanced",
+   "score": 0.558
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "setting": "SR Enhanced",
+   "score": 0.586
+  },
+  {
+   "model": "OLMo2-13B",
+   "setting": "SR Enhanced",
+   "score": 0.534
+  },
+  {
+   "model": "OLMo3-7B-Think",
+   "setting": "SR Enhanced",
+   "score": 0.589
+  },
+  {
+   "model": "Qwen2.5-1.5B",
+   "setting": "SR Enhanced",
+   "score": 0.523
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "setting": "SR Enhanced",
+   "score": 0.549
+  },
+  {
+   "model": "Llama 3.1-8B",
+   "setting": "SR Enhanced",
+   "score": 0.561
+  },
+  {
+   "model": "DeepSeek-R1-1.5B",
+   "setting": "SR Suppressed",
+   "score": 0.565
+  },
+  {
+   "model": "DeepSeek-R1-7B",
+   "setting": "SR Suppressed",
+   "score": 0.577
+  },
+  {
+   "model": "OLMo2-13B",
+   "setting": "SR Suppressed",
+   "score": 0.533
+  },
+  {
+   "model": "OLMo3-7B-Think",
+   "setting": "SR Suppressed",
+   "score": 0.591
+  }
+ ]
+}

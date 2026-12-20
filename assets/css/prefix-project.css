@@ -84,11 +84,11 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 
 /* Schematic: shared tokens in ink, each method in its own color. */
 .overview-schematic { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
-.sch-head { fill: var(--color-ink-soft); font-size: 9px; letter-spacing: .12em; }
+.sch-head { fill: var(--color-ink-soft); font-size: 11px; letter-spacing: .12em; }
 .sch-divider { stroke: var(--color-border); stroke-dasharray: 3 3; }
-.sch-name { fill: var(--color-ink); font-size: 12.5px; font-weight: 600; }
+.sch-name { fill: var(--color-ink); font-size: 14px; font-weight: 600; }
 .sch-name--ours { fill: var(--c-prefix); }
-.sch-sub { fill: var(--color-ink-soft); font-size: 10px; }
+.sch-sub { fill: var(--color-ink-soft); font-size: 13px; font-weight: 400; }
 .sch-track { stroke: var(--color-border); stroke-width: 1.2; }
 .sch-dot { fill: var(--color-ink-soft); }
 .sch-gen circle { fill: var(--color-surface); stroke: var(--color-ink-soft); stroke-width: 1.2; }
@@ -96,12 +96,12 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .sch-prompt { stroke: var(--c-prompt); }
 .sch-prefix { stroke: var(--c-prefix); opacity: .7; }
 .sch-prompt-token { fill: color-mix(in srgb, var(--c-prompt) 16%, var(--color-surface)); stroke: var(--c-prompt); stroke-width: 1.4; }
-.sch-p { fill: var(--c-prompt); font-family: var(--font-display); font-size: 12px; font-style: italic; }
+.sch-p { fill: var(--c-prompt); font-family: var(--font-display); font-size: 13px; font-style: italic; }
 .sch-full circle { fill: var(--c-full); }
 .sch-full-arc { stroke: var(--c-full); }
 .sch-arrow--extra { opacity: .38; }
 .sch-bracket { fill: none; stroke: var(--color-ink-soft); stroke-width: 1; opacity: .7; }
-.sch-note { fill: var(--color-ink-soft); font-size: 9.5px; font-style: italic; }
+.sch-note { fill: var(--color-ink-soft); font-size: 12.5px; font-style: italic; }
 .sch-arrow { fill: none; stroke: var(--c-full); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .sch-arrow--ours { stroke: var(--c-prefix); stroke-width: 1.8; }
 .sch-band { fill: color-mix(in srgb, var(--c-prefix) 9%, transparent); }
@@ -109,20 +109,23 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .sch-ours { fill: var(--c-prefix); }
 
 /* Duration chart. */
-.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 13px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--color-ink-soft); font-size: 14.5px; }
 .chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
 .chart-key { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
 .chart-key--prefix { border-color: var(--c-prefix); }
 .chart-key--full { width: 9px; height: 9px; border: 0; background: var(--c-full); transform: rotate(45deg); }
 .chart-key--prompt { border-top-style: dashed; border-color: var(--c-prompt); }
 .chart-key--base { border-top-style: dashed; border-color: var(--c-base); }
-.duration-chart { position: relative; flex: 1; }
+/* The duration chart fills the height its card has left beside the schematic card, so no blank gap opens under it. */
+.duration-chart { position: relative; flex: 1; min-height: 360px; }
+.duration-svg.duration-svg--fill { position: absolute; inset: 0; height: 100%; }
 .duration-chart__fallback { color: var(--color-ink-soft); font-size: 15px; }
-.duration-svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
-.dc-title { fill: var(--color-ink); font-size: 12.5px; font-weight: 600; }
-.dc-tick { fill: var(--color-ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
-.dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 10.5px; }
-.dc-label { fill: var(--color-ink); font-size: 11px; font-weight: 600; }
+.duration-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+/* Chart text: charts are drawn at their real pixel size (prefix-overview.js), so these are the sizes on screen. */
+.dc-title { fill: var(--color-ink); font-size: 15px; font-weight: 600; }
+.dc-tick { fill: var(--color-ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dc-axis, .dc-note { fill: var(--color-ink-soft); font-size: 14px; }
+.dc-label { fill: var(--color-ink); font-size: 14px; font-weight: 600; }
 .dc-grid { stroke: var(--color-border); stroke-width: 1; }
 .dc-ref { stroke-width: 1.5; stroke-dasharray: 4 3; }
 .dc-ref--prompt { stroke: var(--c-prompt); }
@@ -144,8 +147,11 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .chart-data thead th { color: var(--color-ink); font-weight: 600; }
 
 @media (max-width: 860px) {
-  .prefix-overview,   .overview-card { padding: 20px 12px 18px; }
+  .prefix-overview { grid-template-columns: minmax(0, 1fr); }
+  .overview-card { padding: 20px 12px 18px; }
   .overview-card > :not(svg, .duration-chart) { padding-inline: 6px; }
+  /* Keep room for the list numbers, which the rule above would otherwise push onto the card border. */
+  .overview-card > .overview-steps { padding-left: 28px; }
   .overview-card :is(h2, h3) { font-size: 24px; }
 }
 
@@ -232,7 +238,7 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .overview-caption a { color: var(--color-ink-soft); text-decoration-color: var(--color-border); }
 .dim-comparison .overview-card { padding: 22px 22px 18px; }
 .dim-comparison .overview-caption { font-size: 15px; }
-.chart-legend--sm { gap: 2px 12px; margin-bottom: 4px; font-size: 12.5px; }
+.chart-legend--sm { gap: 2px 14px; margin-bottom: 4px; font-size: 14px; }
 
 /* Models × tasks explorer. */
 .models-card { margin-top: 28px; }
@@ -269,6 +275,13 @@ html[data-theme='dark'] .project-page { --c-prefix: #1fa3a3; --c-full: #bf7a45; 
 .sc-other { fill: var(--c-base); opacity: .75; }
 .chart-key--other { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--c-base); }
 @media (max-width: 860px) { .policy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phones: one scatter panel per row, and slightly smaller chart text. */
+@media (max-width: 600px) {
+  .models-grid, .policy-grid { grid-template-columns: minmax(0, 1fr); }
+  .dc-tick, .dc-axis, .dc-note, .dc-label { font-size: 13px; }
+  .dc-title { font-size: 14px; }
+  .sch-head, .sch-note { font-size: 13px; }
+}
 
 /* Sidebar index: full section titles in sentence case, so each entry reads on its own. */
 @media (min-width: 1540px) {
@@ -304,14 +317,14 @@ html[data-theme='dark'] .pdf-viewer__document { filter: brightness(.82); }
 .carousel-slide h3 { margin: 8px 0 18px; font-size: 27px; }
 .transcript { position: relative; }
 .transcript p { padding-right: 34px; }
-.steer-pill { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--c-prefix) 18%, transparent); color: var(--c-prefix); font-size: 11px; font-weight: 700; letter-spacing: .08em; line-height: 1.7; text-transform: uppercase; vertical-align: 2px; }
-.transcript-omitted { color: var(--color-ink-soft); font-size: 14px; letter-spacing: .06em; text-align: center; }
+.steer-pill { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--c-prefix) 18%, transparent); color: var(--c-prefix); font-size: 12px; font-weight: 700; letter-spacing: .08em; line-height: 1.7; text-transform: uppercase; vertical-align: 2px; }
+.transcript-omitted { color: var(--color-ink-soft); font-size: 14px; letter-spacing: .06em; text-align: center; white-space: nowrap; }
 .transcript-answer .katex { color: var(--color-ink); }
 .transcript-answer .boxed { border-color: var(--c-prefix) !important; }
 .attention-arc { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .arc-line { stroke: var(--c-prefix); stroke-width: 1.6; stroke-dasharray: 4 4; }
 .arc-head { fill: var(--c-prefix); }
-.arc-label { fill: var(--c-prefix); font: 600 11px var(--font-body); letter-spacing: .06em; }
+.arc-label { fill: var(--c-prefix); font: 600 12.5px var(--font-body); letter-spacing: .06em; }
 .transcript[data-connector]:has(.transcript-omitted) .turn p { padding-right: 56px; }
 /* Speaker labels sit in a left column so the gap between turns stays clear for the attention arc. */
 .turn { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: baseline; }
@@ -320,7 +333,7 @@ html[data-theme='dark'] .pdf-viewer__document { filter: brightness(.82); }
 .turn:has(.transcript-omitted) { margin-top: 10px; }
 .turn:has(.transcript-omitted) + .turn { margin-top: 10px; }
 .transcript-omitted { text-align: left; }
-@media (max-width: 520px) { .transcript { padding: 14px 12px; } .turn { grid-template-columns: 58px minmax(0, 1fr); gap: 8px; } .turn .transcript-role { font-size: 10px; letter-spacing: .06em; } .transcript[data-connector]:has(.transcript-omitted) .turn p { padding-right: 40px; } }
+@media (max-width: 520px) { .transcript { padding: 14px 12px; } .turn { grid-template-columns: 68px minmax(0, 1fr); gap: 8px; } .turn .transcript-role { font-size: 12px; letter-spacing: .02em; } .transcript[data-connector]:has(.transcript-omitted) .turn p { padding-right: 40px; } }
 .example-task { margin-top: 8px; color: var(--c-prefix); font-size: 13px; font-weight: 700; }
 .carousel-slide h3 { margin-top: 2px; }
 
@@ -336,6 +349,8 @@ html[data-theme='dark'] .pdf-viewer__document { filter: brightness(.82); }
 .math-body .claim-math .katex { font-size: 1.15em; }
 [data-carousel]:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 @media (max-width: 860px) { .math-body .claim-math .katex { font-size: .8em; } }
+/* Phones: a formula wider than the card breaks after a top-level relation or operator, as KaTeX allows, instead of scrolling sideways. */
+@media (max-width: 520px) { .math-body .claim-math .katex-display > .katex { white-space: normal; } }
 
 /* Evidence and DiM inside the details carousel. */
 .math-card .geometry-grid { margin-top: 4px; }

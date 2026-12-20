@@ -1,0 +1,159 @@
+{
+  "source": "FCDS paper, Table 2: relation extraction results (%) on the DocRED dev and test sets; other methods as reported in their papers; null = not reported. LaTeX source lrec-coling2024-example.tex",
+  "rows": [
+    {
+      "method": "BERT",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": null,
+      "dev_f1": 54.16,
+      "dev_intra_f1": 61.61,
+      "dev_inter_f1": 47.15,
+      "test_ign_f1": null,
+      "test_f1": 53.2
+    },
+    {
+      "method": "LSR",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 52.43,
+      "dev_f1": 59.0,
+      "dev_intra_f1": 65.26,
+      "dev_inter_f1": 52.05,
+      "test_ign_f1": 56.97,
+      "test_f1": 59.05
+    },
+    {
+      "method": "GAIN",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 59.14,
+      "dev_f1": 61.22,
+      "dev_intra_f1": 67.1,
+      "dev_inter_f1": 53.9,
+      "test_ign_f1": 59.0,
+      "test_f1": 61.24
+    },
+    {
+      "method": "HeterGSAN",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 58.13,
+      "dev_f1": 60.18,
+      "dev_intra_f1": null,
+      "dev_inter_f1": null,
+      "test_ign_f1": 57.12,
+      "test_f1": 59.45
+    },
+    {
+      "method": "DRN",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 59.33,
+      "dev_f1": 61.09,
+      "dev_intra_f1": null,
+      "dev_inter_f1": null,
+      "test_ign_f1": 59.15,
+      "test_f1": 61.37
+    },
+    {
+      "method": "ATLOP",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 59.22,
+      "dev_f1": 61.09,
+      "dev_intra_f1": null,
+      "dev_inter_f1": null,
+      "test_ign_f1": 59.31,
+      "test_f1": 61.3
+    },
+    {
+      "method": "CorefDRE",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 60.85,
+      "dev_f1": 63.06,
+      "dev_intra_f1": null,
+      "dev_inter_f1": null,
+      "test_ign_f1": 60.78,
+      "test_f1": 60.82
+    },
+    {
+      "method": "EIDER",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 60.51,
+      "dev_f1": 62.48,
+      "dev_intra_f1": 68.47,
+      "dev_inter_f1": 55.21,
+      "test_ign_f1": 60.42,
+      "test_f1": 62.47
+    },
+    {
+      "method": "SagDRE",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 60.32,
+      "dev_f1": 62.06,
+      "dev_intra_f1": null,
+      "dev_inter_f1": null,
+      "test_ign_f1": 60.11,
+      "test_f1": 62.32
+    },
+    {
+      "method": "LARSON",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 61.05,
+      "dev_f1": 63.01,
+      "dev_intra_f1": 68.63,
+      "dev_inter_f1": 55.75,
+      "test_ign_f1": 60.71,
+      "test_f1": 62.83
+    },
+    {
+      "method": "DREEAM",
+      "encoder": "BERT-base",
+      "ours": false,
+      "dev_ign_f1": 60.51,
+      "dev_f1": 62.55,
+      "dev_intra_f1": null,
+      "dev_inter_f1": null,
+      "test_ign_f1": 60.03,
+      "test_f1": 62.49
+    },
+    {
+      "method": "FCDS",
+      "encoder": "BERT-base",
+      "ours": true,
+      "dev_ign_f1": 62.61,
+      "dev_f1": 64.42,
+      "dev_intra_f1": 68.79,
+      "dev_inter_f1": 57.24,
+      "test_ign_f1": 62.08,
+      "test_f1": 64.21
+    },
+    {
+      "method": "ATLOP",
+      "encoder": "DeBERTa-large",
+      "ours": false,
+      "dev_ign_f1": 62.16,
+      "dev_f1": 64.01,
+      "dev_intra_f1": 68.45,
+      "dev_inter_f1": 59.63,
+      "test_ign_f1": 62.12,
+      "test_f1": 64.08
+    },
+    {
+      "method": "FCDS",
+      "encoder": "DeBERTa-large",
+      "ours": true,
+      "dev_ign_f1": 64.12,
+      "dev_f1": 66.17,
+      "dev_intra_f1": 70.19,
+      "dev_inter_f1": 58.73,
+      "test_ign_f1": 64.03,
+      "test_f1": 65.86
+    }
+  ]
+}

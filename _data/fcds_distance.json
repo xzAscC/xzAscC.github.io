@@ -1,0 +1,53 @@
+{
+  "source": "FCDS paper, Table 6: entity distances with and without the document node in DocRED, CDR and GDA, 600 randomly selected cases (avg, std, max, min). LaTeX source lrec-coling2024-example.tex",
+  "rows": [
+    {
+      "dataset": "DocRED",
+      "document_node": true,
+      "avg": 6.19,
+      "std": 1.02,
+      "max": 7,
+      "min": 4
+    },
+    {
+      "dataset": "DocRED",
+      "document_node": false,
+      "avg": 7.23,
+      "std": 1.55,
+      "max": 9,
+      "min": 4
+    },
+    {
+      "dataset": "CDR",
+      "document_node": true,
+      "avg": 5.96,
+      "std": 2.26,
+      "max": 8,
+      "min": 4
+    },
+    {
+      "dataset": "CDR",
+      "document_node": false,
+      "avg": 6.44,
+      "std": 2.23,
+      "max": 12,
+      "min": 4
+    },
+    {
+      "dataset": "GDA",
+      "document_node": true,
+      "avg": 6.82,
+      "std": 1.99,
+      "max": 11,
+      "min": 3
+    },
+    {
+      "dataset": "GDA",
+      "document_node": false,
+      "avg": 7.38,
+      "std": 2.43,
+      "max": 14,
+      "min": 4
+    }
+  ]
+}

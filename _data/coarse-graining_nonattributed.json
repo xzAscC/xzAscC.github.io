@@ -1,0 +1,166 @@
+{
+  "source": "main.tex (the paper’s Elsevier LaTeX source), table \\label{non-attr}: “Average AUC for non-attributed datasets (over 10 times)”",
+  "metric": "AUC (%)",
+  "panels": [
+    {
+      "dataset": "NS",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 94.42,
+          "std": 0.77
+        },
+        {
+          "method": "AA",
+          "mean": 92.14,
+          "std": 0.79
+        },
+        {
+          "method": "Katz",
+          "mean": 94.85,
+          "std": 1.13
+        },
+        {
+          "method": "MF",
+          "mean": 82.56,
+          "std": 5.92
+        },
+        {
+          "method": "GCN+DE",
+          "mean": 98.66,
+          "std": 0.66
+        },
+        {
+          "method": "SEAL",
+          "mean": 98.63,
+          "std": 1.92
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 98.87,
+          "std": 1.43
+        }
+      ]
+    },
+    {
+      "dataset": "Power",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 58.8,
+          "std": 0.55
+        },
+        {
+          "method": "AA",
+          "mean": 58.09,
+          "std": 0.55
+        },
+        {
+          "method": "Katz",
+          "mean": 65.39,
+          "std": 1.97
+        },
+        {
+          "method": "MF",
+          "mean": 58.83,
+          "std": 1.71
+        },
+        {
+          "method": "GCN+DE",
+          "mean": 80.65,
+          "std": 1.4
+        },
+        {
+          "method": "SEAL",
+          "mean": 85.28,
+          "std": 1.21
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 87.66,
+          "std": 1.18
+        }
+      ]
+    },
+    {
+      "dataset": "PB",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 92.04,
+          "std": 0.56
+        },
+        {
+          "method": "AA",
+          "mean": 91.44,
+          "std": 0.59
+        },
+        {
+          "method": "Katz",
+          "mean": 92.92,
+          "std": 0.48
+        },
+        {
+          "method": "MF",
+          "mean": 91.25,
+          "std": 0.56
+        },
+        {
+          "method": "GCN+DE",
+          "mean": 95.14,
+          "std": 0.35
+        },
+        {
+          "method": "SEAL",
+          "mean": 95.07,
+          "std": 0.47
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 96.1,
+          "std": 0.88
+        }
+      ]
+    },
+    {
+      "dataset": "Yeast",
+      "rows": [
+        {
+          "method": "CN",
+          "mean": 87.61,
+          "std": 0.55
+        },
+        {
+          "method": "AA",
+          "mean": 88.73,
+          "std": 0.56
+        },
+        {
+          "method": "Katz",
+          "mean": 92.24,
+          "std": 0.74
+        },
+        {
+          "method": "MF",
+          "mean": 87.57,
+          "std": 1.64
+        },
+        {
+          "method": "GCN+DE",
+          "mean": 96.75,
+          "std": 0.41
+        },
+        {
+          "method": "SEAL",
+          "mean": 97.56,
+          "std": 0.97
+        },
+        {
+          "method": "SGCG+SEAL",
+          "mean": 98.93,
+          "std": 1.65
+        }
+      ]
+    }
+  ]
+}

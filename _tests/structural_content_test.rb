@@ -116,9 +116,8 @@ end
 publication_pages = Dir.glob(site_file('publications/*/index.html')).reject do |path|
   File.read(path).include?('http-equiv="refresh"')
 end
-# Prefix Steering has no detail page; its URL redirects to the project page.
-assert publication_pages.length == 4, "Expected 4 publication detail pages, found #{publication_pages.length}"
-publication_html = publication_pages.map { |path| CGI.unescapeHTML(File.read(path)) }
+# Every paper has a project page; its old detail URL only redirects there.
+assert publication_pages.empty?, "Publication detail pages must redirect to project pages, found #{publication_pages.length}"
 
 paper_titles = [
   'AbsTopK: Rethinking Sparse Autoencoders For Bidirectional Features',
@@ -159,8 +158,9 @@ publications_section = homepage[%r{<section class="showcase-section showcase-sec
 projects_section = homepage[%r{<section class="showcase-section showcase-section--projects".*?</section>}m]
 assert publications_section, 'Homepage must include a Publications section'
 assert projects_section, 'Homepage must include a Building in Public section'
-assert homepage.include?('showcase-section--preprints'),
-       'Homepage must show working papers separately from peer-reviewed publications'
+has_preprints = Dir.glob(File.join(ROOT, '_publications', '*.md')).any? { |f| File.read(f).match?(/^category:\s*preprints\s*$/) }
+assert homepage.include?('showcase-section--preprints') == has_preprints,
+       'Homepage must show working papers separately from peer-reviewed publications, and no empty preprints section'
 showcase_positions = %w[publications projects].map do |section|
   homepage.index(%(showcase-section--#{section}))
 end
@@ -169,10 +169,11 @@ assert showcase_positions == showcase_positions.sort,
 paper_titles.each do |title|
   assert publications_section.include?(title), "Publications section lost paper: #{title}"
 end
-featured_order = [paper_titles[0], paper_titles[2], paper_titles[3], paper_titles[1]]
+prefix_title = 'One Token Can Be Enough: Bridging Prompting and Activation Steering with Prefix Steering'
+featured_order = [prefix_title, paper_titles[0], paper_titles[2], paper_titles[3], paper_titles[1]]
 publication_positions = featured_order.map { |title| publications_section.index(title) }
 assert publication_positions == publication_positions.sort,
-       'Homepage publications must follow the curated order: AbsTopK, Self-Reflection, FCDS, coarse graining'
+       'Homepage publications must follow the curated order: Prefix Steering, AbsTopK, Self-Reflection, FCDS, coarse graining'
 assert publications_section.include?('TMLR'), 'Self-Reflection must be listed under its TMLR venue'
 education_section = homepage[%r{<section class="showcase-section showcase-section--education".*?</section>}m]
 assert education_section, 'Homepage must include an Education section'
@@ -199,21 +200,47 @@ paper_titles.each do |title|
 end
 # The year has its own column in these two lists, so the venue line leaves it out.
 [publications_page, cv_page].each do |html|
-  assert html.include?('>ICLR</p>') && html.include?('>Neurocomputing</p>') && html.include?('>arXiv preprint</p>'),
+  assert html.include?('>ICLR</p>') && html.include?('>Neurocomputing</p>') && html.include?('>TMLR</p>'),
          'Publication lists must name each venue'
   assert !html.match?(/__meta"[^>]*>[^<]*\b(19|20)\d\d\s*</), 'A venue beside a year column must not repeat the year'
 end
 assert !publications_page.include?('home-publication-card'),
        'Dedicated publications page must not use homepage-only research cards'
-assert publication_html.all? { |html| html.match?(/class="[^"]*\bpublication-detail\b[^"]*"/) },
-       'Publication detail pages must expose a scoped title style hook'
-
-Dir.glob(File.join(ROOT, '_publications', '*.md')).each do |source|
+icons = File.read(File.join(ROOT, '_includes/project-icon.html'))
+named_icons = icons.scan(/\{% when '(\w+)' %\}(<svg.*?<\/svg>)/m)
+project_urls = Dir.glob(File.join(ROOT, '_publications', '*.md')).map do |source|
   front = File.read(source)
-  next if front.match?(/^redirect_to:/)
-  title = front[/^title:\s*["']?(.*?)["']?\s*$/, 1]
-  detail_exists = title && publication_html.any? { |html| html.include?(title) }
-  assert detail_exists, "Missing publication detail page for: #{title || source}"
+  project = front[/^projecturl:\s*(\S+)/, 1]
+  permalink = front[/^permalink:\s*(\S+)/, 1]
+  assert project && front.include?("redirect_to: #{project}\n") && front.include?("sitemap: false\n"),
+         "#{File.basename(source)} must redirect to its project page and stay out of the sitemap"
+  # The entry is data for the lists; a body would show on no page (the abstract lives on the project page).
+  assert front.match?(/\A---\n.*?\n---\n\z/m), "#{File.basename(source)} must hold front matter only"
+  assert File.file?(site_file("#{project.delete_prefix('/')}index.html")), "Missing project page: #{project}"
+  assert File.read(site_file("#{permalink.delete_prefix('/')}index.html")).include?(%(url=https://xudongzhu.com#{project}")),
+         "Old address #{permalink} must redirect to #{project}"
+  # Resource buttons in one order on every project page: paper, venue page, arXiv, code, any other link, BibTeX.
+  # Each button's icon is read from the icon include; links to arXiv, GitHub, OpenReview, ACL Anthology and the
+  # citation must show their own icon, and so must a paper PDF; other links (a publisher page, a thread) any icon.
+  page = File.read(site_file("#{project.delete_prefix('/')}index.html"))
+  buttons = page[%r{<div class="project-resources">.*?</div>}m].scan(%r{<a class="project-resource[^"]*" href="([^"]*)"[^>]*>(.*?)</a>}m)
+  kinds = buttons.map do |url, inner|
+    icon = named_icons.find { |_, svg| inner.include?(svg) }&.first
+    expected = if url == '#citation' then 'cite'
+               elsif url.include?('arxiv.org') then 'arxiv'
+               elsif url.include?('github.com') then 'code'
+               elsif url.match?(/openreview\.net|aclanthology\.org/) then 'venue'
+               elsif url.end_with?('.pdf') then 'paper'
+               end
+    assert icon, "#{project}: the button for #{url} must show an icon"
+    assert expected.nil? || icon == expected, "#{project}: the button for #{url} must show the #{expected} icon, not #{icon}"
+    icon
+  end
+  order = %w[paper venue arxiv code]
+  rank = ->(icon) { icon == 'cite' ? order.size + 1 : (order.index(icon) || order.size) }
+  assert kinds == kinds.each_with_index.sort_by { |kind, i| [rank.call(kind), i] }.map(&:first),
+         "#{project}: buttons must run paper, venue, arXiv, code, other links, BibTeX (got #{kinds.join(', ')})"
+  [project, permalink]
 end
 
 # A paper's page title is the one in its BibTeX, which comes from the venue.
@@ -290,10 +317,12 @@ about_front_matter, about_body = about_source.split(/^---\s*$\n?/, 3).last(2)
 assert single_layout.include?('page.intro'), 'Homepage hero must read its introduction from page front matter'
 assert about_front_matter.include?('intro:'), 'Homepage front matter must define its hero introduction'
 assert about_front_matter.include?('interests:'), 'Homepage front matter must define research interest pills'
-assert about_front_matter.include?('representations evolve during'),
-       'Homepage introduction must describe how representations evolve'
-assert about_front_matter.include?('understanding and steering model behavior'),
-       'Homepage introduction must connect representations to understanding and steering behavior'
+assert about_front_matter.include?('representations change during'),
+       'Homepage introduction must describe how representations change'
+assert about_front_matter.include?('explain and steer model behavior'),
+       'Homepage introduction must connect representations to explaining and steering behavior'
+assert about_front_matter.include?('AI agents, guided by humans'),
+       'Homepage introduction must name the agentic interpretability direction, as the PDF CV does'
 assert about_body.strip == '{% include homepage-showcase.html %}',
        'Homepage body must only invoke the homepage showcase include'
 assert !single_layout.include?('Researcher &amp; PhD student'), 'Homepage must not render the removed eyebrow'
@@ -394,25 +423,16 @@ assert publications_page.scan('>Code</a>').length == 5, 'Publications page must 
 assert cv_page.scan('>Project Page</a>').length == 5, 'CV publications must link each project page'
 assert cv_page.include?('id="cv-experience-title">Education</h2>'), 'CV must label its education section'
 
-abstopk_page = CGI.unescapeHTML(File.read(site_file('publications/abstopk/index.html')))
-assert abstopk_page.include?('@inproceedings{zhu2026abstopk'), 'Paper pages must show BibTeX'
-assert abstopk_page.include?('<iframe'), 'Paper pages with a PDF must embed it'
-assert abstopk_page.include?('mathjax'), 'Paper pages with math must load MathJax'
 
 ['UESTC', 'Zhao Kang', 'Dong Hao'].each do |content|
   assert homepage.include?(content), "Homepage intro must mention: #{content}"
   assert cv_page.include?(content), "CV summary must mention: #{content}"
 end
 assert !cv_page.include?('Linear Representation Hypothesis'), 'CV must not show the outdated summary'
+assert cv_page.include?('Model-Editing Agents (ongoing)') && !cv_page.match?(/<a href=""[^>]*>Model-Editing Agents/),
+       'A related project without a public URL is plain text, not an empty link'
+assert !cv_page.match?(/<a href="">/), 'CV must not render empty links'
 
-self_reflection_page = CGI.unescapeHTML(File.read(site_file('publications/self-reflection/index.html')))
-assert self_reflection_page.match?(%r{<a [^>]*href="[^"]*/files/papers/self-reflection\.pdf"[^>]*download=}),
-       'PDF action must download the self-hosted paper'
-assert self_reflection_page.match?(/<button [^>]*data-copy-target="paper-bibtex"[^>]*>\s*<svg/),
-       'Cite action must copy the BibTeX'
-assert self_reflection_page.include?('id="copy-status" role="status"'), 'Copying must announce a status toast'
-assert !self_reflection_page.include?('TMLR 2026</span> <span aria-hidden="true">/</span>'),
-       'Venue badges must not repeat a second year'
 %w[abstopk self-reflection fcds].each do |slug|
   assert File.file?(site_file("files/papers/#{slug}.pdf")), "Missing hosted paper PDF: #{slug}"
 end
@@ -443,14 +463,19 @@ assert !homepage.match?(/"@type"\s*:\s*"Organization"/), 'A personal site is a P
 assert !sitemap_page.match?(%r{<a href="[^"]*"[^>]*>\s*</a>}), 'Sitemap must not list untitled entries'
 assert sitemap_page.include?('rel="permalink">Home</a>'), 'Sitemap must list the home page'
 assert !sitemap_page.include?('/publications/prefix-steering/'), 'Sitemap must not list redirect-only entries'
-assert sitemap_page.include?('Published in <i>TMLR 2026</i></p>'), 'Sitemap must show a publication year once'
+sitemap_xml = File.read(site_file('sitemap.xml'))
+project_urls.each do |project, permalink|
+  assert sitemap_page.include?(%(href="https://xudongzhu.com#{project}")), "Sitemap must list the project page #{project}"
+  assert !sitemap_page.include?(%(href="https://xudongzhu.com#{permalink}")) && !sitemap_xml.include?("<loc>https://xudongzhu.com#{permalink}</loc>"),
+         "Sitemaps must not list the redirect-only address #{permalink}"
+end
 
 assert main_css.include?('body>main{flex:1 0 auto}'), 'Footer must stay at the bottom of short pages'
 
 # Keyboard users can skip the navigation on every page built from the default layout.
 post_page = File.read(site_file('blog/2026/research-templates/index.html'))
 not_found_page = File.read(site_file('404.html'))
-[homepage, publications_page, cv_page, blog_page, sitemap_page, abstopk_page, post_page, not_found_page].each do |html|
+[homepage, publications_page, cv_page, blog_page, sitemap_page, post_page, not_found_page].each do |html|
   target = html[/<a class="skip-link" href="#([\w-]+)">/, 1]
   assert target && html.include?(%(<main id="#{target}")), 'Every page needs a skip link that points at its main content'
 end

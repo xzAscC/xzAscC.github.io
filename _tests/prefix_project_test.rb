@@ -17,7 +17,10 @@ assert page.include?('href="https://zhihuizhu.github.io/">Zhihui Zhu</a>'), 'Zhi
 assert page.include?('Zhihui Zhu') && page.include?('Xudong Zhu'), 'Project must credit both authors'
 assert page.include?('fixed-state') && page.include?('often'), 'Project must preserve the scope of the paper claims'
 assert !page.include?('2601.00000') && !page.include?('your-project'), 'Project must not retain template placeholders'
-assert page.include?('https://arxiv.org/abs/2610.04967') && listing.include?('https://arxiv.org/abs/2610.04967'), 'Link the arXiv paper from the project and publications pages'
+openreview = 'https://openreview.net/forum?id=p7JrtVxUGq'
+assert page.include?(%(href="#{openreview}">)) && listing.include?(openreview), 'Link the OpenReview page from the project and publications pages'
+assert page.include?('https://arxiv.org/abs/2610.04967'), 'Keep the arXiv link on the project page'
+assert page[%r{<p class="project-status">(.*?)</p>}m, 1] == 'ICLR 2027', 'Hero status names the venue'
 assert !page.include?('noindex, nofollow'), 'Published paper page should be indexable'
 assert page.include?('data-theme-toggle'), 'Keep the template theme switch'
 assert page.include?('id="citation"') && page.include?('eprint={2610.04967}'), 'Cite the arXiv submission'
@@ -30,9 +33,12 @@ nav = page[%r{<nav class="project-nav".*?</nav>}m]
 nav.scan(/href="#([\w-]+)"/).flatten.each do |id|
   assert page.include?(%(id="#{id}")), "Missing navigation target: #{id}"
 end
+published = home[%r{<section class="showcase-section showcase-section--publications".*?</section>}m]
+assert published && published.include?(title), 'The ICLR paper belongs in peer-reviewed publications'
 working = home[%r{<section class="showcase-section showcase-section--preprints".*?</section>}m]
-assert working && working.include?(title), 'arXiv preprint belongs in preprints'
-assert !home[%r{<section class="showcase-section showcase-section--publications".*?</section>}m].include?(title), 'Preprint must not be labeled peer reviewed'
+assert !working || !working.include?(title), 'An accepted paper must not stay under preprints'
+# The page keeps the arXiv version's content: nothing from the ICLR rebuttal revision.
+%w[data-matching-joint data-replay truthfulqa-table].each { |hook| assert !page.include?(hook), "Rebuttal-revision content is back: #{hook}" }
 
 assert !page.include?('class="project-eyebrow"'), 'Prefix page should omit the template status label'
 authors = page[%r{<ul class="project-authors".*?</ul>}m]
@@ -67,4 +73,16 @@ assert File.binread(File.join(SITE, social_image))[16, 8].unpack('N2') == [1200,
 heading_levels = page.scan(/<h([1-6])[\s>]/).flatten.map(&:to_i)
 assert heading_levels.first == 1 && heading_levels.each_cons(2).all? { |above, below| below <= above + 1 },
        'Headings must not skip a level, so the page outline reads in order'
+phone_css = File.read(File.join(SITE, 'assets/css/prefix-project.css'))[/@media \(max-width: 860px\) \{\n  \.prefix-overview.*?\n\}/m].to_s
+assert phone_css.include?('.prefix-overview { grid-template-columns: minmax(0, 1fr); }'),
+       'On phones the overview cards must stack in one column'
+assert phone_css.include?('.overview-card > .overview-steps { padding-left: 28px; }'),
+       'On phones the overview list numbers must stay inside the card'
+
+# Chart text is drawn at real pixel size, so the stylesheet's sizes are what readers see: 12.5px at least.
+chart_css = File.read(File.join(SITE, 'assets/css/prefix-project.css'))
+chart_css.scan(/\.(dc-[\w-]+|seg-label)[^{]*\{[^}]*font-size: ([\d.]+)px/).each do |name, size|
+  assert size.to_f >= 12.5, "Chart text .#{name} is #{size}px; keep chart text at 12.5px or more"
+end
+assert File.read(File.expand_path('../assets/js/prefix-overview.js', __dir__)).include?('const drawAtSize'), 'Charts must be drawn at their holder\'s pixel width'
 puts 'Prefix project checks passed.'

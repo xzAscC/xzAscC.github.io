@@ -1,0 +1,49 @@
+{
+  "source": "AbsTopK paper, ICLR 2026 version (LaTeX source iclr2026_conference.tex), Table 2 (tab:auto_interp_absTopK_topK): share of Gemma 2 2B SAE features (%) in each Gemini 2.5 Flash category; Opposite meaning is a subset of Double-sided meaning",
+  "categories": [
+    {
+      "category": "Double-sided meaning (all)",
+      "layer12": {
+        "AbsTopK": 29.7,
+        "TopK": 5.3
+      },
+      "layer16": {
+        "AbsTopK": 31.2,
+        "TopK": 4.1
+      }
+    },
+    {
+      "category": "Opposite meaning",
+      "layer12": {
+        "AbsTopK": 20.2,
+        "TopK": 2.6
+      },
+      "layer16": {
+        "AbsTopK": 21.5,
+        "TopK": 1.8
+      }
+    },
+    {
+      "category": "Single-sided meaning",
+      "layer12": {
+        "AbsTopK": 56.4,
+        "TopK": 78.8
+      },
+      "layer16": {
+        "AbsTopK": 57.8,
+        "TopK": 80.3
+      }
+    },
+    {
+      "category": "No clear meaning",
+      "layer12": {
+        "AbsTopK": 13.9,
+        "TopK": 15.9
+      },
+      "layer16": {
+        "AbsTopK": 11.0,
+        "TopK": 15.6
+      }
+    }
+  ]
+}

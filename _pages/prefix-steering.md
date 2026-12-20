@@ -9,7 +9,7 @@ subtitle: |-
   with Prefix Steering
 description: "Bridging prompting and activation steering, short initial interventions often retain much of full steering’s behavioral control while better preserving general capabilities."
 tldr: "Like a prompt, a brief steering intervention at the start can **shape what follows**. Prefix Steering, even over a single token, often retains much of full steering’s control while better preserving general capabilities."
-status: "arXiv preprint · 2026"
+status: "ICLR 2027"
 toc: true
 katex: true
 accent: "#a83024"
@@ -39,12 +39,15 @@ resources:
   - label: Paper
     icon: paper
     url: /files/papers/prefix-steering.pdf
-  - label: Code
-    icon: code
-    url: https://github.com/xzAscC/Prefix
+  - label: OpenReview
+    icon: venue
+    url: https://openreview.net/forum?id=p7JrtVxUGq
   - label: arXiv
     icon: arxiv
     url: https://arxiv.org/abs/2610.04967
+  - label: Code
+    icon: code
+    url: https://github.com/xzAscC/Prefix
   - label: Thread
     icon: thread
     pending: true
@@ -76,14 +79,15 @@ bibtex: |
   <article class="overview-card">
     <p class="overview-label">The idea</p>
     <h2>Steering need not last all generation</h2>
-    <svg class="overview-schematic" viewBox="0 0 440 236" role="img" aria-labelledby="schematic-title">
+    <svg class="overview-schematic" viewBox="98 0 340 310" role="img" aria-labelledby="schematic-title">
       <title id="schematic-title">Prompting adds a token at the start; full steering intervenes on every token, although its first intervention already reaches later tokens through attention; Prefix Steering intervenes only on a short span starting at the final prompt token, whose effect reaches later tokens through attention.</title>
-      <text class="sch-head" x="149" y="12" text-anchor="middle">INPUT</text>
-      <text class="sch-head" x="316" y="12" text-anchor="middle">GENERATION</text>
-      <line class="sch-divider" x1="195" y1="20" x2="195" y2="232"/>
+      <text class="sch-head" x="149" y="16" text-anchor="middle">INPUT</text>
+      <text class="sch-head" x="316" y="16" text-anchor="middle">GENERATION</text>
+      <!-- The divider stops at each method's label row, so it never runs through the label text. -->
+      <path class="sch-divider" d="M195 46V104M195 126V208M195 234V308"/>
       <!-- Prompting: one added token that later tokens attend to. -->
-      <g transform="translate(0 58)">
-        <text class="sch-name" x="0" y="-2">Prompting</text><text class="sch-sub" x="0" y="12">adds control text</text>
+      <g transform="translate(0 84)">
+        <text class="sch-name" x="108" y="-46">Prompting<tspan class="sch-sub" dx="8">adds control text</tspan></text>
         <line class="sch-track" x1="116" y1="0" x2="422" y2="0"/>
         <path class="sch-arc sch-prompt" d="M176 -8 C176 -30 243 -30 243 -5 M176 -8 C176 -36 330 -36 330 -5 M176 -8 C176 -42 417 -42 417 -5"/>
         <circle class="sch-dot" cx="122" cy="0" r="3.5"/><circle class="sch-dot" cx="140" cy="0" r="3.5"/><circle class="sch-dot" cx="158" cy="0" r="3.5"/>
@@ -91,8 +95,8 @@ bibtex: |
         <g class="sch-gen"><circle cx="214" cy="0" r="3.5"/><circle cx="243" cy="0" r="3.5"/><circle cx="272" cy="0" r="3.5"/><circle cx="301" cy="0" r="3.5"/><circle cx="330" cy="0" r="3.5"/><circle cx="359" cy="0" r="3.5"/><circle cx="388" cy="0" r="3.5"/><circle cx="417" cy="0" r="3.5"/></g>
       </g>
       <!-- Full steering: the first intervention already reaches later tokens through attention, so the rest may be redundant. -->
-      <g transform="translate(0 120)">
-        <text class="sch-name" x="0" y="-2">Full steering</text><text class="sch-sub" x="0" y="12">every token</text>
+      <g transform="translate(0 168)">
+        <text class="sch-name" x="108" y="-50">Full steering<tspan class="sch-sub" dx="8">every token</tspan></text>
         <path class="sch-bracket" d="M207 -23V-27H424V-23"/><text class="sch-note" x="315.5" y="-31" text-anchor="middle">possibly redundant</text>
         <line class="sch-track" x1="116" y1="0" x2="422" y2="0"/>
         <path class="sch-arc sch-full-arc" d="M176 8 C176 24 243 24 243 5 M176 8 C176 28 330 28 330 5 M176 8 C176 32 417 32 417 5"/>
@@ -104,9 +108,9 @@ bibtex: |
         </g>
       </g>
       <!-- Prefix Steering: a short span of interventions whose effect reaches later tokens through attention. -->
-      <g transform="translate(0 196)">
-        <rect class="sch-band" x="108" y="-28" width="320" height="62" rx="8"/>
-        <text class="sch-name sch-name--ours" x="0" y="-2">Prefix Steering</text><text class="sch-sub" x="0" y="12">first few tokens</text>
+      <g transform="translate(0 272)">
+        <rect class="sch-band" x="100" y="-66" width="336" height="100" rx="8"/>
+        <text class="sch-name sch-name--ours" x="110" y="-46">Prefix Steering<tspan class="sch-sub" dx="8">first few tokens</tspan></text>
         <line class="sch-track" x1="116" y1="0" x2="422" y2="0"/>
         <path class="sch-arc sch-prefix" d="M243 8 C243 22 301 22 301 5 M243 8 C243 26 359 26 359 5 M243 8 C243 30 417 30 417 5"/>
         <circle class="sch-dot" cx="122" cy="0" r="3.5"/><circle class="sch-dot" cx="140" cy="0" r="3.5"/><circle class="sch-dot" cx="158" cy="0" r="3.5"/>

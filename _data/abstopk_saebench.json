@@ -1,0 +1,301 @@
+{
+  "source": "AbsTopK paper, ICLR 2026 version (LaTeX source iclr2026_conference.tex), Table 3 (tab:task-performance): SAEBench scores, higher is better; Unlearning and Absorption reported as 1 - original score",
+  "tasks": [
+    "Unlearning",
+    "Absorption",
+    "SCR",
+    "TPP",
+    "RAVEL",
+    "Sparse Probing"
+  ],
+  "rows": [
+    {
+      "setting": "Gemma2-2B L12",
+      "method": "AbsTopK",
+      "scores": [
+        0.93,
+        0.73,
+        0.27,
+        0.34,
+        0.73,
+        0.76
+      ]
+    },
+    {
+      "setting": "Gemma2-2B L12",
+      "method": "TopK",
+      "scores": [
+        0.88,
+        0.76,
+        0.2,
+        0.29,
+        0.7,
+        0.71
+      ]
+    },
+    {
+      "setting": "Gemma2-2B L12",
+      "method": "JumpReLU",
+      "scores": [
+        0.9,
+        0.75,
+        0.22,
+        0.3,
+        0.71,
+        0.73
+      ]
+    },
+    {
+      "setting": "Gemma2-2B L16",
+      "method": "AbsTopK",
+      "scores": [
+        0.91,
+        0.7,
+        0.27,
+        0.42,
+        0.71,
+        0.7
+      ]
+    },
+    {
+      "setting": "Gemma2-2B L16",
+      "method": "TopK",
+      "scores": [
+        0.89,
+        0.68,
+        0.21,
+        0.36,
+        0.74,
+        0.67
+      ]
+    },
+    {
+      "setting": "Gemma2-2B L16",
+      "method": "JumpReLU",
+      "scores": [
+        0.94,
+        0.69,
+        0.23,
+        0.39,
+        0.72,
+        0.69
+      ]
+    },
+    {
+      "setting": "Pythia-70M L3",
+      "method": "AbsTopK",
+      "scores": [
+        0.75,
+        0.54,
+        0.2,
+        0.22,
+        0.64,
+        0.66
+      ]
+    },
+    {
+      "setting": "Pythia-70M L3",
+      "method": "TopK",
+      "scores": [
+        0.71,
+        0.47,
+        0.15,
+        0.14,
+        0.62,
+        0.6
+      ]
+    },
+    {
+      "setting": "Pythia-70M L3",
+      "method": "JumpReLU",
+      "scores": [
+        0.73,
+        0.5,
+        0.17,
+        0.21,
+        0.63,
+        0.61
+      ]
+    },
+    {
+      "setting": "Pythia-70M L4",
+      "method": "AbsTopK",
+      "scores": [
+        0.79,
+        0.53,
+        0.21,
+        0.23,
+        0.68,
+        0.57
+      ]
+    },
+    {
+      "setting": "Pythia-70M L4",
+      "method": "TopK",
+      "scores": [
+        0.72,
+        0.5,
+        0.16,
+        0.21,
+        0.69,
+        0.61
+      ]
+    },
+    {
+      "setting": "Pythia-70M L4",
+      "method": "JumpReLU",
+      "scores": [
+        0.77,
+        0.51,
+        0.17,
+        0.2,
+        0.61,
+        0.62
+      ]
+    },
+    {
+      "setting": "GPT2-small L6",
+      "method": "AbsTopK",
+      "scores": [
+        0.74,
+        0.66,
+        0.18,
+        0.22,
+        0.6,
+        0.54
+      ]
+    },
+    {
+      "setting": "GPT2-small L6",
+      "method": "TopK",
+      "scores": [
+        0.8,
+        0.63,
+        0.14,
+        0.19,
+        0.57,
+        0.5
+      ]
+    },
+    {
+      "setting": "GPT2-small L6",
+      "method": "JumpReLU",
+      "scores": [
+        0.77,
+        0.65,
+        0.15,
+        0.2,
+        0.58,
+        0.52
+      ]
+    },
+    {
+      "setting": "GPT2-small L8",
+      "method": "AbsTopK",
+      "scores": [
+        0.75,
+        0.67,
+        0.23,
+        0.28,
+        0.51,
+        0.59
+      ]
+    },
+    {
+      "setting": "GPT2-small L8",
+      "method": "TopK",
+      "scores": [
+        0.71,
+        0.67,
+        0.15,
+        0.2,
+        0.48,
+        0.55
+      ]
+    },
+    {
+      "setting": "GPT2-small L8",
+      "method": "JumpReLU",
+      "scores": [
+        0.73,
+        0.67,
+        0.18,
+        0.23,
+        0.49,
+        0.57
+      ]
+    },
+    {
+      "setting": "Qwen3-4B L18",
+      "method": "AbsTopK",
+      "scores": [
+        0.95,
+        0.79,
+        0.35,
+        0.36,
+        0.81,
+        0.83
+      ]
+    },
+    {
+      "setting": "Qwen3-4B L18",
+      "method": "TopK",
+      "scores": [
+        0.91,
+        0.77,
+        0.26,
+        0.31,
+        0.79,
+        0.82
+      ]
+    },
+    {
+      "setting": "Qwen3-4B L18",
+      "method": "JumpReLU",
+      "scores": [
+        0.93,
+        0.78,
+        0.28,
+        0.3,
+        0.8,
+        0.78
+      ]
+    },
+    {
+      "setting": "Qwen3-4B L20",
+      "method": "AbsTopK",
+      "scores": [
+        0.95,
+        0.8,
+        0.32,
+        0.45,
+        0.85,
+        0.81
+      ]
+    },
+    {
+      "setting": "Qwen3-4B L20",
+      "method": "TopK",
+      "scores": [
+        0.92,
+        0.77,
+        0.27,
+        0.36,
+        0.76,
+        0.84
+      ]
+    },
+    {
+      "setting": "Qwen3-4B L20",
+      "method": "JumpReLU",
+      "scores": [
+        0.93,
+        0.78,
+        0.29,
+        0.39,
+        0.81,
+        0.83
+      ]
+    }
+  ]
+}
