@@ -779,3 +779,7 @@ a.post-tag:hover, a.post-tag:focus-visible { text-decoration: underline; }
 .blog-search__status { margin-top: var(--space-3); color: var(--color-ink-soft); font-size: var(--text-sm); }
 .post-comments h2 { font-size: var(--text-2xl); }
 .post-comments__intro { color: var(--color-ink-soft); font-size: var(--text-sm); }
+.no-js .post-comments__show { display: none; } // it needs comments.js
+// The frame styles from giscus's default.css, which the page no longer loads from giscus.app.
+.giscus-frame { width: 100%; min-height: 150px; border: none; color-scheme: light dark; }
+.giscus-frame--loading { opacity: 0; }

@@ -1,5 +1,7 @@
 require 'cgi'
+require 'fileutils'
 require 'json'
+require 'tmpdir'
 
 ROOT = File.expand_path('..', __dir__)
 SITE = File.join(ROOT, '_site')
@@ -455,29 +457,69 @@ end
 assert homepage.include?('<main id="content"'), 'The home page must not take the inner pages\' #main column styles'
 assert main_css.include?('.skip-link:focus{top:'), 'The skip link must appear when it receives focus'
 
-# Comments: giscus shows each post's GitHub Discussion, on posts only, fetched on demand.
+# Comments: giscus shows each post's GitHub Discussion, on posts only, after the reader presses a button.
 assert post_page.match?(%r{<div class="giscus" id="comments_thread" data-comments data-repo="xzAscC/xzAscC\.github\.io" data-repo-id="R_[\w-]+" data-category="Announcements" data-category-id="DIC_[\w-]+" data-term="blog/2026/research-templates/" data-backlink="https://xudongzhu\.com/blog/2026/research-templates/" data-lang="en">}),
        'Posts must carry the giscus settings, their own thread name, and the live address to link back to'
+assert post_page.match?(%r{data-lang="en">\s*<button class="button button--secondary post-comments__show" type="button" data-comments-show>Show comments</button>\s*</div>}),
+       'Posts must show a "Show comments" button in place of the comment box'
+assert main_css.include?('.no-js .post-comments__show{display:none}'), 'Without JavaScript the button does nothing, so it must not show'
 assert !post_page.include?('Comments are not available yet'), 'Posts must not show a placeholder in place of comments'
 comments_js = File.read(File.join(ROOT, 'assets', 'js', 'comments.js'))
-assert comments_js.include?('${giscusOrigin}/client.js') && comments_js.include?('"https://giscus.app"') &&
-       comments_js.include?('IntersectionObserver') && comments_js.include?('setConfig') &&
-       comments_js.include?('event.origin !== giscusOrigin'),
-       'Comments must load on demand, follow the site theme, and accept messages from giscus only'
-assert comments_js.include?('mapping: "specific"') && comments_js.include?('strict: "1"') &&
-       comments_js.include?('"giscus:backlink"'),
+assert comments_js.include?('"https://giscus.app"') && comments_js.include?('[data-comments-show]') &&
+       comments_js.include?('setConfig') && comments_js.include?('event.origin !== giscusOrigin'),
+       'Comments must load on a press, follow the site theme, and accept messages from giscus only'
+assert comments_js.include?('createElement("iframe")') && !comments_js.include?('createElement("script")'),
+       'The page must build the comment frame itself and run no script from giscus.app'
+assert comments_js.include?('term: holder.dataset.term') && comments_js.include?('strict: "1"') &&
+       comments_js.include?('backLink: holder.dataset.backlink'),
        'A thread must be named by the post address, matched exactly, and link back to the live post'
+assert comments_js.include?('"giscus-session"') && comments_js.include?('resizeHeight') && comments_js.include?('signOut'),
+       'The frame must keep the sign-in session, follow its height, and handle sign-out'
+assert main_css.include?('.giscus-frame{width:100%;min-height:150px;border:none;color-scheme:light dark}'),
+       'The frame needs the styles that giscus.app/default.css used to give it'
+Dir.glob(File.join(SITE, '**', '*.{html,js}')).each do |path|
+  assert !File.read(path).include?('giscus.app/client.js'), "No page may load giscus.app/client.js, but #{path} refers to it"
+end
 # The files as written, not unescaped: the blog index carries every post's text, which may mention the script.
 %w[index.html publications/index.html cv-json/index.html blog/index.html].each do |path|
   assert !File.read(site_file(path)).include?('<script type="module" src="/assets/js/comments.js"'),
          "Only posts load the comment script, but #{path} does"
 end
 assert !File.exist?(site_file('giscus.json')), 'giscus.json is repository configuration, not a page'
-assert post_layout.include?("page.draft != true and page.published != false") &&
-       post_layout.include?("{% if page.path contains '_drafts/' %}{% assign show_comments = false %}"),
-       'Drafts and unpublished posts must not load comments: that would send unpublished text to giscus'
 assert comments_js.include?('searchParams.delete("giscus")'),
-       'If the giscus script cannot load, the sign-in session must still leave the address'
+       'The sign-in session must leave the address, so that a shared link does not pass it on'
+
+# Drafts and unpublished posts get no comment section, however they are marked: pressing the button in a preview
+# would send their text to giscus and could open a public thread. Build the site once more with one post of each
+# kind, next to a normal post that must keep its comments.
+Dir.mktmpdir do |tmp|
+  source = File.join(tmp, 'source')
+  Dir.mkdir(source)
+  Dir.children(ROOT).each do |entry|
+    next if entry.start_with?('.') || %w[_drafts _posts _site].include?(entry)
+    File.symlink(File.join(ROOT, entry), File.join(source, entry))
+  end
+  posts = {
+    '_drafts/check-draft-folder.md' => '',
+    '_posts/2026-01-01-check-draft-flag.md' => 'draft: true',
+    '_posts/2026-01-02-check-unpublished.md' => 'published: false',
+    '_posts/2026-01-03-check-published.md' => ''
+  }
+  posts.each do |path, line|
+    FileUtils.mkdir_p(File.join(source, File.dirname(path)))
+    File.write(File.join(source, path), "---\ntitle: Check\n#{line}\n---\nText.\n")
+  end
+  # Run in that folder: Jekyll 3 takes _layouts from the working directory when it has one.
+  built = system({ 'BUNDLE_GEMFILE' => File.join(ROOT, 'Gemfile') },
+                 'bundle', 'exec', 'jekyll', 'build', '--quiet', '--drafts', '--unpublished',
+                 '--source', source, '--destination', File.join(tmp, 'site'), chdir: source, out: File::NULL)
+  assert built, 'The site with test drafts must build'
+  built_post = ->(slug) { File.read(Dir.glob(File.join(tmp, 'site', 'blog', '*', slug, 'index.html')).fetch(0)) }
+  assert built_post.call('check-published').include?('data-comments'), 'A published post must have comments'
+  %w[check-draft-folder check-draft-flag check-unpublished].each do |slug|
+    assert !built_post.call(slug).include?('data-comments'), "Drafts and unpublished posts must not have comments: #{slug}"
+  end
+end
 giscus_rules = JSON.parse(File.read(File.join(ROOT, 'giscus.json')))
 allowed = lambda do |origin|
   giscus_rules['origins'].include?(origin) || giscus_rules['originsRegex'].any? { |pattern| Regexp.new(pattern).match?(origin) }
