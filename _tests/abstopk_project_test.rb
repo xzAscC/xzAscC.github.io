@@ -11,7 +11,7 @@ title = 'AbsTopK: Rethinking Sparse Autoencoders For Bidirectional Features'
 assert page.include?(title) && listing.include?(title), 'Paper must be present in project and publications pages'
 assert listing.include?('href="/projects/abstopk/"'), 'Publication must link the project page'
 assert page.include?('class="project-resource" href="#citation" data-copy-citation'), 'Hero offers a BibTeX copy link'
-assert page.include?('https://openreview.net/forum?id=EEs6I4cO7S') && page.include?('https://github.com/GoXzascc/AbsTopK-SAE'), 'Link OpenReview and the code'
+assert page.include?('https://openreview.net/forum?id=EEs6I4cO7S') && page.include?('https://github.com/xzAscC/AbsTopK-SAE'), 'Link OpenReview and the code'
 assert page.include?('ICLR 2026'), 'Show the venue'
 
 authors = page[%r{<ul class="project-authors".*?</ul>}m]

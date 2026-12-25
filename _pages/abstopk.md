@@ -46,7 +46,7 @@ resources:
     url: https://openreview.net/forum?id=EEs6I4cO7S
   - label: Code
     icon: code
-    url: https://github.com/GoXzascc/AbsTopK-SAE
+    url: https://github.com/xzAscC/AbsTopK-SAE
 project_pdf: /files/papers/abstopk.pdf
 pdf_preview: /assets/images/publications/abstopk-paper-preview.jpg
 pdf_title: "AbsTopK: Rethinking Sparse Autoencoders For Bidirectional Features"
